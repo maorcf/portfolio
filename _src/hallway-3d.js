@@ -171,7 +171,10 @@ const boxes=arts.filter(a=>a.grp).map(a=>a.grp.children[0]);
 let focus=null,fk=1;const fromPos=new THREE.Vector3();let fromYaw=0;
 const fEl=ui.querySelector('.h3d-focus');
 function pick(e){ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(boxes,false)[0];return h&&h.distance<18?h.object.userData.s:null;}
-renderer.domElement.addEventListener('pointermove',e=>{renderer.domElement.classList.toggle('hover',!!pick(e));});
+/* hovering a work leans the camera slightly toward it, a hint that it can be clicked */
+let hoverArt=null,lean=0;
+renderer.domElement.addEventListener('pointermove',e=>{hoverArt=pick(e);renderer.domElement.classList.toggle('hover',!!hoverArt);});
+renderer.domElement.addEventListener('pointerleave',()=>{hoverArt=null;});
 renderer.domElement.addEventListener('click',e=>{const a=pick(e);if(a)setFocus(a);});
 function setFocus(a){focus=a;fk=0;fromPos.copy(camera.position);fromYaw=camera.rotation.y;document.body.classList.add('h3d-focused');
   fEl.querySelector('.fc-cat').textContent=a.cat;fEl.querySelector('.fc-title').textContent=a.title;
@@ -192,7 +195,10 @@ function frame(){
   for(const a of arts){const d=a.z-(z-2.2);if(Math.abs(d)<bd){bd=Math.abs(d);best=a;}}
   /* the walk looks straight ahead (turning toward each work made long scrolls dizzying); click a work to face it */
   /* walking pose */
-  const wp=new THREE.Vector3(0,1.62,z),wy=0;
+  let leanT=0;
+  if(hoverArt&&!focus){const dx=hoverArt.side*(W/2)-0,dz=hoverArt.z-z;leanT=Math.max(-.11,Math.min(.11,Math.atan2(-dx,-dz)*.22));}
+  lean+=(leanT-lean)*.08;if(Math.abs(lean-leanT)<1e-4)lean=leanT;
+  const wp=new THREE.Vector3(0,1.62,z),wy=lean;
   let P=wp,Y=wy,pitch=0;
   if(focus){ /* stand back far enough that the whole work fits the screen, eye level with its centre */
     const hf=Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect);const vf=camera.fov*Math.PI/360;
