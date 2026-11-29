@@ -2373,3 +2373,6 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   #about .about-visual{ max-width:140px; margin:0 auto; }
   #music .record-crate{ --rc:88px; }
 }
+/* About: Instagram follow link as quiet text instead of a black button */
+#hobbies .follow-link{ display:inline-block; margin-top:2px; font-size:14px; font-weight:500; color:var(--muted); text-decoration:none; transition:color .2s; }
+#hobbies .follow-link:hover{ color:var(--ink); }
