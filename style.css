@@ -2298,3 +2298,15 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 @media (max-width:809px){ .h3d-end{ flex-wrap:wrap; justify-content:center; border-radius:18px; padding:12px; white-space:normal; width:calc(100% - 32px); box-sizing:border-box; gap:8px 12px; } .h3d-end p{ width:100%; text-align:center; } }
 /* WebGL hallway: no "Back to the grid" button over the start view (the end-of-hallway bar has it) */
 .hall3d .hallway-section > .section-head .read-link{ display:none; }
+
+/* Header CTA: "Let's talk" mailto button, desktop + mobile (Nov 29) */
+.nav-links a.nav-cta, a.nav-cta{
+  display:inline-flex; align-items:center; background:#5B4CE0; color:#fff; border-radius:4px;
+  padding:8px 16px; font-size:14px; font-weight:600; line-height:1; text-decoration:none; transition:background-color .25s ease;
+}
+.nav-links a.nav-cta:hover, a.nav-cta:hover{ background:var(--ink); color:#fff; }
+.nav-right{ align-items:center; }
+.nav-cta-m{ display:none !important; }
+@media (max-width:720px){
+  .floating-nav nav.wrap .nav-cta-m{ display:inline-flex !important; margin-left:auto; margin-right:16px; padding:8px 14px; font-size:13px; }
+}
