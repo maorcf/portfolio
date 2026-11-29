@@ -482,7 +482,7 @@ if(floatingNav || backToTop){
   // a cover drops at the cursor every ~100px, springs in from half size, stays .5s, then fades out on its own)
   var heroTrail = document.querySelector('.hero-ethan');
   if(heroTrail && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
-    var covers = ['playground-ring-newbalance.jpg', 'playground-ring-space.jpg', 'playground-ring-synthmuseum.jpg', 'playground-ring-surfspread4.jpg', 'playground-ring-ondo.jpg', 'playground-ring-malkam.jpg', 'playground-ring-fashionfestival.jpg', 'playground-thumb-telaviv.jpg'];
+    var covers = ['playground-ring-newbalance.jpg', 'playground-ring-space.jpg', 'playground-ring-synthmuseum.jpg', 'playground-ring-surfspread4.jpg', 'playground-ring-ondo.jpg', 'playground-ring-malkam.jpg', 'playground-thumb-telaviv.jpg'];
     covers.forEach(function(src){ new Image().src = src; });
     // overdamped springs sampled into linear() easings: in = stiffness 500 / damping 60, out = 600 / 60
     function springEase(k, c){
