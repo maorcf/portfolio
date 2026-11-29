@@ -2301,12 +2301,28 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 
 /* Header CTA: "Let's talk" mailto button, desktop + mobile (Nov 29) */
 .nav-links a.nav-cta, a.nav-cta{
-  display:inline-flex; align-items:center; background:#5B4CE0; color:#fff; border-radius:4px;
-  padding:8px 16px; font-size:14px; font-weight:600; line-height:1; text-decoration:none; transition:background-color .25s ease;
+  display:inline-flex; align-items:center; background:transparent; color:var(--ink); border:1.5px solid var(--ink); border-radius:4px;
+  padding:7px 15px; font-size:14px; font-weight:600; line-height:1; text-decoration:none; transition:background-color .25s ease, color .25s ease;
 }
 .nav-links a.nav-cta:hover, a.nav-cta:hover{ background:var(--ink); color:#fff; }
 .nav-right{ align-items:center; }
 .nav-cta-m{ display:none !important; }
 @media (max-width:720px){
   .floating-nav nav.wrap .nav-cta-m{ display:inline-flex !important; margin-left:auto; margin-right:16px; padding:8px 14px; font-size:13px; }
+}
+
+/* Contact page (Nov 29) */
+.contact-list{ max-width:900px; margin:24px auto 0; padding:0 !important; border-top:1px solid rgba(0,0,0,.12); }
+.contact-row{ display:grid; grid-template-columns:140px 1fr auto; align-items:center; gap:24px; padding:30px 4px; border-bottom:1px solid rgba(0,0,0,.12); color:var(--ink); text-decoration:none; transition:padding .3s ease; }
+.contact-label{ font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.contact-value{ font-size:clamp(22px, 3vw, 36px); font-weight:600; letter-spacing:-0.02em; overflow-wrap:anywhere; }
+.contact-arrow{ display:flex; transition:transform .3s ease; }
+.contact-row:hover{ padding-left:14px; }
+.contact-row:hover .contact-arrow{ transform:translate(3px,-3px); }
+.page-title-contact + main footer{ margin-top:80px; }
+@media (max-width:720px){
+  .contact-row{ grid-template-columns:1fr auto; gap:6px 16px; padding:22px 0; }
+  .contact-label{ grid-column:1 / -1; }
+  .contact-value{ font-size:22px; }
+  .contact-row:hover{ padding-left:0; }
 }
