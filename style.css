@@ -2352,3 +2352,24 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   #music .record-crate{ --rc:104px; margin-top:28px; }
   #music .rc-stage{ margin:0 -16px; }
 }
+
+/* About: tighter top so the pottery strip shows in the first screen (Nov 29 2026) */
+.page-title-about{ padding:20px 24px 0; }
+.page-title-about h1{ font-size:clamp(36px, 4.4vw, 56px); }
+.page-title-about p{ margin-top:6px; font-size:15px; }
+#about.about{ padding-top:4px; }
+#about .about-card{ grid-template-columns:170px 1fr; gap:32px; padding:12px 0; }
+#about .about-card p{ font-size:15px; margin-bottom:8px; }
+#about .about-facts{ margin-top:8px; }
+#music.about, #hobbies.about{ padding-top:12px; padding-bottom:0; }
+#music .section-head, #hobbies .section-head{ margin-bottom:4px; }
+#music .music-note{ font-size:14px; }
+#music .record-crate{ --rc:96px; --rt:5px; margin-top:12px; }
+#music .rc-head{ margin-bottom:8px; }
+#music .rc-now{ margin-top:14px; }
+#hobbies .playground-strip{ margin-top:16px; }
+@media (max-width:809px){
+  #about .about-card{ grid-template-columns:1fr; gap:16px; }
+  #about .about-visual{ max-width:140px; margin:0 auto; }
+  #music .record-crate{ --rc:88px; }
+}
