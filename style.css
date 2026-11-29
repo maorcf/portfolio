@@ -2252,7 +2252,9 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 /* Hero without the record crate (Nov 29 2026): on mobile push the arrow + button to the bottom of the hero */
 @media (max-width:809px){ .hero.hero-ethan > .hero-scroll{ margin-top:auto; } }
 
-/* Artwork page: "That's my / Playground / of creativity" (Nov 29) */
-.pg-line{ display:block; font-size:.4em; line-height:1; letter-spacing:-0.02em; position:relative; z-index:3; }
-.pg-line-top{ margin-bottom:calc(1.42em / .4); }
-.pg-line-bottom{ margin-top:calc(.75em / .4); }
+/* Artwork page: "That's my  Playground  of creativity" on one line (Nov 29) */
+.pg-title-row{ position:relative; display:inline-block; }
+.pg-line{ position:absolute; bottom:.28em; font-size:.36em; line-height:1; letter-spacing:-0.02em; white-space:nowrap; z-index:3; }
+.pg-line-left{ right:100%; margin-right:calc(.72em / .36); }
+.pg-line-right{ left:100%; margin-left:calc(.45em / .36); }
+@media (max-width:720px){ .pg-line{ font-size:.3em; } .pg-line-left{ margin-right:calc(.22em / .3); } .pg-line-right{ margin-left:calc(.22em / .3); } .pg-title .pg-title-spark{ display:none; } }
