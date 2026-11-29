@@ -2323,7 +2323,7 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .page-title-contact + main footer{ margin-top:140px; }
 @media (max-width:720px){
   .page-title.page-title-contact{ padding:52px 24px 0; }
-  main.wrap > .contact-list{ margin-top:44px; gap:28px; }
+  main.wrap > .contact-list{ margin-top:96px; gap:28px; }
   .contact-value{ font-size:17px; }
 }
 
