@@ -2253,4 +2253,4 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 @media (max-width:809px){ .hero.hero-ethan > .hero-scroll{ margin-top:auto; } }
 
 /* Artwork page: "My personal" line the Playground sign hangs from (Nov 29) */
-.pg-kicker{ display:block; font-size:.86em; line-height:1; letter-spacing:-0.03em; margin-bottom:calc(1.4em / .86); position:relative; z-index:3; }
+.pg-kicker{ display:block; font-size:.86em; line-height:1; margin-top:calc(-.46em / .86); letter-spacing:-0.03em; margin-bottom:calc(1.4em / .86); position:relative; z-index:3; }
