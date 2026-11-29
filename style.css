@@ -2287,3 +2287,14 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
   .h3d-hud{ display:none; }
   .h3d-focus{ flex-wrap:wrap; justify-content:center; border-radius:18px; padding:12px; white-space:normal; width:calc(100% - 32px); box-sizing:border-box; gap:8px 14px; }
 }
+/* end of the WebGL hallway: way back to the Playground grid */
+.h3d-end{ position:fixed; left:50%; bottom:24px; transform:translate(-50%,12px); display:flex; align-items:center; gap:6px; background:#fff; border:1.5px solid var(--ink); border-radius:999px; padding:8px; opacity:0; visibility:hidden; pointer-events:auto; transition:opacity .35s, transform .35s, visibility 0s linear .35s; font:600 14px Inter, sans-serif; white-space:nowrap; }
+.h3d-end p{ margin:0; }
+.h3d-end-on .h3d-end{ opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .35s, transform .35s, visibility 0s; }
+.h3d-end-on .h3d-label{ opacity:0 !important; }
+.h3d-end-grid{ background:#5B4CE0; color:#fff; text-decoration:none; border-radius:999px; padding:10px 16px; }
+.h3d-end-grid:hover{ background:var(--ink); }
+.h3d-end-top{ background:none; border:0; font:inherit; color:var(--ink); cursor:pointer; padding:10px 12px; }
+@media (max-width:809px){ .h3d-end{ flex-wrap:wrap; justify-content:center; border-radius:18px; padding:12px; white-space:normal; width:calc(100% - 32px); box-sizing:border-box; gap:8px 12px; } .h3d-end p{ width:100%; text-align:center; } }
+/* WebGL hallway: no "Back to the grid" button over the start view (the end-of-hallway bar has it) */
+.hall3d .hallway-section > .section-head .read-link{ display:none; }
