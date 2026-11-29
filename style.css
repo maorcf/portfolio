@@ -2311,18 +2311,21 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
   .floating-nav nav.wrap .nav-cta-m{ display:inline-flex !important; margin-left:auto; margin-right:16px; padding:8px 14px; font-size:13px; }
 }
 
-/* Contact page (Nov 29) */
-.contact-list{ max-width:900px; margin:24px auto 0; padding:0 !important; border-top:1px solid rgba(0,0,0,.12); }
-.contact-row{ display:grid; grid-template-columns:140px 1fr auto; align-items:center; gap:24px; padding:30px 4px; border-bottom:1px solid rgba(0,0,0,.12); color:var(--ink); text-decoration:none; transition:padding .3s ease; }
-.contact-label{ font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-.contact-value{ font-size:clamp(22px, 3vw, 36px); font-weight:600; letter-spacing:-0.02em; overflow-wrap:anywhere; }
-.contact-arrow{ display:flex; transition:transform .3s ease; }
-.contact-row:hover{ padding-left:14px; }
-.contact-row:hover .contact-arrow{ transform:translate(3px,-3px); }
-.page-title-contact + main footer{ margin-top:80px; }
+/* Contact page (Nov 29): small, clean centered block */
+.page-title.page-title-contact{ padding:72px 24px 0; }
+.page-title.page-title-contact h1{ font-size:clamp(34px, 4vw, 48px); }
+.page-title.page-title-contact p{ font-size:14px; max-width:420px; margin-top:12px; }
+.contact-list{ max-width:520px; margin:40px auto 0; padding:0 !important; border-top:1px solid rgba(0,0,0,.1); }
+.contact-row{ display:grid; grid-template-columns:96px 1fr auto; align-items:center; gap:16px; padding:16px 2px; border-bottom:1px solid rgba(0,0,0,.1); color:var(--ink); text-decoration:none; }
+.contact-label{ font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.contact-value{ font-size:16px; font-weight:600; overflow-wrap:anywhere; transition:color .2s; }
+.contact-arrow{ display:flex; transition:transform .25s ease; }
+.contact-arrow svg{ width:15px; height:15px; }
+.contact-row:hover .contact-value{ color:var(--muted); }
+.contact-row:hover .contact-arrow{ transform:translate(2px,-2px); }
+.page-title-contact + main footer{ margin-top:120px; }
 @media (max-width:720px){
-  .contact-row{ grid-template-columns:1fr auto; gap:6px 16px; padding:22px 0; }
-  .contact-label{ grid-column:1 / -1; }
-  .contact-value{ font-size:22px; }
-  .contact-row:hover{ padding-left:0; }
+  .page-title.page-title-contact{ padding-top:48px; }
+  .contact-row{ grid-template-columns:84px 1fr auto; gap:12px; }
+  .contact-value{ font-size:15px; }
 }
