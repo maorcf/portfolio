@@ -2255,6 +2255,6 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 /* Artwork page: "That's my  Playground  of creativity" on one line (Nov 29) */
 .pg-title-row{ position:relative; display:inline-block; }
 .pg-line{ position:absolute; bottom:.28em; font-size:.36em; line-height:1; letter-spacing:-0.02em; white-space:nowrap; z-index:3; }
-.pg-line-left{ right:100%; margin-right:calc(.72em / .36); }
-.pg-line-right{ left:100%; margin-left:calc(.45em / .36); }
+.pg-line-left{ right:100%; margin-right:calc(1.15em / .36); }
+.pg-line-right{ left:100%; margin-left:calc(.9em / .36); }
 @media (max-width:720px){ .pg-line{ font-size:.3em; } .pg-line-left{ margin-right:calc(.22em / .3); } .pg-line-right{ margin-left:calc(.22em / .3); } .pg-title .pg-title-spark{ display:none; } }
