@@ -2326,3 +2326,17 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   main.wrap > .contact-list{ margin-top:44px; gap:28px; }
   .contact-value{ font-size:17px; }
 }
+
+/* KPIs: one row of three on mobile (Nov 29) */
+@media (max-width:809px){
+  .kc-grid{ grid-template-columns:repeat(3,1fr); gap:10px; }
+  .kc, .kc:first-child, .kc:last-child{ padding:0; }
+  .kc-label, main.cs3-airy .kc-label{ font-size:13px; line-height:1.25; min-height:2.5em; }
+  .kc-plot{ height:130px; gap:6px; margin-top:40px; }
+  .kc-bar{ width:42%; border-radius:8px 8px 0 0; }
+  .kc-bar em{ left:-10px; right:-10px; padding-bottom:6px; }
+  .kc-bar.is-old em{ font-size:13px; }
+  .kc-bar.is-new em{ font-size:20px; }
+  .kc-axis{ gap:6px; margin-top:8px; }
+  .kc-axis span{ width:42%; font-size:8.5px; letter-spacing:0; white-space:normal; line-height:1.2; }
+}
