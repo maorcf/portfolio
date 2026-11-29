@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Inter:wght@600&display=swap">
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 <style>
+  .embed .header,.embed .howto,.embed .mobile-nav{display:none!important}
 /* The hero is designed on a 1728 × 899 frame. --u is one design pixel, so the
    composition scales with the window and keeps the Figma proportions. */
 :root{
@@ -310,7 +312,8 @@ export default function App() {
     }
   }
   btn.addEventListener('click', start);
-  start(); // ask for the camera right away, no click needed
+  /* ask for the camera right away, no click needed (inside the 3D hallway, ?embed, it waits for the button) */
+  if (!document.documentElement.classList.contains('embed')) start();
 })();
 </script>
 

@@ -6,7 +6,9 @@
 <title>Hand Particle Interaction | Maor Cohen Falah</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 <style>
+  .embed .intro-overlay,.embed .back-link{display:none!important}
   * {
     box-sizing: border-box;
   }
@@ -417,7 +419,11 @@ const camera = new Camera(video, {
 
 });
 
-camera.start();
+/* inside the 3D hallway (?embed) the camera waits for a click on the screen */
+if(document.documentElement.classList.contains('embed')){
+  var instr=document.querySelector('.instruction');if(instr)instr.textContent='👋 Click, then raise your hand to push the letters';
+  addEventListener('pointerdown',function(){if(!window.__camOn){window.__camOn=1;camera.start();}});
+}else camera.start();
 
 
 /* -----------------------------

@@ -5,6 +5,8 @@
 (function(){
   var sec = document.getElementById('playground-teaser');
   if(!sec) return;
+  /* the hallway page uses the WebGL version (hallway-3d.js) when it can */
+  if(document.documentElement.classList.contains('hall3d') && sec.classList.contains('hallway-section')) return;
   /* the hallway page is opened on purpose to walk through, so it runs even with reduced motion (it only moves while you scroll) */
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sec.classList.contains('hallway-section')) return;
   if(!(window.CSS && CSS.supports('transform-style', 'preserve-3d'))) return;
