@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=450">
+<link rel="stylesheet" href="style.css?v=451">
 <script>try{if(sessionStorage.getItem('pt'))document.documentElement.classList.add('pt-enter')}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -86,12 +86,12 @@
       <p class="lead"><span class="lead-strong">I’m Maor Cohen Falah, a UX/UI and graphic designer.</span></p>
       <p class="hero-sub">Turning ideas into digital experiences</p>
       <p class="hero-funfact"><b>Fun fact:</b> I’m a ceramicist.</p>
+      <button type="button" class="music-cta" aria-expanded="false" aria-controls="musicPanel"><span class="music-cta-ico" aria-hidden="true"></span>Hear what I’m listening to</button>
       <a href="#work" class="hero-scroll" aria-label="Scroll down"><svg viewBox="0 0 12 18" width="12" height="18" fill="none" aria-hidden="true"><path d="M6 1v15M1.5 11.5 6 16l4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="hero-actions">
         <a href="#work" class="hbtn hbtn-primary">View my work</a>
       </div>
       <div class="music-drawer">
-        <button type="button" class="music-tab" aria-expanded="false" aria-controls="musicPanel"><span class="music-tab-ico" aria-hidden="true"></span><span>On my turntable</span></button>
         <aside id="musicPanel" class="music-panel" aria-label="Songs I love">
           <button type="button" class="music-close" aria-label="Close music panel">&times;</button>
           <div class="record-crate rc-vertical" aria-label="Songs I love">
@@ -292,13 +292,13 @@
 /* hero music side panel: the tab on the right edge slides the record crate in */
 (function(){
   var d=document.querySelector('.music-drawer'); if(!d) return;
-  var tab=d.querySelector('.music-tab'), panel=d.querySelector('.music-panel');
+  var tab=document.querySelector('.music-cta'), panel=d.querySelector('.music-panel');
   function set(open){ d.classList.toggle('is-open',open); tab.setAttribute('aria-expanded',open); panel.setAttribute('aria-hidden',!open); panel.inert=!open; }
   set(false);
   tab.addEventListener('click',function(){ set(!d.classList.contains('is-open')); });
   d.querySelector('.music-close').addEventListener('click',function(){ set(false); tab.focus(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && d.classList.contains('is-open')){ set(false); tab.focus(); } });
-  document.addEventListener('click',function(e){ if(d.classList.contains('is-open') && !d.contains(e.target)) set(false); });
+  document.addEventListener('click',function(e){ if(d.classList.contains('is-open') && !d.contains(e.target) && !tab.contains(e.target)) set(false); });
 })();
 </script>
 <script src="script.js?v=145"></script>
