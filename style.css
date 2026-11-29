@@ -2251,3 +2251,6 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 }
 /* Hero without the record crate (Nov 29 2026): on mobile push the arrow + button to the bottom of the hero */
 @media (max-width:809px){ .hero.hero-ethan > .hero-scroll{ margin-top:auto; } }
+
+/* Artwork page: "My personal" line the Playground sign hangs from (Nov 29) */
+.pg-kicker{ display:block; font-size:.4em; line-height:1; letter-spacing:-0.02em; margin-bottom:calc(1.42em / .4); position:relative; z-index:3; }
