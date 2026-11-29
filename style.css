@@ -2288,7 +2288,7 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
   .h3d-focus{ flex-wrap:wrap; justify-content:center; border-radius:18px; padding:12px; white-space:normal; width:calc(100% - 32px); box-sizing:border-box; gap:8px 14px; }
 }
 /* end of the WebGL hallway: way back to the Playground grid */
-.h3d-end{ position:fixed; left:50%; bottom:24px; transform:translate(-50%,12px); display:flex; align-items:center; gap:12px; background:#fff; border:1.5px solid var(--ink); border-radius:999px; padding:8px 8px 8px 22px; opacity:0; visibility:hidden; pointer-events:auto; transition:opacity .35s, transform .35s, visibility 0s linear .35s; font:600 14px Inter, sans-serif; white-space:nowrap; }
+.h3d-end{ position:fixed; left:50%; bottom:24px; transform:translate(-50%,12px); display:flex; align-items:center; gap:6px; background:#fff; border:1.5px solid var(--ink); border-radius:999px; padding:8px; opacity:0; visibility:hidden; pointer-events:auto; transition:opacity .35s, transform .35s, visibility 0s linear .35s; font:600 14px Inter, sans-serif; white-space:nowrap; }
 .h3d-end p{ margin:0; }
 .h3d-end-on .h3d-end{ opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .35s, transform .35s, visibility 0s; }
 .h3d-end-on .h3d-label{ opacity:0 !important; }

@@ -164,7 +164,16 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);cssR.setSize(innerWidth,innerHeight);});
 
 const startZ=Z0+6.5,endZ=zc-1.2;
-endW.position.set(0,H/2,zc-6);  /* end wall a few metres past the last work, so the walk stops with the corridor still in view */
+endW.position.set(0,H/2,zc-6);
+/* closing words on the end wall, like vinyl lettering in a gallery */
+{const c=document.createElement('canvas');c.width=2048;c.height=1024;const g=c.getContext('2d');
+ g.fillStyle='#161616';g.textAlign='center';g.textBaseline='middle';
+ g.font='800 150px Inter, Helvetica, Arial, sans-serif';g.fillText('Hope you enjoyed',1024,380);g.fillText('the walk.',1024,550);
+ g.fillStyle='#555';g.font='600 58px Inter, Helvetica, Arial, sans-serif';g.fillText('Thanks for visiting, Maor',1024,740);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.3),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.6}));
+ m.position.set(0,1.75,zc-6+.003);scene.add(m);
+ const sl=new THREE.SpotLight(0xffe9cc,10,8,Math.PI/6,.7,1.6);sl.position.set(0,H-.1,zc-4.5);sl.target.position.set(0,1.7,zc-6);scene.add(sl,sl.target);}  /* end wall a few metres past the last work, so the walk stops with the corridor still in view */
 /* click a work: the camera glides to stand straight in front of it; scroll, Esc or Back returns to the walk */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 const boxes=arts.filter(a=>a.grp).map(a=>a.grp.children[0]);
