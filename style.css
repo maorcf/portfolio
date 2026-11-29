@@ -2340,3 +2340,15 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   .kc-axis{ gap:6px; margin-top:8px; }
   .kc-axis span{ width:42%; font-size:8.5px; letter-spacing:0; white-space:normal; line-height:1.2; }
 }
+
+/* About: "On my turntable" record crate (record-crate.js), horizontal row (moved off the home hero, Nov 29 2026) */
+#music.about{ padding-top:16px; scroll-margin-top:90px; }
+#music .section-head{ margin-bottom:6px; }
+#music .music-note{ margin:0; color:var(--muted); font-size:15px; }
+#music .record-crate{ --rc:140px; --rt:7px; max-width:none; margin:36px auto 0; }
+#music .rc-title{ font-size:11px; }
+#music .rc-now{ margin-top:26px; font-size:14px; }
+@media (max-width:809px){
+  #music .record-crate{ --rc:104px; margin-top:28px; }
+  #music .rc-stage{ margin:0 -16px; }
+}
