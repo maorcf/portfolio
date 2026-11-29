@@ -2375,12 +2375,9 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   .music-panel{ width:min(300px, 86vw); padding:64px 20px 24px; }
     .hero.hero-ethan .music-panel .record-crate.rc-vertical{ --rc:128px; display:flex; }
 }
-@media (prefers-reduced-motion:reduce){ .music-panel{ transition:none; } .music-cta:hover .music-cta-ico{ animation:none; } }
+@media (prefers-reduced-motion:reduce){ .music-panel{ transition:none; } }
 /* the small call to action that opens the music panel: bottom-right on desktop (mirrors the fun fact), under it on mobile */
 .hero.hero-ethan > .music-cta{ display:inline-flex; align-items:center; gap:8px; padding:0; border:0; background:none; font:500 16px/1.2 'Inter', sans-serif; letter-spacing:-0.01em; color:var(--muted); cursor:pointer; z-index:6; transition:color .2s; }
 .hero.hero-ethan > .music-cta:hover, .hero.hero-ethan > .music-cta[aria-expanded="true"]{ color:var(--ink); }
-.music-cta-ico{ width:18px; height:18px; flex:none; border-radius:50%; background:radial-gradient(circle, var(--violet) 0 2.5px, #141414 3px 3.5px, transparent 3.5px), repeating-radial-gradient(circle, #141414 0 1px, #333 1px 2px); }
-.music-cta:hover .music-cta-ico, .music-cta[aria-expanded="true"] .music-cta-ico{ animation:musicSpin 1.6s linear infinite; }
-@keyframes musicSpin{ to{ transform:rotate(360deg); } }
 @media (min-width:810px){ .hero.hero-ethan > .music-cta{ position:absolute; right:6.9vw; bottom:calc(6vh + 96px); } }
 @media (max-width:809px){ .hero.hero-ethan > .music-cta{ order:3; align-self:flex-start; margin-top:12px; font-size:15px; } }
