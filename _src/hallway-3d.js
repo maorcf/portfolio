@@ -42,7 +42,7 @@ const camera=new THREE.PerspectiveCamera(SMALL?62:50,innerWidth/innerHeight,.05,
 const W=4.6, H=3.4, GAP=3.4;
 const slots=[];let last=null;
 WORKS.forEach(w=>{if(w[0]!==last){slots.push({cat:w[0]});last=w[0];}slots.push({w});});
-const LEN=(slots.length+3)*GAP;
+const LEN=(slots.length+6)*GAP;
 const Z0=-2;
 
 function ltex(src,rx,ry,srgb){const t=new THREE.TextureLoader().load(src);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t;}
@@ -60,7 +60,8 @@ const fl=plane(W,LEN,floorMat);fl.rotation.x=-Math.PI/2;fl.position.set(0,0,Z0-L
 const ce=plane(W,LEN,ceilMat);ce.rotation.x=Math.PI/2;ce.position.set(0,H,Z0-LEN/2+GAP);
 const wl=plane(LEN,H,wallMat);wl.rotation.y=Math.PI/2;wl.position.set(-W/2,H/2,Z0-LEN/2+GAP);
 const wr=plane(LEN,H,wallMat);wr.rotation.y=-Math.PI/2;wr.position.set(W/2,H/2,Z0-LEN/2+GAP);
-const endW=plane(W,H,wallMat.clone());endW.position.set(0,H/2,Z0-LEN+GAP);
+const endMat=wallMat.clone();endMat.map=wallMat.map.clone();endMat.map.repeat.set(W/2,H/2);endMat.normalMap=wallMat.normalMap.clone();endMat.normalMap.repeat.set(W/2,H/2);
+const endW=plane(W,H,endMat);
 // shadow gap baseboard + ceiling reveal
 const gapMat=new THREE.MeshStandardMaterial({color:0x5c5a56,roughness:.8});
 [-1,1].forEach(s=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.012,.02,LEN),gapMat);b.position.set(s*(W/2-.004),.07,Z0-LEN/2+GAP);scene.add(b);
@@ -150,16 +151,18 @@ const NFILL=2,fills=[];for(let i=0;i<NFILL;i++){const p=new THREE.PointLight(0xf
 /* ---------- scroll walk ---------- */
 const ui=document.createElement('div');ui.className='h3d-ui';
 ui.innerHTML='<div class="h3d-hud">Scroll to walk · Click a work to see it up close</div><div class="h3d-label"></div>'+
- '<div class="h3d-focus"><div class="fc-cat"></div><div class="fc-title"></div><a class="fc-open">Open project ↗</a><button class="fc-back" type="button">← Back to the hallway</button></div>';
+ '<div class="h3d-focus"><div class="fc-cat"></div><div class="fc-title"></div><a class="fc-open">Open project ↗</a><button class="fc-back" type="button">← Back to the hallway</button></div>'+
+ '<div class="h3d-end"><p>That’s the whole hallway</p><a class="h3d-end-grid" href="playground.html">Back to the grid</a><button class="h3d-end-top" type="button">Walk again ↑</button></div>';
 document.body.appendChild(ui);
 const labelEl=ui.querySelector('.h3d-label');
+ui.querySelector('.h3d-end-top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 let target=0,cur=0;
 function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;target=m>0?Math.min(1,scrollY/m):0;document.body.classList.toggle('h3d-walking',scrollY>40);}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-const mouse={x:0,y:0};addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5;});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);cssR.setSize(innerWidth,innerHeight);});
 
-const startZ=Z0+6.5,endZ=zc-GAP+1.5;
+const startZ=Z0+6.5,endZ=zc-1.2;
+endW.position.set(0,H/2,zc-6);  /* end wall a few metres past the last work, so the walk stops with the corridor still in view */
 /* click a work: the camera glides to stand straight in front of it; scroll, Esc or Back returns to the walk */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 const boxes=arts.filter(a=>a.grp).map(a=>a.grp.children[0]);
@@ -185,10 +188,10 @@ function frame(){
   const z=startZ+(endZ-startZ)*cur;
   let yaw=0,best=null,bd=1e9;
   for(const a of arts){const d=a.z-(z-2.2);if(Math.abs(d)<bd){bd=Math.abs(d);best=a;}}
-  if(best&&best.grp){const k=Math.max(0,1-bd/GAP);yaw=-best.side*.42*k*k*(3-2*k);}
+  /* the walk looks straight ahead (turning toward each work made long scrolls dizzying); click a work to face it */
   /* walking pose */
-  const wp=new THREE.Vector3(0,1.62,z),wy=yaw-mouse.x*.1;
-  let P=wp,Y=wy,pitch=-mouse.y*.05;
+  const wp=new THREE.Vector3(0,1.62,z),wy=0;
+  let P=wp,Y=wy,pitch=0;
   if(focus){ /* stand back far enough that the whole work fits the screen, eye level with its centre */
     const hf=Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect);const vf=camera.fov*Math.PI/360;
     const need=Math.max((focus.w2/2+.25)/Math.tan(hf),(focus.h2/2+.22)/Math.tan(vf));const dist=Math.min(need,W-.5);
@@ -197,7 +200,7 @@ function frame(){
   fk=Math.min(1,fk+dt/1.1);const k=ease(fk);
   if(fk<1){camera.position.lerpVectors(fromPos,P,k);camera.rotation.set(pitch*k,fromYaw+(Y-fromYaw)*k,0,'YXZ');}
   else{camera.position.copy(P);camera.rotation.set(pitch,Y,0,'YXZ');}
-  if(!focus&&fk>=1){camera.position.x+=Math.sin(cur*40)*.012;}
+  const atEnd=!focus&&target>.97;document.body.classList.toggle('h3d-end-on',atEnd);
   labelEl.textContent=best&&best.title?best.cat+'  ·  '+best.title:'';labelEl.style.opacity=best&&best.title&&bd<1.2?1:0;
   const cz=camera.position.z;
   const near=arts.filter(a=>a.grp&&a.z<cz+1.5).sort((a,b)=>b.z-a.z).slice(0,NSPOT);
