@@ -2258,3 +2258,8 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 .pg-line-left{ right:100%; margin-right:calc(1.45em / .36); }
 .pg-line-right{ left:100%; margin-left:calc(1.2em / .36); }
 @media (max-width:720px){ .pg-line{ font-size:.3em; } .pg-line-left{ margin-right:calc(.22em / .3); } .pg-line-right{ margin-left:calc(.22em / .3); } .pg-title .pg-title-spark{ display:none; } }
+/* Mobile: fun fact moves down, just above the scroll arrow (Nov 29) */
+@media (max-width:809px){
+  .hero.hero-ethan .hero-funfact{ order:3; margin-top:auto; }
+  .hero.hero-ethan > .hero-scroll{ margin-top:36px; }
+}
