@@ -2253,7 +2253,7 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 @media (max-width:809px){ .hero.hero-ethan > .hero-scroll{ margin-top:auto; } }
 
 /* Artwork page: "That's my  Playground  of creativity" on one line (Nov 29) */
-.pg-title-row{ position:relative; display:inline-block; }
+.pg-title-row{ position:relative; display:inline-block; perspective:800px; }
 .pg-line{ position:absolute; bottom:.28em; font-size:.36em; line-height:1; letter-spacing:-0.02em; white-space:nowrap; z-index:3; }
 .pg-line-left{ right:100%; margin-right:calc(1.15em / .36); }
 .pg-line-right{ left:100%; margin-left:calc(.9em / .36); }
