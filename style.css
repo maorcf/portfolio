@@ -2251,3 +2251,8 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 }
 /* Hero without the record crate (Nov 29 2026): on mobile push the arrow + button to the bottom of the hero */
 @media (max-width:809px){ .hero.hero-ethan > .hero-scroll{ margin-top:auto; } }
+
+/* Artwork page: "That's my / Playground / of creativity" (Nov 29) */
+.pg-line{ display:block; font-size:.4em; line-height:1; letter-spacing:-0.02em; position:relative; z-index:3; }
+.pg-line-top{ margin-bottom:calc(1.42em / .4); }
+.pg-line-bottom{ margin-top:calc(.75em / .4); }
