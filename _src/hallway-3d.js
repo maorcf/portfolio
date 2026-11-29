@@ -154,7 +154,7 @@ const NFILL=2,fills=[];for(let i=0;i<NFILL;i++){const p=new THREE.PointLight(0xf
 const ui=document.createElement('div');ui.className='h3d-ui';
 ui.innerHTML='<div class="h3d-hud">Scroll to walk · Click a work to see it up close</div><div class="h3d-label"></div>'+
  '<div class="h3d-focus"><div class="fc-cat"></div><div class="fc-title"></div><a class="fc-open">Open project ↗</a><button class="fc-back" type="button">← Back to the hallway</button></div>'+
- '<div class="h3d-end"><p>That’s the whole hallway</p><a class="h3d-end-grid" href="playground.html">Back to the grid</a><button class="h3d-end-top" type="button">Walk again ↑</button></div>';
+ '<div class="h3d-end"><a class="h3d-end-grid" href="playground.html">Back to the grid</a><button class="h3d-end-top" type="button">Walk again ↑</button></div>';
 document.body.appendChild(ui);
 const labelEl=ui.querySelector('.h3d-label');
 ui.querySelector('.h3d-end-top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
