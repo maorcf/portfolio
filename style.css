@@ -2298,3 +2298,31 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 @media (max-width:809px){ .h3d-end{ flex-wrap:wrap; justify-content:center; border-radius:18px; padding:12px; white-space:normal; width:calc(100% - 32px); box-sizing:border-box; gap:8px 12px; } .h3d-end p{ width:100%; text-align:center; } }
 /* WebGL hallway: no "Back to the grid" button over the start view (the end-of-hallway bar has it) */
 .hall3d .hallway-section > .section-head .read-link{ display:none; }
+
+/* Header CTA: "Let's talk" mailto button, desktop + mobile (Nov 29) */
+.nav-links a.nav-cta, a.nav-cta{
+  display:inline-flex; align-items:center; background:transparent; color:var(--ink); border:1.5px solid var(--ink); border-radius:4px;
+  padding:7px 15px; font-size:14px; font-weight:600; line-height:1; text-decoration:none; transition:background-color .25s ease, color .25s ease;
+}
+.nav-links a.nav-cta:hover, a.nav-cta:hover{ background:var(--ink); color:#fff; }
+.nav-right{ align-items:center; }
+.nav-cta-m{ display:none !important; }
+@media (max-width:720px){
+  .floating-nav nav.wrap .nav-cta-m{ display:inline-flex !important; margin-left:auto; margin-right:16px; padding:8px 14px; font-size:13px; }
+}
+
+/* Contact page (Nov 29): clean, left-aligned, no rules/arrows */
+.page-title.page-title-contact{ max-width:1080px; margin:0 auto; padding:88px 24px 0; text-align:left; }
+.page-title.page-title-contact h1{ font-size:clamp(34px, 4vw, 48px); }
+.page-title.page-title-contact p{ font-size:15px; max-width:440px; margin:14px 0 0; }
+main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important; display:flex; flex-direction:column; gap:32px; }
+.contact-row{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; color:var(--ink); text-decoration:none; width:max-content; max-width:100%; }
+.contact-label{ font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.contact-value{ font-size:18px; font-weight:600; overflow-wrap:anywhere; transition:color .2s; }
+.contact-row:hover .contact-value{ color:var(--muted); }
+.page-title-contact + main footer{ margin-top:140px; }
+@media (max-width:720px){
+  .page-title.page-title-contact{ padding:52px 24px 0; }
+  main.wrap > .contact-list{ margin-top:44px; gap:28px; }
+  .contact-value{ font-size:17px; }
+}
