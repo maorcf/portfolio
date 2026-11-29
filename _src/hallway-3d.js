@@ -39,39 +39,41 @@ scene.fog=new THREE.Fog(0xcfcbc3, 22, 60);
 const camera=new THREE.PerspectiveCamera(SMALL?62:50,innerWidth/innerHeight,.05,80);
 
 /* ---------- corridor ---------- */
-const W=4.6, H=3.4, GAP=3.4;
+const W=3.4, H=3.3, GAP=3.4, TRK=.95;  /* corridor width/height, depth per slot, ceiling track offset */
 const slots=[];let last=null;
 WORKS.forEach(w=>{if(w[0]!==last){slots.push({cat:w[0]});last=w[0];}slots.push({w});});
 const LEN=(slots.length+6)*GAP;
 const Z0=-2;
+/* the corridor also runs ~10m behind the start point, so the first view is framed by walls edge to edge */
+const LEN2=LEN+10, ZC=Z0+GAP+10-LEN2/2;
 
 function ltex(src,rx,ry,srgb){const t=new THREE.TextureLoader().load(src);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t;}
 /* scanned textures from Poly Haven (CC0): smooth_concrete_floor, white_plaster_02 */
 const FT=3.6;
-const floorMat=new THREE.MeshStandardMaterial({map:ltex('hallway-floor.jpg',W/FT,LEN/FT,true),roughnessMap:ltex('hallway-floor-rough.jpg',W/FT,LEN/FT),
-  normalMap:ltex('hallway-floor-normal.jpg',W/FT,LEN/FT),normalScale:new THREE.Vector2(.45,.45),roughness:.9,color:0xf2efe9,metalness:0,envMapIntensity:.9});
+const floorMat=new THREE.MeshStandardMaterial({map:ltex('hallway-floor.jpg',W/FT,LEN2/FT,true),roughnessMap:ltex('hallway-floor-rough.jpg',W/FT,LEN2/FT),
+  normalMap:ltex('hallway-floor-normal.jpg',W/FT,LEN2/FT),normalScale:new THREE.Vector2(.45,.45),roughness:.9,color:0xf2efe9,metalness:0,envMapIntensity:.9});
 const WT=2.0;
-const wallMat=new THREE.MeshStandardMaterial({map:ltex('hallway-wall.jpg',LEN/WT,H/WT,true),normalMap:ltex('hallway-wall-normal.jpg',LEN/WT,H/WT),
+const wallMat=new THREE.MeshStandardMaterial({map:ltex('hallway-wall.jpg',LEN2/WT,H/WT,true),normalMap:ltex('hallway-wall-normal.jpg',LEN2/WT,H/WT),
   normalScale:new THREE.Vector2(.35,.35),roughness:.93});
 const ceilMat=new THREE.MeshStandardMaterial({color:0xf2f1ee,roughness:.95});
 
 function plane(w,h,mat){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h,1,1),mat);m.receiveShadow=true;scene.add(m);return m;}
-const fl=plane(W,LEN,floorMat);fl.rotation.x=-Math.PI/2;fl.position.set(0,0,Z0-LEN/2+GAP);
-const ce=plane(W,LEN,ceilMat);ce.rotation.x=Math.PI/2;ce.position.set(0,H,Z0-LEN/2+GAP);
-const wl=plane(LEN,H,wallMat);wl.rotation.y=Math.PI/2;wl.position.set(-W/2,H/2,Z0-LEN/2+GAP);
-const wr=plane(LEN,H,wallMat);wr.rotation.y=-Math.PI/2;wr.position.set(W/2,H/2,Z0-LEN/2+GAP);
+const fl=plane(W,LEN2,floorMat);fl.rotation.x=-Math.PI/2;fl.position.set(0,0,ZC);
+const ce=plane(W,LEN2,ceilMat);ce.rotation.x=Math.PI/2;ce.position.set(0,H,ZC);
+const wl=plane(LEN2,H,wallMat);wl.rotation.y=Math.PI/2;wl.position.set(-W/2,H/2,ZC);
+const wr=plane(LEN2,H,wallMat);wr.rotation.y=-Math.PI/2;wr.position.set(W/2,H/2,ZC);
 const endMat=wallMat.clone();endMat.map=wallMat.map.clone();endMat.map.repeat.set(W/2,H/2);endMat.normalMap=wallMat.normalMap.clone();endMat.normalMap.repeat.set(W/2,H/2);
 const endW=plane(W,H,endMat);
 // shadow gap baseboard + ceiling reveal
 const gapMat=new THREE.MeshStandardMaterial({color:0x5c5a56,roughness:.8});
-[-1,1].forEach(s=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.012,.02,LEN),gapMat);b.position.set(s*(W/2-.004),.07,Z0-LEN/2+GAP);scene.add(b);
-  const r=new THREE.Mesh(new THREE.BoxGeometry(.03,.025,LEN),gapMat);r.position.set(s*(W/2-.01),H-.012,Z0-LEN/2+GAP);scene.add(r);});
+[-1,1].forEach(s=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.012,.02,LEN2),gapMat);b.position.set(s*(W/2-.004),.07,ZC);scene.add(b);
+  const r=new THREE.Mesh(new THREE.BoxGeometry(.03,.025,LEN2),gapMat);r.position.set(s*(W/2-.01),H-.012,ZC);scene.add(r);});
 
 // ceiling: recessed linear light + track with spots
 const stripMat=new THREE.MeshBasicMaterial({color:new THREE.Color(1.0,0.98,0.94).multiplyScalar(1.6)});
-const strip=new THREE.Mesh(new THREE.BoxGeometry(.16,.02,LEN-1),stripMat);strip.position.set(0,H-.005,Z0-LEN/2+GAP);scene.add(strip);
+const strip=new THREE.Mesh(new THREE.BoxGeometry(.16,.02,LEN2-1),stripMat);strip.position.set(0,H-.005,ZC);scene.add(strip);
 const trackMat=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.45,metalness:.6});
-[-1,1].forEach(s=>{const t=new THREE.Mesh(new THREE.BoxGeometry(.035,.03,LEN-1),trackMat);t.position.set(s*1.25,H-.015,Z0-LEN/2+GAP);scene.add(t);});
+[-1,1].forEach(s=>{const t=new THREE.Mesh(new THREE.BoxGeometry(.035,.03,LEN2-1),trackMat);t.position.set(s*TRK,H-.015,ZC);scene.add(t);});
 
 // fill light from the strip (cheap): a few rect-ish point lights spaced along, plus hemi
 scene.add(new THREE.HemisphereLight(0xffffff,0xb8afa2,.42));
@@ -129,7 +131,7 @@ slots.forEach((s,i)=>{
   if(!s.w2)box.scale.set(1.4,1,.035);
   grp.position.set(side*(W/2-.02),1.6,z);grp.rotation.y=-side*Math.PI/2;scene.add(grp);
   // track spot fixture aiming at the work
-  const fx=new THREE.Mesh(spotFixGeo,trackMat);fx.position.set(side*1.25,H-.12,z+.9);fx.lookAt(side*(W/2),1.6,z);fx.rotateX(Math.PI/2);scene.add(fx);
+  const fx=new THREE.Mesh(spotFixGeo,trackMat);fx.position.set(side*TRK,H-.12,z+.9);fx.lookAt(side*(W/2),1.6,z);fx.rotateX(Math.PI/2);scene.add(fx);
   {const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');
    g.fillStyle='#fdfcf9';g.fillRect(0,0,512,256);g.fillStyle='#111';g.font='700 46px Inter, Helvetica, Arial, sans-serif';
    const words=title.split(' ');let line='',y=70;for(const wd of words){const tt=line?line+' '+wd:wd;if(g.measureText(tt).width>450){g.fillText(line,32,y);y+=54;line=wd;}else line=tt;}g.fillText(line,32,y);
@@ -205,7 +207,7 @@ function frame(){
   const cz=camera.position.z;
   const near=arts.filter(a=>a.grp&&a.z<cz+1.5).sort((a,b)=>b.z-a.z).slice(0,NSPOT);
   spots.forEach((L,i)=>{const a=near[i];if(!a){L.intensity=0;return;}L.intensity=18;
-    L.position.set(a.side*1.25,H-.18,a.z+.9);L.target.position.set(a.side*(W/2),1.55,a.z);});
+    L.position.set(a.side*TRK,H-.18,a.z+.9);L.target.position.set(a.side*(W/2),1.55,a.z);});
   fills.forEach((p,i)=>p.position.set(0,H-.35,Math.round(cz/GAP)*GAP-(i)*GAP*1.5));
   /* live pages run only when close (or focused), so at most one iframe works at a time */
   let liveOn=false;
