@@ -2340,3 +2340,44 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   .kc-axis{ gap:6px; margin-top:8px; }
   .kc-axis span{ width:42%; font-size:8.5px; letter-spacing:0; white-space:normal; line-height:1.2; }
 }
+
+
+/* About: tighter top so the pottery strip shows in the first screen (Nov 29 2026) */
+.page-title-about{ padding:20px 24px 0; }
+.page-title-about h1{ font-size:clamp(36px, 4.4vw, 56px); }
+.page-title-about p{ margin-top:6px; font-size:15px; }
+#about.about{ padding-top:4px; }
+#about .about-card{ grid-template-columns:170px 1fr; gap:32px; padding:12px 0; }
+#about .about-card p{ font-size:15px; margin-bottom:8px; }
+#about .about-facts{ margin-top:8px; }
+#hobbies .playground-strip{ margin-top:16px; }
+@media (max-width:809px){
+  #about .about-card{ grid-template-columns:1fr; gap:16px; }
+  #about .about-visual{ max-width:140px; margin:0 auto; }
+}
+/* About: Instagram follow link as quiet text instead of a black button */
+#hobbies .follow-link{ display:inline-block; margin-top:2px; font-size:14px; font-weight:500; color:var(--muted); text-decoration:none; transition:color .2s; }
+#hobbies .follow-link:hover{ color:var(--ink); }
+
+
+/* Home hero: music hidden in a side panel on the right; a small tab on the edge slides the crate in (Nov 29 2026) */
+.hero.hero-ethan > .music-drawer{ position:absolute; inset:0 0 0 auto; width:0; z-index:20; opacity:1; transform:none; animation:none; }
+.music-panel{ position:absolute; top:0; right:0; bottom:0; width:300px; box-sizing:border-box; padding:72px 28px 32px; background:#fff; border-left:1px solid rgba(0,0,0,.12); transform:translateX(100%); visibility:hidden; transition:transform .45s var(--spring, ease), visibility 0s linear .45s; }
+.music-drawer.is-open .music-panel{ transform:none; visibility:visible; transition:transform .45s var(--spring, ease), visibility 0s; }
+.music-close{ position:absolute; top:20px; right:20px; width:30px; height:30px; border:1px solid var(--ink); border-radius:50%; background:none; font-size:18px; line-height:1; cursor:pointer; }
+.music-close:hover{ background:var(--ink); color:#fff; }
+.hero.hero-ethan .music-panel .record-crate.rc-vertical{ --rc:150px; --rt:7px; position:static; display:flex; flex-direction:column; align-items:stretch; width:100%; height:100%; max-width:none; margin:0; text-align:left; inset:auto; }
+.hero.hero-ethan .music-panel .rc-vertical .rc-head{ flex-direction:row; justify-content:space-between; align-items:center; margin:0 0 12px; }
+.hero.hero-ethan .music-panel .rc-vertical .rc-stage{ flex:1; height:auto; min-height:260px; margin:0; }
+.hero.hero-ethan .music-panel .rc-vertical .rc-record{ left:auto; right:24px; }
+.hero.hero-ethan .music-panel .rc-vertical .rc-now{ margin:14px 0 0; font-size:14px; align-self:flex-start; }
+@media (max-width:809px){
+  .music-panel{ width:min(300px, 86vw); padding:64px 20px 24px; }
+    .hero.hero-ethan .music-panel .record-crate.rc-vertical{ --rc:128px; display:flex; }
+}
+@media (prefers-reduced-motion:reduce){ .music-panel{ transition:none; } }
+/* the small call to action that opens the music panel: bottom-right on desktop (mirrors the fun fact), under it on mobile */
+.hero.hero-ethan > .music-cta{ display:inline-flex; align-items:center; gap:8px; padding:0; border:0; background:none; font:500 16px/1.2 'Inter', sans-serif; letter-spacing:-0.01em; color:var(--muted); cursor:pointer; z-index:6; transition:color .2s; }
+.hero.hero-ethan > .music-cta:hover, .hero.hero-ethan > .music-cta[aria-expanded="true"]{ color:var(--ink); }
+@media (min-width:810px){ .hero.hero-ethan > .music-cta{ position:absolute; right:6.9vw; bottom:calc(6vh + 96px); } }
+@media (max-width:809px){ .hero.hero-ethan > .music-cta{ order:3; align-self:flex-start; margin-top:12px; font-size:15px; } }

@@ -514,6 +514,14 @@ if(floatingNav || backToTop){
     }
     heroTrail.addEventListener('mousemove', function(e){
       if(e.target.closest && e.target.closest('.record-crate')){ lx = ly = null; return; } // no cover trail over the record crate
+      var cta = document.querySelector('.music-cta'); // no covers near the music link or over its panel, so the text stays easy to read
+      if(e.target.closest && e.target.closest('.music-drawer')){ lx = ly = null; return; }
+      if(cta){ var c = cta.getBoundingClientRect(), P = 140;
+        if(e.clientX > c.left - P && e.clientX < c.right + P && e.clientY > c.top - P && e.clientY < c.bottom + P){
+          lx = ly = null;
+          heroTrail.querySelectorAll('img.hero-trail').forEach(function(im){ im.getAnimations().forEach(function(a){ a.cancel(); }); im.remove(); });
+          return;
+        } }
       var r = heroTrail.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       if(lx !== null && Math.hypot(x - lx, y - ly) <= GAP) return;
       spawn(x, y); lx = x; ly = y;
