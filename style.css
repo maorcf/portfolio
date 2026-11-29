@@ -2249,3 +2249,5 @@ main.cs3-airy .sb-before{ padding-bottom:0; }
 @media (max-width:809px){
     .project-grid .project .card-what{ font-size:14.5px; }
 }
+/* Hero without the record crate (Nov 29 2026): on mobile push the arrow + button to the bottom of the hero */
+@media (max-width:809px){ .hero.hero-ethan > .hero-scroll{ margin-top:auto; } }
