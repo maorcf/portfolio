@@ -2389,3 +2389,8 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   .music-cta-note svg{ width:17px; height:17px; }
   .music-cta:active .music-cta-note, .music-cta[aria-expanded="true"] .music-cta-note{ color:var(--ink); }
 }
+/* music panel: ×, ↑, ↓ as plain icons, no circles (Nov 30) */
+.music-panel .music-close, .music-panel .rc-nav button{ border:0; border-radius:0; background:none; color:var(--ink); }
+.music-panel .music-close{ font-size:24px; }
+.music-panel .rc-nav button{ font-size:16px; }
+.music-panel .music-close:hover, .music-panel .rc-nav button:hover{ background:none; color:var(--muted); }
