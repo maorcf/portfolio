@@ -2380,4 +2380,12 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .hero.hero-ethan > .music-cta{ display:inline-flex; align-items:center; gap:8px; padding:0; border:0; background:none; font:500 16px/1.2 'Inter', sans-serif; letter-spacing:-0.01em; color:var(--muted); cursor:pointer; z-index:6; transition:color .2s; }
 .hero.hero-ethan > .music-cta:hover, .hero.hero-ethan > .music-cta[aria-expanded="true"]{ color:var(--ink); }
 @media (min-width:810px){ .hero.hero-ethan > .music-cta{ position:absolute; right:6.9vw; bottom:calc(6vh + 96px); } }
-@media (max-width:809px){ .hero.hero-ethan > .music-cta{ order:3; align-self:flex-start; margin-top:12px; font-size:15px; } }
+@media (max-width:809px){ .hero.hero-ethan > .music-cta{ order:3; align-self:flex-end; margin-top:-29px; font-size:15px; } }
+/* desktop shows the words; on mobile only a small music-note button, right-aligned on the fun fact's line */
+.music-cta-note{ display:none; }
+@media (max-width:809px){
+  .music-cta-txt{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .music-cta-note{ display:inline-flex; align-items:center; justify-content:flex-end; width:34px; height:34px; color:var(--muted); transition:color .2s; }
+  .music-cta-note svg{ width:17px; height:17px; }
+  .music-cta:active .music-cta-note, .music-cta[aria-expanded="true"] .music-cta-note{ color:var(--ink); }
+}
