@@ -1588,11 +1588,22 @@ body:has(.has-cs3-open){ overflow-x:clip; }
 .pg-title-word{ transform-origin:50% -1.45em; }
 @media (max-width:720px){ .pg-hang path{ stroke-width:3.2; } }
 
-/* ===== Footer: "Creative" + spinning black star (replaces the clock, Nov 16) ===== */
-.footer-creative{ display:inline-flex; align-items:center; gap:.45em; }
-.footer-star{ width:1em; height:1em; fill:#000; animation:footerStarSpin 6s linear infinite; }
-@keyframes footerStarSpin{ to{ transform:rotate(360deg); } }
-@media (prefers-reduced-motion:reduce){ .footer-star{ animation:none; } }
+/* ===== Footer: "Creative" + hand-drawn eyes that follow the cursor (replaced the spinning star, Nov 30) ===== */
+.footer-creative{ display:inline-flex; align-items:center; gap:.5em; }
+.footer-eyes{ display:inline-flex; gap:3px; }
+.footer-eyes .eye{
+  position:relative; display:block; width:1.25em; height:1.5em; background:#fff; border:2px solid var(--ink);
+  border-radius:52% 48% 55% 45% / 46% 54% 47% 53%; overflow:hidden; transform-origin:50% 55%;
+  transition:transform .09s ease-in;
+}
+.footer-eyes .eye + .eye{ border-radius:47% 53% 44% 56% / 54% 46% 53% 47%; transform:rotate(4deg); }
+.footer-eyes .pupil{
+  position:absolute; left:50%; top:50%; width:.56em; height:.56em; margin:-.28em 0 0 -.28em;
+  border-radius:50%; background:var(--ink); transition:transform .18s ease-out;
+}
+.footer-eyes .pupil::after{ content:""; position:absolute; top:22%; left:22%; width:28%; height:28%; border-radius:50%; background:#fff; }
+.footer-eyes.blink .eye{ transform:scaleY(.08); }
+.footer-eyes.blink .eye + .eye{ transform:rotate(4deg) scaleY(.08); }
 
 /* ===== Mobile: pinned header with name + menu (Nov 22) ===== */
 .nav-brand{ display:none; }

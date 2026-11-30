@@ -666,3 +666,40 @@ if(floatingNav || backToTop){
   window.addEventListener('load', function(){ place(); spy(); });
   window.addEventListener('scroll', spy, { passive: true });
 })();
+
+/* Footer eyes: the pupils follow the pointer (and glance around on touch), with a blink now and then */
+(function(){
+  var wrap = document.querySelector('.footer-eyes'); if (!wrap) return;
+  var eyes = wrap.querySelectorAll('.eye');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var visible = false, raf = 0, px = 0, py = 0;
+  function look(x, y){
+    eyes.forEach(function(e){
+      var r = e.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+      var dx = x - cx, dy = y - cy, a = Math.atan2(dy, dx), d = Math.min(1, Math.hypot(dx, dy) / 120);
+      e.firstChild.style.transform = 'translate(' + (Math.cos(a) * r.width * .24 * d).toFixed(1) + 'px,' + (Math.sin(a) * r.height * .24 * d).toFixed(1) + 'px)';
+    });
+  }
+  function glance(){
+    var r = wrap.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+    look(cx - 200, cy - 40);
+    setTimeout(function(){ look(cx + 200, cy - 40); }, 650);
+    setTimeout(function(){ look(cx, cy - 400); }, 1300);
+  }
+  new IntersectionObserver(function(en){
+    var was = visible; visible = en[0].isIntersecting;
+    if (visible && !was && !window.matchMedia('(hover: hover)').matches) glance();
+  }).observe(wrap);
+  window.addEventListener('pointermove', function(ev){
+    px = ev.clientX; py = ev.clientY;
+    if (!visible || raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; look(px, py); });
+  }, { passive: true });
+  if (calm) return;
+  (function blink(){
+    setTimeout(function(){
+      if (visible){ wrap.classList.add('blink'); setTimeout(function(){ wrap.classList.remove('blink'); }, 130); }
+      blink();
+    }, 2200 + Math.random() * 3500);
+  })();
+})();
