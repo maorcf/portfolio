@@ -2385,6 +2385,7 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .music-cta-note{ display:none; }
 @media (max-width:809px){
   .music-cta-txt{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  .music-cta-note{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; box-sizing:border-box; border:1.5px solid var(--ink); border-radius:50%; color:var(--ink); transition:background .2s, color .2s; }
-  .music-cta:active .music-cta-note, .music-cta[aria-expanded="true"] .music-cta-note{ background:var(--ink); color:#fff; }
+  .music-cta-note{ display:inline-flex; align-items:center; justify-content:flex-end; width:34px; height:34px; color:var(--muted); transition:color .2s; }
+  .music-cta-note svg{ width:17px; height:17px; }
+  .music-cta:active .music-cta-note, .music-cta[aria-expanded="true"] .music-cta-note{ color:var(--ink); }
 }
