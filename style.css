@@ -2409,3 +2409,27 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .music-panel .music-close{ font-size:24px; }
 .music-panel .rc-nav button{ font-size:16px; }
 .music-panel .music-close:hover, .music-panel .rc-nav button:hover{ background:none; color:var(--muted); }
+
+/* About: bigger and airier intro (Nov 30 2026, Maor: "too crowded") */
+.page-title-about{ padding:40px 24px 0; }
+.page-title-about p{ margin-top:14px; font-size:17px; }
+#about.about{ padding-top:24px; }
+#about .about-card{ grid-template-columns:240px 1fr; gap:56px; padding:28px 0; max-width:960px; align-items:start; }
+#about .about-card p{ font-size:17px; line-height:1.7; margin-bottom:20px; }
+#about .about-facts{ margin-top:24px; }
+#hobbies.about{ padding-top:48px; }
+@media (max-width:809px){
+  .page-title-about{ padding:28px 20px 0; }
+  .page-title-about p{ font-size:16px; }
+  #about .about-card{ grid-template-columns:1fr; gap:28px; padding:20px 0; }
+  #about .about-visual{ max-width:200px; margin:0 auto; }
+  #about .about-card p{ font-size:16px; line-height:1.65; margin-bottom:16px; }
+  #hobbies.about{ padding-top:36px; }
+}
+/* About: text block sized to sit level with the photo (Nov 30 2026) */
+@media (min-width:810px){
+  #about .about-card{ grid-template-columns:280px 1fr; gap:48px; align-items:stretch; max-width:940px; }
+  #about .about-visual{ aspect-ratio:auto; height:100%; min-height:280px; }
+  #about .about-card p{ font-size:15.5px; line-height:1.6; margin-bottom:12px; }
+  #about .about-facts{ margin-top:16px; }
+}
