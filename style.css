@@ -2380,4 +2380,4 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .hero.hero-ethan > .music-cta{ display:inline-flex; align-items:center; gap:8px; padding:0; border:0; background:none; font:500 16px/1.2 'Inter', sans-serif; letter-spacing:-0.01em; color:var(--muted); cursor:pointer; z-index:6; transition:color .2s; }
 .hero.hero-ethan > .music-cta:hover, .hero.hero-ethan > .music-cta[aria-expanded="true"]{ color:var(--ink); }
 @media (min-width:810px){ .hero.hero-ethan > .music-cta{ position:absolute; right:6.9vw; bottom:calc(6vh + 96px); } }
-@media (max-width:809px){ .hero.hero-ethan > .music-cta{ order:3; align-self:flex-start; margin-top:12px; font-size:15px; } }
+@media (max-width:809px){ .hero.hero-ethan > .music-cta{ order:3; align-self:flex-end; text-align:right; margin-top:12px; font-size:15px; } }
