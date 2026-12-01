@@ -714,3 +714,43 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
   }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
   cards.forEach(function(c){ io.observe(c); });
 })();
+
+// Mobile hero TV: flips "channels" through the work, with a burst of static between them.
+(function(){
+  var tv = document.querySelector('.hero-tv');
+  if (!tv || !window.matchMedia('(max-width:809px)').matches) return;
+  var chans = [
+    ['austrip','work-austrip.html','Austrip'], ['dash','work-austrip-dashboard.html','Austrip Dashboard'],
+    ['chido','work-chido.html','Chido'], ['pazi','work-pazi.html','Pazi'],
+    ['filmroll','work-filmroll.html','FilmRoll'], ['fireline','work-fireline.html','Fireline']
+  ];
+  var img = tv.querySelector('img'), cv = tv.querySelector('.tv-static'), ch = tv.querySelector('.tv-ch');
+  var ctx = cv.getContext('2d'), data = ctx.createImageData(cv.width, cv.height), i = 0, raf = 0, timer = 0;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  chans.forEach(function(c){ (new Image()).src = 'hero-tv-' + c[0] + '.jpg'; });
+  function noise(){
+    var d = data.data;
+    for (var k = 0; k < d.length; k += 4){ var v = Math.random() * 255 | 0; d[k] = d[k+1] = d[k+2] = v; d[k+3] = 255; }
+    ctx.putImageData(data, 0, 0);
+    raf = requestAnimationFrame(noise);
+  }
+  function show(n){
+    i = (n + chans.length) % chans.length;
+    var c = chans[i];
+    img.src = 'hero-tv-' + c[0] + '.jpg';
+    tv.href = c[1];
+    tv.setAttribute('aria-label', 'Watch my work on TV: ' + c[2]);
+    ch.textContent = 'CH ' + (i + 1);
+  }
+  function flip(){
+    if (reduce){ show(i + 1); return; }
+    tv.classList.add('tv-hero-switching', 'tv-hero-ch');
+    noise();
+    setTimeout(function(){ show(i + 1); }, 180);
+    setTimeout(function(){ tv.classList.remove('tv-hero-switching'); cancelAnimationFrame(raf); }, 360);
+    setTimeout(function(){ tv.classList.remove('tv-hero-ch'); }, 1400);
+  }
+  var visible = true;
+  new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(tv);
+  timer = setInterval(function(){ if (visible && !document.hidden) flip(); }, 2600);
+})();
