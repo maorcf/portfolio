@@ -2446,3 +2446,4 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 @media (hover: none) and (prefers-reduced-motion: reduce){
   .project-grid a.project.is-focus .project-cover-img, a.more-work-card.is-focus .more-work-thumb img{ transform:none; }
 }
+@media (max-width:720px){ .card-arrow{ display:none; } }
