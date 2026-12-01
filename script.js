@@ -683,7 +683,17 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
     var r = wrap.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
     look(cx - 200, cy - 40);
     setTimeout(function(){ look(cx + 200, cy - 40); }, 650);
-    setTimeout(function(){ look(cx, cy - 400); }, 1300);
+    setTimeout(rest, 1300);
+  }
+  // at rest the hero eyes watch the mobile TV screen (when it's shown); otherwise they look up
+  var tvScreen = wrap.classList.contains('hero-eyes') ? document.querySelector('.hero-tv .tv-screen') : null;
+  function rest(){
+    if (tvScreen && tvScreen.offsetParent){ var t = tvScreen.getBoundingClientRect(); look(t.left + t.width/2, t.top + t.height/2); return; }
+    var r = wrap.getBoundingClientRect(); look(r.left + r.width/2, r.top + r.height/2 - 400);
+  }
+  if (tvScreen && !window.matchMedia('(hover: hover)').matches){
+    var rt = false;
+    window.addEventListener('scroll', function(){ if (!rt){ rt = true; requestAnimationFrame(function(){ rt = false; rest(); }); } }, { passive: true });
   }
   new IntersectionObserver(function(en){
     var was = visible; visible = en[0].isIntersecting;
