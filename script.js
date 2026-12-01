@@ -752,7 +752,7 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
   }
   var visible = true;
   new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(tv);
-  timer = setInterval(function(){ if (visible && !document.hidden) flip(); }, 4500);
+  timer = setInterval(function(){ if (visible && !document.hidden) flip(); }, 2600);
 })();
 
 // Mobile home: the pinned header is see-through while it sits over the sky hero.
