@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://maorcohenfalah.com/playground-hallway.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=472">
+<link rel="stylesheet" href="style.css?v=473">
 <script>try{if(sessionStorage.getItem('pt'))document.documentElement.classList.add('pt-enter')}catch(e){}</script>
 <script src="/analytics.js?v=2" defer></script></head>
 <body>
@@ -23,7 +23,7 @@
     </div>
     <div class="nav-links nav-center">
       <a href="index.html#work">UX/UI</a>
-      <a href="playground.html">Artwork</a>
+      <a href="playground-hallway.html">Artwork</a>
       <a href="about.html">About</a>
     </div>
     <div class="nav-links nav-right">
@@ -47,7 +47,7 @@
         </div>
         <div class="nav-links nav-center">
           <a href="index.html#work">UX/UI</a>
-          <a href="playground.html">Artwork</a>
+          <a href="playground-hallway.html">Artwork</a>
           <a href="about.html">About</a>
         </div>
         <div class="nav-links nav-right">
@@ -64,13 +64,14 @@
   </div>
 </div>
 
+<a class="h3d-grid-link" href="playground.html">View as grid</a>
 <main class="hallway-page">
   <!-- The works below feed hallway-3d.js (WebGL gallery; playground-corridor.js is the CSS fallback), grouped by data-cat in the same order as playground.html. Keep them in sync with the Playground grid. data-full = uncropped image shown on the wall, data-live = the page runs live in a screen (needs its ?embed mode), data-video = looping video. -->
   <section id="playground-teaser" class="hallway-section">
     <div class="section-head section-head-center">
       <h2 class="section-title">The Playground hallway</h2>
       <p>Scroll to walk through posters, branding, magazines and photography. Click any work to see it up close.</p>
-      <a href="playground.html" class="read-link">Back to the grid</a>
+      <a href="playground.html" class="read-link">View as grid</a>
     </div>
     <div class="playground-strip">
       <div class="playground-strip-track">
@@ -102,7 +103,7 @@
 <nav class="mobile-nav" id="mobileNav" aria-hidden="true" inert>
   <button class="mobile-nav-close" aria-label="Close menu" onclick="closeMobileNav()">✕</button>
   <a href="index.html#work" onclick="closeMobileNav()">UX/UI</a>
-  <a href="playground.html" onclick="closeMobileNav()">Artwork</a>
+  <a href="playground-hallway.html" onclick="closeMobileNav()">Artwork</a>
   <a href="about.html" onclick="closeMobileNav()">About</a>
   <a href="resume.pdf?v=10" target="_blank" rel="noopener" class="cv-link" onclick="closeMobileNav()">Resume <svg class="cv-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </nav>
@@ -116,7 +117,7 @@
 
 <script>/* WebGL available: the realistic hallway (hallway-3d.js) runs and the CSS corridor stays off */
 (function(){try{var c=document.createElement('canvas');if((c.getContext('webgl2')||c.getContext('webgl'))&&!/[?&]css\b/.test(location.search))document.documentElement.classList.add('hall3d');}catch(e){}})();</script>
-<script type="module" src="hallway-3d.js?v=5"></script>
+<script type="module" src="hallway-3d.js?v=6"></script>
 <script src="playground-corridor.js?v=18"></script>
 <script src="script.js?v=154"></script>
 

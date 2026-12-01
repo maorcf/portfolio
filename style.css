@@ -2489,3 +2489,10 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   .floating-nav.nav-over-hero .nav-cta-m{ background:transparent; }
 }
 @media (max-width:720px){ .lead-a{ display:none; } }
+
+/* Hallway is the default Artwork view (nav links open it): small fixed "View as grid" link, 3D mode only */
+.h3d-grid-link{ display:none; }
+.hall3d .h3d-grid-link{ display:block; position:fixed; z-index:6; right:24px; bottom:22px; font:600 13px/1.3 Inter, sans-serif; color:var(--ink); text-decoration:underline; text-underline-offset:3px; transition:opacity .35s, visibility 0s; }
+.hall3d .h3d-grid-link:hover{ color:#5B4CE0; }
+.h3d-focused .h3d-grid-link, .h3d-end-on .h3d-grid-link{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s, visibility 0s linear .35s; }
+@media (max-width:809px){ .hall3d .h3d-grid-link{ right:16px; bottom:16px; } }
