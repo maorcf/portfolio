@@ -2472,3 +2472,12 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   .tv-ch{ position:absolute; top:9%; right:9%; z-index:2; font:700 11px/1 ui-monospace, Menlo, monospace; color:#9DFF7A; letter-spacing:.06em; text-shadow:0 0 4px rgba(120,255,90,.7); opacity:0; transition:opacity .2s; }
   .tv-hero-ch .tv-ch{ opacity:1; }
 }
+/* mobile hero: blue sky photo + film grain behind the TV */
+@media (max-width:809px){
+  .hero.hero-ethan{
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px,
+      url("hero-sky-m.jpg") center/cover no-repeat, #8DB6E0;
+  }
+  .hero.hero-ethan .hero-sub, .hero.hero-ethan .hero-funfact, .hero.hero-ethan > .music-cta{ color:rgba(20,20,20,.72); }
+}
