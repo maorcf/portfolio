@@ -683,7 +683,17 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
     var r = wrap.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
     look(cx - 200, cy - 40);
     setTimeout(function(){ look(cx + 200, cy - 40); }, 650);
-    setTimeout(function(){ look(cx, cy - 400); }, 1300);
+    setTimeout(rest, 1300);
+  }
+  // at rest the hero eyes watch the mobile TV screen (when it's shown); otherwise they look up
+  var tvScreen = wrap.classList.contains('hero-eyes') ? document.querySelector('.hero-tv .tv-screen') : null;
+  function rest(){
+    if (tvScreen && tvScreen.offsetParent){ var t = tvScreen.getBoundingClientRect(); look(t.left + t.width/2, t.top + t.height/2); return; }
+    var r = wrap.getBoundingClientRect(); look(r.left + r.width/2, r.top + r.height/2 - 400);
+  }
+  if (tvScreen && !window.matchMedia('(hover: hover)').matches){
+    var rt = false;
+    window.addEventListener('scroll', function(){ if (!rt){ rt = true; requestAnimationFrame(function(){ rt = false; rest(); }); } }, { passive: true });
   }
   new IntersectionObserver(function(en){
     var was = visible; visible = en[0].isIntersecting;
@@ -702,3 +712,65 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
     }, 2200 + Math.random() * 3500);
   })();
 });
+
+// Touch screens have no hover: the card passing through the middle of the screen gets the
+// hover look instead (.is-focus: image zooms in, the arrow slides and turns red); a tap presses it.
+(function(){
+  if (window.matchMedia('(hover: hover)').matches || !('IntersectionObserver' in window)) return;
+  var cards = document.querySelectorAll('.project-grid a.project, a.more-work-card');
+  if (!cards.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ en.target.classList.toggle('is-focus', en.isIntersecting); });
+  }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+  cards.forEach(function(c){ io.observe(c); });
+})();
+
+// Mobile hero TV: flips "channels" through the work, with a burst of static between them.
+(function(){
+  var tv = document.querySelector('.hero-tv');
+  if (!tv || !window.matchMedia('(max-width:809px)').matches) return;
+  var chans = [
+    ['austrip','work-austrip.html','Austrip'], ['dash','work-austrip-dashboard.html','Austrip Dashboard'],
+    ['chido','work-chido.html','Chido'], ['pazi','work-pazi.html','Pazi'],
+    ['filmroll','work-filmroll.html','FilmRoll'], ['fireline','work-fireline.html','Fireline']
+  ];
+  var img = tv.querySelector('img'), cv = tv.querySelector('.tv-static'), ch = tv.querySelector('.tv-ch');
+  var ctx = cv.getContext('2d'), data = ctx.createImageData(cv.width, cv.height), i = 0, raf = 0, timer = 0;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  chans.forEach(function(c){ (new Image()).src = 'hero-tv-' + c[0] + '.jpg'; });
+  function noise(){
+    var d = data.data;
+    for (var k = 0; k < d.length; k += 4){ var v = Math.random() * 255 | 0; d[k] = d[k+1] = d[k+2] = v; d[k+3] = 255; }
+    ctx.putImageData(data, 0, 0);
+    raf = requestAnimationFrame(noise);
+  }
+  function show(n){
+    i = (n + chans.length) % chans.length;
+    var c = chans[i];
+    img.src = 'hero-tv-' + c[0] + '.jpg';
+    tv.href = c[1];
+    tv.setAttribute('aria-label', 'Watch my work on TV: ' + c[2]);
+    ch.textContent = 'CH ' + (i + 1);
+  }
+  function flip(){
+    if (reduce){ show(i + 1); return; }
+    tv.classList.add('tv-hero-switching', 'tv-hero-ch');
+    noise();
+    setTimeout(function(){ show(i + 1); }, 180);
+    setTimeout(function(){ tv.classList.remove('tv-hero-switching'); cancelAnimationFrame(raf); }, 360);
+    setTimeout(function(){ tv.classList.remove('tv-hero-ch'); }, 1400);
+  }
+  var visible = true;
+  new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(tv);
+  timer = setInterval(function(){ if (visible && !document.hidden) flip(); }, 2600);
+})();
+
+// Mobile home: the pinned header is see-through while it sits over the sky hero.
+(function(){
+  var nav = document.querySelector('.floating-nav'), hero = document.querySelector('.hero.hero-ethan');
+  if (!nav || !hero || !document.querySelector('.hero-tv')) return;
+  var t = false;
+  function upd(){ t = false; nav.classList.toggle('nav-over-hero', window.scrollY < hero.offsetTop + hero.offsetHeight - nav.offsetHeight); }
+  window.addEventListener('scroll', function(){ if (!t){ t = true; requestAnimationFrame(upd); } }, { passive: true });
+  window.addEventListener('resize', upd); upd();
+})();
