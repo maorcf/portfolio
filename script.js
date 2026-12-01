@@ -754,3 +754,13 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
   new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(tv);
   timer = setInterval(function(){ if (visible && !document.hidden) flip(); }, 2600);
 })();
+
+// Mobile home: the pinned header is see-through while it sits over the sky hero.
+(function(){
+  var nav = document.querySelector('.floating-nav'), hero = document.querySelector('.hero.hero-ethan');
+  if (!nav || !hero || !document.querySelector('.hero-tv')) return;
+  var t = false;
+  function upd(){ t = false; nav.classList.toggle('nav-over-hero', window.scrollY < hero.offsetTop + hero.offsetHeight - nav.offsetHeight); }
+  window.addEventListener('scroll', function(){ if (!t){ t = true; requestAnimationFrame(upd); } }, { passive: true });
+  window.addEventListener('resize', upd); upd();
+})();

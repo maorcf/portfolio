@@ -2481,3 +2481,10 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   }
   .hero.hero-ethan .hero-sub, .hero.hero-ethan .hero-funfact, .hero.hero-ethan > .music-cta{ color:rgba(20,20,20,.72); }
 }
+/* mobile home: the sky runs under the pinned header and the hero fills the whole screen */
+@media (max-width:720px){
+  body:has(.hero-tv){ padding-top:0; }
+  body:has(.hero-tv) .hero.hero-ethan{ min-height:100svh; padding-top:124px; }
+  .floating-nav.nav-over-hero{ background:transparent; border-bottom-color:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; transition:background-color .3s, border-color .3s; }
+  .floating-nav.nav-over-hero .nav-cta-m{ background:transparent; }
+}
