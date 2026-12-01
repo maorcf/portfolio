@@ -2488,3 +2488,4 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   .floating-nav.nav-over-hero{ background:transparent; border-bottom-color:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; transition:background-color .3s, border-color .3s; }
   .floating-nav.nav-over-hero .nav-cta-m{ background:transparent; }
 }
+@media (max-width:720px){ .lead-a{ display:none; } }
