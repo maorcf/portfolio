@@ -702,3 +702,15 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
     }, 2200 + Math.random() * 3500);
   })();
 });
+
+// Touch screens have no hover: the card passing through the middle of the screen gets the
+// hover look instead (.is-focus: image zooms in, the arrow slides and turns red); a tap presses it.
+(function(){
+  if (window.matchMedia('(hover: hover)').matches || !('IntersectionObserver' in window)) return;
+  var cards = document.querySelectorAll('.project-grid a.project, a.more-work-card');
+  if (!cards.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ en.target.classList.toggle('is-focus', en.isIntersecting); });
+  }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+  cards.forEach(function(c){ io.observe(c); });
+})();
