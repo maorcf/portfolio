@@ -84,4 +84,8 @@
     <loc>https://maorcohenfalah.com/play-wine-label.html</loc>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://maorcohenfalah.com/play-six-stories.html</loc>
+    <priority>0.5</priority>
+  </url>
 </urlset>
