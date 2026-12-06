@@ -2496,3 +2496,17 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .hall3d .h3d-grid-link:hover{ color:#5B4CE0; }
 .h3d-focused .h3d-grid-link, .h3d-end-on .h3d-grid-link{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s, visibility 0s linear .35s; }
 @media (max-width:809px){ .hall3d .h3d-grid-link{ right:16px; bottom:16px; } }
+
+/* Dec 2026: "Selected work" row in the home hero replaces the "View my work" button + arrow (desktop only; mobile keeps the TV) */
+.hero.hero-ethan > .hero-work{ display:none; }
+@media (min-width:810px){
+  .hero.hero-ethan > .hero-work{ display:block; align-self:stretch; margin:auto 0 calc(64px); padding-top:48px; position:relative; z-index:5; text-align:left; }
+  .hero.hero-ethan .hero-funfact, .hero.hero-ethan > .music-cta{ bottom:6vh; }
+  .hero-work-label{ display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-decoration:none; }
+  .hero-work-label:hover{ color:var(--ink); }
+  .hero-work-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .hero-work-row a{ display:block; color:var(--ink); text-decoration:none; font-size:15px; font-weight:600; letter-spacing:-0.01em; }
+  .hero-work-row img{ display:block; width:100%; height:clamp(130px, 24vh, 250px); object-fit:cover; border-radius:10px; border:1.5px solid var(--ink); margin-bottom:10px; transition:transform .25s ease; }
+  .hero-work-row a:hover img, .hero-work-row a:focus-visible img{ transform:translateY(-4px); }
+}
+@media (prefers-reduced-motion:reduce){ .hero-work-row img{ transition:none; } }
