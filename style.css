@@ -2496,3 +2496,10 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .hall3d .h3d-grid-link:hover{ color:#5B4CE0; }
 .h3d-focused .h3d-grid-link, .h3d-end-on .h3d-grid-link{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s, visibility 0s linear .35s; }
 @media (max-width:809px){ .hall3d .h3d-grid-link{ right:16px; bottom:16px; } }
+
+/* Dec 2026: arrow removed; "View my work" sits on the same bottom line as the fun fact and the music link (desktop) */
+@media (min-width:810px){
+  .hero.hero-ethan .hero-funfact, .hero.hero-ethan > .music-cta{ bottom:calc(6vh + 11px); transform:translateY(50%); }
+  .hero.hero-ethan > .hero-actions{ position:absolute; left:0; right:0; bottom:6vh; margin:0; justify-content:center; pointer-events:none; }
+  .hero.hero-ethan > .hero-actions .hbtn{ pointer-events:auto; }
+}
