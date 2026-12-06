@@ -731,8 +731,7 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
   if (!tv || !window.matchMedia('(max-width:809px)').matches) return;
   var chans = [
     ['austrip','work-austrip.html','Austrip'], ['dash','work-austrip-dashboard.html','Austrip Dashboard'],
-    ['chido','work-chido.html','Chido'], ['pazi','work-pazi.html','Pazi'],
-    ['filmroll','work-filmroll.html','FilmRoll'], ['fireline','work-fireline.html','Fireline']
+    ['chido','work-chido.html','Chido'], ['pazi','work-pazi.html','Pazi']
   ];
   var img = tv.querySelector('img'), cv = tv.querySelector('.tv-static'), ch = tv.querySelector('.tv-ch');
   var ctx = cv.getContext('2d'), data = ctx.createImageData(cv.width, cv.height), i = 0, raf = 0, timer = 0;
