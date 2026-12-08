@@ -2512,3 +2512,7 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 @keyframes fj-drop{ 0%{ transform:translate(0,0); opacity:1; } 50%{ transform:translate(calc(var(--dx) * .6), var(--dy)); opacity:1; } 100%{ transform:translate(var(--dx), 24px) scale(.5); opacity:0; } }
 /* Dec 8 2026: the leaping fish replaces the "View my work" button (kept in place, invisible, as the fish's target) */
 .hero-card .hero-actions{ visibility:hidden; }
+/* leaping fish: hand-drawn water line it jumps out of */
+.fj-clip{ position:absolute; left:0; right:0; top:0; overflow:hidden; }
+.fj-water{ position:absolute; left:0; max-width:none; fill:none; stroke:#141414; stroke-width:1.8; stroke-linecap:round; animation:fj-wave 9s linear infinite; }
+@keyframes fj-wave{ to{ transform:translateX(calc(var(--per) * -6)); } }

@@ -5,7 +5,19 @@
   var hero = document.querySelector('.hero-frame-outer'); if (!hero) return;
   var layer = document.createElement('div'); layer.className = 'fj-layer'; layer.setAttribute('aria-hidden','true');
   var fish = document.createElement('img'); fish.src = 'fish-jump.svg'; fish.className = 'fj-fish'; fish.alt = '';
-  layer.appendChild(fish); document.body.appendChild(layer);
+  var WL = 20;  // water line, px above the bottom edge
+  var clip = document.createElement('div'); clip.className = 'fj-clip'; clip.style.bottom = WL + 'px';
+  clip.appendChild(fish); layer.appendChild(clip); document.body.appendChild(layer);
+  // hand-drawn water line: a slightly irregular ink wave, twice the screen wide, drifting sideways
+  (function(){
+    var NS = 'http://www.w3.org/2000/svg', per = 140, w = per * Math.ceil(2 * Math.max(screen.width, innerWidth) / per + 2);
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'fj-water'); svg.setAttribute('width', w); svg.setAttribute('height', 16);
+    svg.setAttribute('viewBox', '0 0 ' + w + ' 16'); svg.style.bottom = (WL - 8) + 'px';
+    var d = 'M0 8', J = [.2,.9,.5,.1,.7,.4,.95,.3,.6,.05,.8,.45], i = 0;
+    for (var x = 0; x < w; x += per / 2){ var up = (x / (per / 2)) % 2 ? 1 : -1; d += ' Q' + (x + per / 4) + ' ' + (8 + up * (3.4 + J[i % 12] * 2)) + ' ' + (x + per / 2) + ' ' + (8 + (J[(i++ + 5) % 12] - .5) * .9); }
+    var path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); svg.appendChild(path); svg.style.setProperty('--per', per + 'px');
+    layer.appendChild(svg);
+  })();
   fish.addEventListener('click', function(){ var w = document.getElementById('work'); if (w) w.scrollIntoView({behavior:'smooth'}); });
 
   var running = false, timer = null;
@@ -37,6 +49,7 @@
     } else {
       x0 = W * (mob ? .18 : .58); x1 = W * (mob ? .72 : .80); peak = H * (mob ? .32 : .45);
     }
+    var k = (base - (H - WL)) / peak, pIn = k < 1 ? (1 - Math.sqrt(1 - k)) / 2 : .08;
     var T = mob ? 1400 : 1600, t0 = performance.now(), splashedIn = false, splashedOut = false;
     fish.style.opacity = 1;
     (function step(now){
@@ -47,8 +60,8 @@
       var ang = Math.atan2(vy, vx) * 180 / Math.PI;
       var wig = Math.sin(p * Math.PI * 6) * 6 * (1 - Math.abs(p - .5) * 2);  // tail flick near the top
       fish.style.transform = 'translate(' + (x - fw/2) + 'px,' + (y - fw*.24) + 'px) rotate(' + (ang + wig) + 'deg)';
-      if (!splashedIn && p > .08){ splashedIn = true; splash(x0 + (x1-x0)*.04, H - 2, true); }
-      if (!splashedOut && p > .93){ splashedOut = true; splash(x1 - (x1-x0)*.04, H - 2, true); }
+      if (!splashedIn && p > pIn){ splashedIn = true; splash(x0 + (x1-x0)*pIn, H - WL, true); }
+      if (!splashedOut && p > 1 - pIn){ splashedOut = true; splash(x1 - (x1-x0)*pIn, H - WL, true); }
       if (p < 1) requestAnimationFrame(step);
       else { fish.style.opacity = 0; running = false; schedule(6500); }
     })(t0);
