@@ -2516,7 +2516,7 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .hero-card .hero-actions .hbtn-primary{ position:absolute; }
 /* leaping fish: handwritten "dive in" note where the button was */
 .fj-note{ display:inline-flex; align-items:center; gap:6px; font:600 36px/1 'Caveat', cursive; color:var(--ink); text-decoration:none; transform:rotate(-5deg) translateY(6px); opacity:0; transition:opacity .6s, transform .6s; }
-.fj-note.fj-note-on{ opacity:1; transform:rotate(-5deg); animation:fj-bob 2.4s ease-in-out .6s infinite; }
+.fj-note.fj-note-on{ opacity:1; transform:rotate(-5deg); animation:fj-bob 2.4s ease-in-out infinite; }
 .fj-note svg{ margin-top:6px; }
 .fj-note:hover{ color:var(--violet); }
 @keyframes fj-bob{ 0%,100%{ transform:rotate(-5deg) translateY(0); } 50%{ transform:rotate(-5deg) translateY(4px); } }

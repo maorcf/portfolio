@@ -12,6 +12,7 @@
   var note = document.createElement('a'); note.href = '#work'; note.className = 'fj-note';
   note.innerHTML = '<span>dive in</span><svg viewBox="0 0 40 46" width="22" height="26" aria-hidden="true"><path d="M20 3c-2 9 2 17-1 30M9 26c4 5 7 9 10 14 3-6 7-10 12-14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var holder = document.querySelector('.hero-card .hero-actions'); if (holder) holder.appendChild(note);
+  note.classList.add('fj-note-on');
   var running = false, timer = null;
   function inHero(){ return window.scrollY < window.innerHeight * 0.35; }
 
@@ -54,7 +55,7 @@
       if (!splashedIn && p > .08){ splashedIn = true; splash(x0 + (x1-x0)*.04, H - 2, true); }
       if (!splashedOut && p > .93){ splashedOut = true; splash(x1 - (x1-x0)*.04, H - 2, true); }
       if (p < 1) requestAnimationFrame(step);
-      else { fish.style.opacity = 0; running = false; note.classList.add('fj-note-on'); schedule(6500); }
+      else { fish.style.opacity = 0; running = false; schedule(6500); }
     })(t0);
   }
   function schedule(ms){ clearTimeout(timer); timer = setTimeout(jump, ms); }
