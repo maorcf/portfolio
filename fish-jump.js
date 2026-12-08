@@ -26,18 +26,18 @@
     if (running || !inHero() || document.hidden) return schedule(2500);
     running = true;
     var W = window.innerWidth, H = window.innerHeight, mob = W < 720;
-    var fw = mob ? 100 : 160; fish.style.width = fw + 'px';
+    var fw = mob ? 96 : 150; fish.style.width = fw + 'px';
     var btn = document.querySelector('.hero-card .hbtn-primary'), r = btn && btn.getBoundingClientRect();
     var base = H + fw * .35, x0, x1, peak;
     if (r && r.width && r.top > H * .4 && r.bottom < H){
       // leap over the "View my work" button: out of the bottom edge left of it, back in on its right
-      var cx = r.left + r.width / 2, half = Math.max(r.width / 2 + fw * 1.2, mob ? 130 : 240);
+      var cx = r.left + r.width / 2, half = Math.max(r.width / 2 + fw * 1.1, mob ? 120 : 210);
       x0 = cx - half; x1 = cx + half;
-      peak = base - H * (mob ? .52 : .52);
+      peak = base - H * .62;
     } else {
       x0 = W * (mob ? .18 : .58); x1 = W * (mob ? .72 : .80); peak = H * (mob ? .32 : .45);
     }
-    var T = mob ? 1450 : 1700, t0 = performance.now(), splashedIn = false, splashedOut = false;
+    var T = mob ? 1400 : 1600, t0 = performance.now(), splashedIn = false, splashedOut = false;
     fish.style.opacity = 1;
     (function step(now){
       var p = Math.min(1, (now - t0) / T);
