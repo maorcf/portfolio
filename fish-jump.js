@@ -26,18 +26,18 @@
     if (running || !inHero() || document.hidden) return schedule(2500);
     running = true;
     var W = window.innerWidth, H = window.innerHeight, mob = W < 720;
-    var fw = mob ? 96 : 150; fish.style.width = fw + 'px';
+    var fw = mob ? 110 : 180; fish.style.width = fw + 'px';
     var btn = document.querySelector('.hero-card .hbtn-primary'), r = btn && btn.getBoundingClientRect();
     var base = H + fw * .35, x0, x1, peak;
     if (r && r.width && r.top > H * .4 && r.bottom < H){
       // leap over the "View my work" button: out of the bottom edge left of it, back in on its right
-      var cx = r.left + r.width / 2, half = Math.max(r.width / 2 + fw * .9, mob ? 110 : 170);
+      var cx = r.left + r.width / 2, half = Math.max(r.width / 2 + fw * 1.6, mob ? 150 : 330);
       x0 = cx - half; x1 = cx + half;
-      peak = base - (r.top - (mob ? 70 : 110));
+      peak = base - H * (mob ? .40 : .30);
     } else {
       x0 = W * (mob ? .18 : .58); x1 = W * (mob ? .72 : .80); peak = H * (mob ? .32 : .45);
     }
-    var T = mob ? 1300 : 1500, t0 = performance.now(), splashedIn = false, splashedOut = false;
+    var T = mob ? 1600 : 1900, t0 = performance.now(), splashedIn = false, splashedOut = false;
     fish.style.opacity = 1;
     (function step(now){
       var p = Math.min(1, (now - t0) / T);
