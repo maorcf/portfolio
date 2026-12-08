@@ -2510,3 +2510,13 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .fj-fish{ position:absolute; left:0; top:0; height:auto; opacity:0; pointer-events:auto; cursor:pointer; transform-origin:50% 50%; }
 .fj-drop{ position:absolute; width:var(--s); height:var(--s); margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius:50%; background:#141414; animation:fj-drop .65s cubic-bezier(.2,.7,.4,1) forwards; }
 @keyframes fj-drop{ 0%{ transform:translate(0,0); opacity:1; } 50%{ transform:translate(calc(var(--dx) * .6), var(--dy)); opacity:1; } 100%{ transform:translate(var(--dx), 24px) scale(.5); opacity:0; } }
+/* Dec 8 2026: the leaping fish replaces the "View my work" button (kept in place, invisible, as the fish's target) */
+.hero-card .hero-actions{ visibility:hidden; }
+.hero-card .hero-actions .fj-note{ visibility:visible; }
+.hero-card .hero-actions .hbtn-primary{ position:absolute; }
+/* leaping fish: handwritten "dive in" note where the button was */
+.fj-note{ display:inline-flex; align-items:center; gap:6px; font:600 36px/1 'Caveat', cursive; color:var(--ink); text-decoration:none; transform:rotate(-5deg) translateY(6px); opacity:0; transition:opacity .6s, transform .6s; }
+.fj-note.fj-note-on{ opacity:1; transform:rotate(-5deg); animation:fj-bob 2.4s ease-in-out .6s infinite; }
+.fj-note svg{ margin-top:6px; }
+.fj-note:hover{ color:var(--violet); }
+@keyframes fj-bob{ 0%,100%{ transform:rotate(-5deg) translateY(0); } 50%{ transform:rotate(-5deg) translateY(4px); } }
