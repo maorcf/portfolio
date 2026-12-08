@@ -55,7 +55,7 @@
       if (!splashedIn && p > .08){ splashedIn = true; splash(x0 + (x1-x0)*.04, H - 2, true); }
       if (!splashedOut && p > .93){ splashedOut = true; splash(x1 - (x1-x0)*.04, H - 2, true); }
       if (p < 1) requestAnimationFrame(step);
-      else { fish.style.opacity = 0; running = false; schedule(6500); }
+      else { fish.style.opacity = 0; running = false; schedule(Math.max(1500, 4000 - T)); }
     })(t0);
   }
   function schedule(ms){ clearTimeout(timer); timer = setTimeout(jump, ms); }
