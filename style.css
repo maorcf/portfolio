@@ -2503,3 +2503,16 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   .hero.hero-ethan > .hero-actions{ position:absolute; left:0; right:0; bottom:6vh; margin:0; justify-content:center; pointer-events:none; }
   .hero.hero-ethan > .hero-actions .hbtn{ pointer-events:auto; }
 }
+
+/* Sketch → screen: Work card covers wipe from the process stage (sketch / lo-fi / wireframe) to the final design */
+.thumb.s2s{ position:relative; --p:0%; }
+.thumb.s2s .s2s-layer{ position:absolute; inset:0; clip-path:inset(0 0 0 var(--p)); }
+.s2s-line{ position:absolute; top:0; bottom:0; left:var(--p); width:2px; margin-left:-1px; background:var(--ink); pointer-events:none; transition:opacity .4s; }
+.s2s-tag{ position:absolute; bottom:12px; font:600 11px/1 Inter, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); background:var(--cream); border:1.5px solid var(--ink); border-radius:999px; padding:6px 10px; pointer-events:none; transition:opacity .35s; }
+.s2s-tag-a{ right:12px; }
+.s2s-tag-b{ left:12px; opacity:0; }
+.thumb.s2s.is-mid .s2s-tag-b{ opacity:1; }
+.thumb.s2s.is-final .s2s-tag-a, .thumb.s2s.is-final .s2s-line{ opacity:0; }
+.thumb.s2s.is-final .s2s-tag-b{ opacity:0; }
+.thumb.s2s.is-final:hover .s2s-line, .thumb.s2s.is-final:hover .s2s-tag{ opacity:1; }
+@media (hover:hover) and (pointer:fine){ .thumb.s2s{ cursor:ew-resize; } }

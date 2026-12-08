@@ -773,3 +773,45 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
   window.addEventListener('scroll', function(){ if (!t){ t = true; requestAnimationFrame(upd); } }, { passive: true });
   window.addEventListener('resize', upd); upd();
 })();
+
+// Sketch → screen: as a Work card scrolls up into view, its cover wipes from the process stage to the final
+// design (left = final). On desktop, moving the mouse over the cover scrubs the divider to compare.
+(function(){
+  var covers = [].slice.call(document.querySelectorAll('.thumb.s2s'));
+  if (!covers.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function set(el, p){
+    p = Math.max(0, Math.min(100, p));
+    el.style.setProperty('--p', p + '%');
+    el.classList.toggle('is-final', p >= 99.5);
+    el.classList.toggle('is-mid', p > 8 && p < 99.5);
+  }
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var vh = window.innerHeight;
+    covers.forEach(function(el){
+      if (el._hover) return;
+      if (reduce) { set(el, 100); return; }
+      var r = el.getBoundingClientRect();
+      // starts when the cover's middle passes 85% of the screen, done by 35%
+      var mid = r.top + r.height / 2;
+      var t = (vh * 0.85 - mid) / (vh * 0.5);
+      t = Math.max(0, Math.min(1, t));
+      t = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      set(el, t * 100);
+    });
+  }
+  function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+  if (fine) covers.forEach(function(el){
+    el.addEventListener('mousemove', function(e){
+      var r = el.getBoundingClientRect();
+      el._hover = true; set(el, (e.clientX - r.left) / r.width * 100);
+    });
+    el.addEventListener('mouseleave', function(){ el._hover = false; update(); });
+  });
+})();
