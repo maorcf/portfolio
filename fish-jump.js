@@ -43,7 +43,7 @@
       x0 = W * (mob ? .18 : .58); x1 = W * (mob ? .72 : .80); peak = H * (mob ? .32 : .45);
     }
     var T = mob ? 1400 : 1600, t0 = performance.now(), splashedIn = false, splashedOut = false;
-    fish.style.opacity = 1;
+    fish.style.opacity = 1; fish.classList.add('fj-live');
     (function step(now){
       var p = Math.min(1, (now - t0) / T);
       var x = x0 + (x1 - x0) * p;
@@ -55,7 +55,7 @@
       if (!splashedIn && p > .08){ splashedIn = true; splash(x0 + (x1-x0)*.04, H - 2, true); }
       if (!splashedOut && p > .93){ splashedOut = true; splash(x1 - (x1-x0)*.04, H - 2, true); }
       if (p < 1) requestAnimationFrame(step);
-      else { fish.style.opacity = 0; running = false; schedule(Math.max(1500, 6000 - T)); }
+      else { fish.style.opacity = 0; fish.classList.remove('fj-live'); running = false; schedule(Math.max(1500, 6000 - T)); }
     })(t0);
   }
   function schedule(ms){ clearTimeout(timer); timer = setTimeout(jump, ms); }
