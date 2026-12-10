@@ -2507,7 +2507,10 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 /* ===== Home hero: leaping fish (fish-jump.js, Dec 8 2026) ===== */
 .fj-layer{ position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden; transition:opacity .3s; }
 .fj-layer.fj-off{ opacity:0; }
-.fj-fish{ position:absolute; left:0; top:0; height:auto; opacity:0; pointer-events:auto; cursor:pointer; transform-origin:50% 50%; }
+/* only clickable mid-leap: the hidden fish used to sit full-size over the page and eat clicks on the Work cards */
+.fj-fish.fj-live{ pointer-events:auto; }
+.fj-layer.fj-off .fj-fish{ pointer-events:none; }
+.fj-fish{ position:absolute; left:0; top:0; width:150px; height:auto; opacity:0; pointer-events:none; cursor:pointer; transform-origin:50% 50%; }
 .fj-drop{ position:absolute; width:var(--s); height:var(--s); margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius:50%; background:#141414; animation:fj-drop .65s cubic-bezier(.2,.7,.4,1) forwards; }
 @keyframes fj-drop{ 0%{ transform:translate(0,0); opacity:1; } 50%{ transform:translate(calc(var(--dx) * .6), var(--dy)); opacity:1; } 100%{ transform:translate(var(--dx), 24px) scale(.5); opacity:0; } }
 /* Dec 8 2026: the leaping fish replaces the "View my work" button (kept in place, invisible, as the fish's target) */
