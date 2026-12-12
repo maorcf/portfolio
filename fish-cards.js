@@ -27,14 +27,14 @@
      were a window into the same water. While visiting, a second canvas inside
      that .thumb (clipped by its rounded overflow) draws the fish on top of the
      picture, so the part inside the frame shows and the rest stays behind. */
-  var visit = null, lastVisit = 0;
+  var visit = null, lastVisit = 0; var reTarget = 0;
   function thumbRect(el){
     var g = grid.getBoundingClientRect(), r = el.getBoundingClientRect();
     return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height };
   }
   function visibleThumbs(){
     return [].slice.call(grid.querySelectorAll('.project-cover .thumb')).filter(function(t){
-      var r = t.getBoundingClientRect(); return r.top > 40 && r.bottom < window.innerHeight - 20;
+      var r = t.getBoundingClientRect(), vis = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0); return vis > r.height * .55;
     });
   }
   function targetInVisit(){
@@ -48,16 +48,17 @@
       if (now < visit.until){ targetInVisit(); return; }
       visit.leaving = true; lastVisit = now;
     }
-    if (!visit && now - lastVisit > 5000 && Math.random() < .45){
+    if (!visit && now - lastVisit > 2500 && Math.random() < .75){
       var ts = visibleThumbs();
       if (ts.length){
         var el = ts[Math.floor(Math.random() * ts.length)];
         var oc = el.querySelector('.fs-fish-in');
         if (!oc){ oc = document.createElement('canvas'); oc.className = 'fs-fish-in'; oc.setAttribute('aria-hidden', 'true'); el.appendChild(oc); }
-        visit = { el: el, oc: oc, until: now + 4500 + Math.random() * 3000 };
+        visit = { el: el, oc: oc, until: now + 6000 + Math.random() * 3000 };
         targetInVisit(); return;
       }
     }
+    reTarget = now + 3500; // don't chase one far point forever: rethink (maybe visit a card) every few seconds
     var b = bounds();
     // prefer long horizontal runs so it crosses behind a card or two
     var W = b.x1 - b.x0, mid = b.x0 + W / 2;
@@ -92,7 +93,7 @@
     var b = bounds();
     // keep the fish near what's on screen: if it fell far out of view, re-enter from a side
     if (y < b.y0 - 260 || y > b.y1 + 260) enter();
-    if (Math.hypot(tx - x, ty - y) < 50 || ty < b.y0 - 40 || ty > b.y1 + 40) pickTarget();
+    if (Math.hypot(tx - x, ty - y) < 50 || (!visit && now > reTarget) || ty < b.y0 - 40 || ty > b.y1 + 40) pickTarget();
 
     // flee the cursor
     var g = grid.getBoundingClientRect(), dxm = x - (mx - g.left), dym = y - (my - g.top), dm = Math.hypot(dxm, dym);
@@ -109,7 +110,7 @@
     // glide-and-burst speed
     if (now > nextBurst){ burst = 1; nextBurst = now + 1800 + Math.random() * 2600; }
     burst = Math.max(0, burst - dt * 1.4);
-    var target = 34 + burst * 150; sp += (target - sp) * Math.min(1, dt * 3);
+    var target = 55 + burst * 150; sp += (target - sp) * Math.min(1, dt * 3);
     x += Math.cos(hd) * sp * dt; y += Math.sin(hd) * sp * dt;
     phase += dt * (4 + sp / 14);
 
