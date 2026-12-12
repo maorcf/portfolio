@@ -782,3 +782,16 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
   window.addEventListener('scroll', function(){ if (!t){ t = true; requestAnimationFrame(upd); } }, { passive: true });
   window.addEventListener('resize', upd); upd();
 })();
+
+// Home: in-page links to #work glide down instead of jumping (so it reads as "scroll down", not a new page)
+(function(){
+  var work = document.getElementById('work'); if (!work) return;
+  document.querySelectorAll('a[href="#work"]:not(.fj-note)').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      history.replaceState(null, '', '#work');
+    });
+  });
+})();
