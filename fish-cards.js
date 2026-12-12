@@ -18,20 +18,21 @@
   var mx = -1e4, my = -1e4, visible = false, last = 0, running = false, placed = false;
 
   function bounds(){
-    var g = grid.getBoundingClientRect(), ext = Math.min(120, Math.max(0, g.left - 10));
+    // the whole screen width, so it roams the side margins and slips behind the cards
+    var g = grid.getBoundingClientRect(), vw = document.documentElement.clientWidth;
     var top = Math.max(0, -g.top) + 40, bot = Math.min(g.height, window.innerHeight - g.top) - 40;
-    return { x0: -ext + FW / 2, x1: g.width + ext - FW / 2, y0: top, y1: Math.max(top + 1, bot), w: g.width, h: g.height };
+    return { x0: -g.left + FW * .6, x1: vw - g.left - FW * .6, y0: top, y1: Math.max(top + 1, bot), w: g.width, h: g.height };
   }
   function pickTarget(){
     var b = bounds();
     // prefer long horizontal runs so it crosses behind a card or two
-    tx = x < b.w / 2 ? b.w * (.55 + Math.random() * .5) : b.w * (-.05 + Math.random() * .5);
-    tx = Math.max(b.x0, Math.min(b.x1, tx));
+    var W = b.x1 - b.x0, mid = b.x0 + W / 2;
+    tx = x < mid ? mid + Math.random() * W / 2 : b.x0 + Math.random() * W / 2;
     ty = b.y0 + Math.random() * (b.y1 - b.y0);
   }
   function enter(){
     var b = bounds(), left = Math.random() < .5;
-    x = left ? b.x0 - 60 : b.x1 + 60; y = b.y0 + Math.random() * (b.y1 - b.y0);
+    x = left ? b.x0 - FW : b.x1 + FW; y = b.y0 + Math.random() * (b.y1 - b.y0);
     hd = left ? 0 : Math.PI; placed = true; pickTarget();
   }
   var src = null;
@@ -42,7 +43,7 @@
   function draw(){
     if (!src) prep();
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, CW, CH);
-    var amp = 5 + Math.min(1, sp / 160) * 7, step = 2;
+    var amp = 3 + Math.min(1, sp / 160) * 5, step = 2;
     for (var sx = 0; sx < FW; sx += step){
       // head is on the right of the drawing; the wave grows toward the tail (left)
       var u = 1 - sx / FW, off = amp * u * u * Math.sin(phase - u * 5.2);
