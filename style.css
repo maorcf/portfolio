@@ -2548,7 +2548,6 @@ html, body{ overflow-x:clip; }
 /* Work fish swims BEHIND the cards: cards stack above it, card text gets a white backing */
 .project-grid{ position:relative; }
 .project-grid > .project{ position:relative; z-index:1; }
-.project-grid .project-body{ background:#fff; }
 .fs-fish{ position:absolute; left:0; top:0; pointer-events:none; z-index:0; transform-origin:50% 50%; }
 @media (max-width:719px){ .fs-fish{ display:none; } }
 
