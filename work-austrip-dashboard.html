@@ -491,7 +491,7 @@ s.forEach(function(e,i){e.addEventListener('click',function(){if(!e.classList.co
 </script>
 <script>
 (function(){
-  var f=document.querySelector('.bx-compare-dash'); if(!f) return;
+  var f=document.querySelector('.bx-compare-dash'); if(!f) return; /* same block on work-austrip.html */
   var r=f.querySelector('input'), touched=false;
   function set(v){ f.style.setProperty('--pos', v+'%'); r.value=v; }
   r.addEventListener('input', function(){ touched=true; f.classList.add('bx-used'); });
