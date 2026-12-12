@@ -2530,3 +2530,7 @@ html, body{ overflow-x:clip; }
   body:has(.hero-tv) .hero-frame-outer{ min-height:var(--hero-lock, 100svh); }
   body:has(.hero-tv) .hero.hero-ethan{ min-height:var(--hero-lock, 100svh); }
 }
+
+/* Dashboard case study: AI first draft vs my version slider (Dec 12 2026) */
+.bx-compare.bx-compare-dash{ aspect-ratio:8/7; margin:28px 0 0; }
+@media (max-width:809px){ .bx-compare.bx-compare-dash{ aspect-ratio:8/7; border-radius:16px; } }
