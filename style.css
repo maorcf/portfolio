@@ -2544,7 +2544,5 @@ html, body{ overflow-x:clip; }
 .bx-compare-dash .bx-tag{ font-size:14px; padding:9px 14px; }
 .bx-compare-dash + .bx-hint{ font-size:15px; color:var(--ink); font-weight:500; }
 @media (max-width:809px){ .bx-compare.bx-compare-dash{ width:calc(100vw - 24px); margin-left:calc(50% - 50vw + 12px); } .bx-compare-dash .bx-handle::after{ width:52px; height:52px; } .bx-compare-dash .bx-tag{ font-size:12px; padding:7px 11px; } }
-/* Work cards: the hero fish leaps once through a card cover on hover (fish-cards.js, Dec 12 2026) */
-.thumb.fc-water{ position:relative; }
-.thumb .fc-fish{ position:absolute; left:0; top:0; height:auto !important; max-width:none; max-height:none; object-fit:contain; margin:0; border:0; border-radius:0; box-shadow:none; transition:none; pointer-events:none; z-index:3; transform-origin:50% 50%; filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
-.fc-drop{ z-index:3; pointer-events:none; }
+/* Work section: the hero fish swims down the side margins and through the row gaps while you scroll (fish-cards.js, Dec 12 2026) */
+.fs-fish{ position:fixed; left:0; top:0; height:auto; pointer-events:none; z-index:5; opacity:0; transition:opacity .4s; transform-origin:50% 50%; will-change:transform; }
