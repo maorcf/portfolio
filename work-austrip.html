@@ -271,7 +271,14 @@
       <p>From a wall of banners and links to one photo, one message, and tours grouped by category.</p>
     </section>
 
-    <figure class="cs3-panel bx-video"><video src="work-austrip-before-after-2x.mp4" poster="work-austrip-before-after-2x-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Austrip homepage, before and after the redesign"></video></figure>
+    <figure class="bx-compare bx-compare-dash" style="--pos:50%">
+      <img class="bx-after" src="work-austrip-ba-after.jpg" alt="The new Austrip homepage: one full-width photo and one message" loading="lazy">
+      <img class="bx-before" src="work-austrip-ba-before.jpg" alt="The old Austrip homepage: banners, links and a grid of small cards" loading="lazy">
+      <span class="bx-handle" aria-hidden="true"><span class="bx-grab">Drag</span></span>
+      <span class="bx-tag bx-tag-l">Before</span><span class="bx-tag bx-tag-r">After</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare the old homepage with the new one" oninput="this.parentNode.style.setProperty('--pos', this.value + '%')">
+    </figure>
+    <p class="bx-hint">Drag the handle to compare the old site with the new one</p>
 
     <section class="cs3-text case-section">
       <h2><svg class="h2-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#C9C2ED" stroke="#141414" stroke-width="1.5"/><path d="M12 7.5l5 2.6-5 2.6-5-2.6 5-2.6Z" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 13.4l5 2.6 5-2.6" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> The price and one action, up front</h2>
@@ -453,6 +460,28 @@ s.forEach(function(e,i){e.addEventListener('click',function(){if(!e.classList.co
 </script>
 <script>
 
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.bx-compare-dash').forEach(function(f){
+    var r=f.querySelector('input'), touched=false;
+    function set(v){ f.style.setProperty('--pos', v+'%'); r.value=v; }
+    r.addEventListener('input', function(){ touched=true; f.classList.add('bx-used'); });
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return; io.disconnect();
+      var keys=[[0,50],[700,22],[1500,78],[2200,50]], t0=null;
+      function ease(x){ return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }
+      function step(now){
+        if(touched) return; if(t0===null) t0=now; var t=now-t0;
+        for(var i=1;i<keys.length;i++){ if(t<=keys[i][0]){ var a=keys[i-1], b=keys[i], k=ease((t-a[0])/(b[0]-a[0])); set(a[1]+(b[1]-a[1])*k); return requestAnimationFrame(step);} }
+        set(50);
+      }
+      setTimeout(function(){ requestAnimationFrame(step); }, 400);
+    }, {threshold:.55});
+    io.observe(f);
+  });
+})();
 </script>
 </body>
 </html>
