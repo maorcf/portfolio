@@ -2523,3 +2523,6 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .fj-note svg{ margin-top:6px; }
 .fj-note:hover{ color:var(--violet); }
 @keyframes fj-bob{ 0%,100%{ transform:rotate(-5deg) translateY(0); } 50%{ transform:rotate(-5deg) translateY(4px); } }
+/* Mobile: nothing may widen the page sideways (iOS lets an off-screen fixed menu zoom/pan the page). */
+html, body{ overflow-x:clip; }
+.mobile-nav:not(.open){ visibility:hidden; transition:right .25s ease, visibility 0s linear .25s; }
