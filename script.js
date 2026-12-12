@@ -1,29 +1,46 @@
 (function(){
+  /* Idle screen: after 45s with no input a small fish game (fish-game.js, loaded
+     on demand) covers the page. While it is open, moving the mouse or tapping
+     doesn't close it (you play with clicks/taps); Esc, scrolling or the close
+     button does. */
   var IDLE_MS = 45000;
   var saver = document.createElement('div');
-  saver.className = 'screensaver';
+  saver.className = 'screensaver fish-saver';
   saver.setAttribute('aria-hidden', 'true');
   saver.innerHTML =
-    '<a href="index.html" class="logo-mark">M</a>' +
-    '<h2>Let\'s talk.</h2>' +
-    '<p>maorcohenfalah.com</p>';
+    '<button type="button" class="fs-close" aria-label="Close the game"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+    '<a href="contact.html" class="fs-talk">Let\u2019s talk \u2192</a>';
   document.body.appendChild(saver);
 
-  var idleTimer;
-  function show(){ saver.classList.add('active'); }
-  function hide(){ saver.classList.remove('active'); }
+  var idleTimer, gameLoaded = false;
+  function active(){ return saver.classList.contains('active'); }
+  function show(){
+    saver.classList.add('active'); saver.setAttribute('aria-hidden', 'false');
+    if (window.FishGame){ window.FishGame.start(saver); return; }
+    if (gameLoaded) return; gameLoaded = true;
+    var sc = document.createElement('script'); sc.src = 'fish-game.js?v=4';
+    sc.onload = function(){ if (active()) window.FishGame.start(saver); };
+    document.body.appendChild(sc);
+  }
+  function hide(){
+    saver.classList.remove('active'); saver.setAttribute('aria-hidden', 'true');
+    if (window.FishGame) window.FishGame.stop();
+  }
   function resetIdle(){
-    if(saver.classList.contains('active')) hide();
     clearTimeout(idleTimer);
     idleTimer = setTimeout(show, IDLE_MS);
   }
-
   ['mousemove','mousedown','keydown','touchstart','scroll','wheel'].forEach(function(evt){
-    document.addEventListener(evt, resetIdle, { passive:true });
+    document.addEventListener(evt, function(e){
+      if (active()){
+        // only these close the game; everything else is play
+        if (evt === 'wheel' || (evt === 'keydown' && e.key === 'Escape')) hide();
+        else return;
+      }
+      resetIdle();
+    }, { passive:true });
   });
-  saver.addEventListener('click', function(e){
-    if(e.target === saver) resetIdle();
-  });
+  saver.querySelector('.fs-close').addEventListener('click', function(){ hide(); resetIdle(); });
 
   resetIdle();
 
