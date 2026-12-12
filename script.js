@@ -764,6 +764,15 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
   timer = setInterval(function(){ if (visible && !document.hidden) flip(); }, 2600);
 })();
 
+// Mobile home: lock the sky hero to the screen height at load (px), so Safari's toolbar
+// showing/hiding while scrolling doesn't stretch it; only a width change (rotation) re-measures.
+(function(){
+  if (!document.querySelector('.hero-tv') || !window.matchMedia('(max-width:720px)').matches) return;
+  var root = document.documentElement, w = 0;
+  function lock(){ if (window.innerWidth === w) return; w = window.innerWidth; root.style.setProperty('--hero-lock', window.innerHeight + 'px'); }
+  lock(); window.addEventListener('resize', lock);
+})();
+
 // Mobile home: the pinned header is see-through while it sits over the sky hero.
 (function(){
   var nav = document.querySelector('.floating-nav'), hero = document.querySelector('.hero.hero-ethan');

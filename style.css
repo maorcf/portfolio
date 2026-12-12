@@ -2526,3 +2526,8 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 /* Mobile: nothing may widen the page sideways (iOS lets an off-screen fixed menu zoom/pan the page). */
 html, body{ overflow-x:clip; }
 .mobile-nav:not(.open){ visibility:hidden; transition:right .25s ease, visibility 0s linear .25s; }
+/* Mobile home: sky hero height locked in px by script.js (--hero-lock) so it doesn't stretch with Safari's toolbar */
+@media (max-width:720px){
+  body:has(.hero-tv) .hero-frame-outer{ min-height:var(--hero-lock, 100svh); }
+  body:has(.hero-tv) .hero.hero-ethan{ min-height:var(--hero-lock, 100svh); }
+}
