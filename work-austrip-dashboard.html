@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://maorcohenfalah.com/work-austrip-dashboard.html">
 <link rel="icon" href="favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="favicon-fish.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=497">
+<link rel="stylesheet" href="style.css?v=498">
 <script>try{if(sessionStorage.getItem('pt'))document.documentElement.classList.add('pt-enter')}catch(e){}</script>
 <script src="/analytics.js?v=2" defer></script></head>
 <body>
@@ -266,11 +266,11 @@
       <figure class="bx-compare bx-compare-dash" style="--pos:50%">
         <img class="bx-after" src="work-austrip-dash-ai-draft.jpg" alt="The AI first draft of the dashboard home: dark sidebar, text logo, one long flat menu" loading="lazy">
         <img class="bx-before" src="work-austrip-dash-ai-final.jpg" alt="My version of the dashboard home: light sidebar with the Austrip logo, grouped menu, KPI cards with icons" loading="lazy">
-        <span class="bx-handle" aria-hidden="true"></span>
+        <span class="bx-handle" aria-hidden="true"><span class="bx-grab">Drag</span></span>
         <span class="bx-tag bx-tag-l">My version</span><span class="bx-tag bx-tag-r">AI first draft</span>
         <input type="range" min="0" max="100" value="50" aria-label="Compare the AI draft with my version" oninput="this.parentNode.style.setProperty('--pos', this.value + '%')">
       </figure>
-      <p class="bx-hint">Drag to compare</p>
+      <p class="bx-hint">Drag the handle to compare the AI draft with my version</p>
       <h3 class="case-subhead">What I changed, and why</h3>
       <ul class="case-list">
         <li><b>A light sidebar with the real logo.</b> The dark panel pulled the eye away from the data, and the plain text logo didn't feel like Austrip.</li>
@@ -488,6 +488,27 @@ s.forEach(function(e,i){e.addEventListener('click',function(){if(!e.classList.co
 </script>
 <script>
 
+</script>
+<script>
+(function(){
+  var f=document.querySelector('.bx-compare-dash'); if(!f) return;
+  var r=f.querySelector('input'), touched=false;
+  function set(v){ f.style.setProperty('--pos', v+'%'); r.value=v; }
+  r.addEventListener('input', function(){ touched=true; f.classList.add('bx-used'); });
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io=new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting) return; io.disconnect();
+    var keys=[[0,50],[700,22],[1500,78],[2200,50]], t0=null;
+    function ease(x){ return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }
+    function step(now){
+      if(touched) return; if(t0===null) t0=now; var t=now-t0;
+      for(var i=1;i<keys.length;i++){ if(t<=keys[i][0]){ var a=keys[i-1], b=keys[i], k=ease((t-a[0])/(b[0]-a[0])); set(a[1]+(b[1]-a[1])*k); return requestAnimationFrame(step);} }
+      set(50);
+    }
+    setTimeout(function(){ requestAnimationFrame(step); }, 400);
+  }, {threshold:.55});
+  io.observe(f);
+})();
 </script>
 </body>
 </html>
