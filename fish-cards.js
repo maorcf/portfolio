@@ -1,85 +1,88 @@
-/* Work section: the hero fish keeps swimming with you. As you scroll through
-   the Work cards it swims down the side margins and crosses through the gaps
-   between card rows (desktop only, scroll-linked). */
+/* Work section: the hero fish lives among the Work cards. It wanders freely,
+   passes BEHIND the cards (it sits under them in the stacking order), bends its
+   body as it swims (the drawing is redrawn in thin slices on a canvas, offset by
+   a travelling wave that grows toward the tail), glides and bursts like a real
+   fish, and darts away from the cursor. Paused while the grid is off screen. */
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var grid = document.querySelector('#work .project-grid'); if (!grid) return;
-  var fish = document.createElement('img'); fish.src = 'fish-jump.svg'; fish.alt = ''; fish.className = 'fs-fish';
-  fish.setAttribute('aria-hidden', 'true'); document.body.appendChild(fish);
-  var FW = 74, path = [], lens = [], total = 0, on = false;
-  var cur = null, ang = 0;
+  var img = new Image(); img.src = 'fish-jump.svg';
+  var cv = document.createElement('canvas'); cv.className = 'fs-fish'; cv.setAttribute('aria-hidden', 'true');
+  grid.insertBefore(cv, grid.firstChild);
+  var ctx = cv.getContext('2d');
+  var FW = 150, FH = FW * 276 / 580, PAD = 14, DPR = Math.min(2, window.devicePixelRatio || 1);
+  var CW = FW + PAD * 2, CH = FH + PAD * 2;
+  cv.width = CW * DPR; cv.height = CH * DPR; cv.style.width = CW + 'px'; cv.style.height = CH + 'px';
 
-  function build(){
-    path = []; lens = []; total = 0;
-    var cards = [].slice.call(grid.querySelectorAll(':scope > .project'));
-    var g = grid.getBoundingClientRect(), sy = window.scrollY;
-    var margin = Math.min(g.left, window.innerWidth - g.right);
-    on = window.innerWidth >= 1100 && margin >= FW + 40 && cards.length > 1;
-    fish.style.display = on ? '' : 'none';
-    if (!on) return;
-    var xl = g.left - margin / 2, xr = g.right + margin / 2;
-    // row tops / bottoms in page coordinates
-    var rows = [];
-    cards.forEach(function(c){
-      var r = c.getBoundingClientRect(), t = Math.round(r.top + sy);
-      var row = rows.filter(function(w){ return Math.abs(w.t - t) < 10; })[0];
-      if (!row){ row = { t:t, b:r.bottom + sy }; rows.push(row); } else row.b = Math.max(row.b, r.bottom + sy);
-    });
-    rows.sort(function(a, b){ return a.t - b.t; });
-    var side = 1; // start on the right
-    path.push([xr, rows[0].t]);
-    for (var i = 0; i < rows.length - 1; i++){
-      var gy = (rows[i].b + rows[i + 1].t) / 2;
-      path.push([side ? xr : xl, gy]);
-      side = 1 - side;
-      path.push([side ? xr : xl, gy]);
-    }
-    path.push([side ? xr : xl, rows[rows.length - 1].b]);
-    for (var j = 1; j < path.length; j++){
-      var dx = path[j][0] - path[j-1][0], dy = path[j][1] - path[j-1][1];
-      lens.push(Math.hypot(dx, dy)); total += lens[j-1];
+  var x = -200, y = 0, hd = 0, sp = 60, phase = 0, tx = 0, ty = 0, burst = 0, nextBurst = 0;
+  var mx = -1e4, my = -1e4, visible = false, last = 0, running = false, placed = false;
+
+  function bounds(){
+    var g = grid.getBoundingClientRect(), ext = Math.min(120, Math.max(0, g.left - 10));
+    var top = Math.max(0, -g.top) + 40, bot = Math.min(g.height, window.innerHeight - g.top) - 40;
+    return { x0: -ext + FW / 2, x1: g.width + ext - FW / 2, y0: top, y1: Math.max(top + 1, bot), w: g.width, h: g.height };
+  }
+  function pickTarget(){
+    var b = bounds();
+    // prefer long horizontal runs so it crosses behind a card or two
+    tx = x < b.w / 2 ? b.w * (.55 + Math.random() * .5) : b.w * (-.05 + Math.random() * .5);
+    tx = Math.max(b.x0, Math.min(b.x1, tx));
+    ty = b.y0 + Math.random() * (b.y1 - b.y0);
+  }
+  function enter(){
+    var b = bounds(), left = Math.random() < .5;
+    x = left ? b.x0 - 60 : b.x1 + 60; y = b.y0 + Math.random() * (b.y1 - b.y0);
+    hd = left ? 0 : Math.PI; placed = true; pickTarget();
+  }
+  var src = null;
+  function prep(){ // rasterise the SVG once at display size, then slice that
+    src = document.createElement('canvas'); src.width = FW * DPR; src.height = FH * DPR;
+    src.getContext('2d').drawImage(img, 0, 0, src.width, src.height);
+  }
+  function draw(){
+    if (!src) prep();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, CW, CH);
+    var amp = 5 + Math.min(1, sp / 160) * 7, step = 2;
+    for (var sx = 0; sx < FW; sx += step){
+      // head is on the right of the drawing; the wave grows toward the tail (left)
+      var u = 1 - sx / FW, off = amp * u * u * Math.sin(phase - u * 5.2);
+      ctx.drawImage(src, sx * DPR, 0, (step + .5) * DPR, FH * DPR, PAD + sx, PAD + off, step + .4, FH);
     }
   }
-  function at(d){
-    d = Math.max(0, Math.min(total, d));
-    for (var i = 0; i < lens.length; i++){
-      if (d <= lens[i] || i === lens.length - 1){
-        var a = path[i], b = path[i+1], k = lens[i] ? d / lens[i] : 0;
-        var an = Math.atan2(b[1]-a[1], b[0]-a[0]);
-        if (Math.abs(b[0]-a[0]) < 1){
-          // going down a margin: swim nose-first toward the next crossing, tilted down, never head-up
-          var nx = path[i+2] ? path[i+2][0] - b[0] : (path[i-1] ? a[0] - path[i-1][0] : 1);
-          an = nx >= 0 ? .45 : Math.PI - .45;
-        }
-        return [a[0] + (b[0]-a[0]) * k, a[1] + (b[1]-a[1]) * k, an];
-      }
-      d -= lens[i];
-    }
-  }
-  function target(){
-    // the fish sits at the viewport's middle height, so the path length is driven by scroll
-    var mid = window.scrollY + window.innerHeight * .5;
-    var top = path[0][1], bot = path[path.length-1][1];
-    var p = (mid - top) / (bot - top);
-    return { p:p, pt: at(p * total) };
-  }
-  function tick(){
-    if (on && total){
-      var t = target(), pt = t.pt;
-      if (!cur) cur = [pt[0], pt[1]];
-      cur[0] += (pt[0] - cur[0]) * .12; cur[1] += (pt[1] - cur[1]) * .12;
-      var dAng = pt[2] - ang; while (dAng > Math.PI) dAng -= 2*Math.PI; while (dAng < -Math.PI) dAng += 2*Math.PI;
-      ang += dAng * .1;
-      var wig = Math.sin(performance.now() / 180) * 5;
-      var flip = Math.cos(ang) < 0 ? -1 : 1;  // keep the fish upright when it swims left
-      fish.style.opacity = (t.p > -.05 && t.p < 1.05) ? 1 : 0;
-      fish.style.transform = 'translate(' + (cur[0] - FW/2) + 'px,' + (cur[1] - window.scrollY - FW*.24) + 'px) rotate(' + (ang*180/Math.PI + wig) + 'deg) scaleY(' + flip + ')';
-    }
+  function tick(now){
+    if (!visible){ running = false; return; }
+    var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (!placed || !img.complete) { if (img.complete) enter(); requestAnimationFrame(tick); return; }
+    var b = bounds();
+    // keep the fish near what's on screen: if it fell far out of view, re-enter from a side
+    if (y < b.y0 - 260 || y > b.y1 + 260) enter();
+    if (Math.hypot(tx - x, ty - y) < 50 || ty < b.y0 - 40 || ty > b.y1 + 40) pickTarget();
+
+    // flee the cursor
+    var g = grid.getBoundingClientRect(), dxm = x - (mx - g.left), dym = y - (my - g.top), dm = Math.hypot(dxm, dym);
+    var want = Math.atan2(ty - y, tx - x);
+    if (dm < 190){ want = Math.atan2(dym, dxm); burst = Math.max(burst, 1); }
+    // fish don't swim straight up/down: clamp pitch to ±32°
+    var c = Math.cos(want) >= 0, lim = .56;
+    if (c) want = Math.max(-lim, Math.min(lim, want));
+    else { var a2 = Math.atan2(Math.sin(want), -Math.cos(want)); a2 = Math.max(-lim, Math.min(lim, a2)); want = Math.PI - a2; }
+    var d = want - hd; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    var turn = (burst > .2 ? 3.2 : 1.3) * dt;
+    hd += Math.max(-turn, Math.min(turn, d));
+
+    // glide-and-burst speed
+    if (now > nextBurst){ burst = 1; nextBurst = now + 1800 + Math.random() * 2600; }
+    burst = Math.max(0, burst - dt * 1.4);
+    var target = 34 + burst * 150; sp += (target - sp) * Math.min(1, dt * 3);
+    x += Math.cos(hd) * sp * dt; y += Math.sin(hd) * sp * dt;
+    phase += dt * (4 + sp / 14);
+
+    draw();
+    var flip = Math.cos(hd) < 0 ? -1 : 1;
+    cv.style.transform = 'translate(' + (x - CW / 2) + 'px,' + (y - CH / 2) + 'px) rotate(' + (hd * 180 / Math.PI) + 'deg) scaleY(' + flip + ')';
     requestAnimationFrame(tick);
   }
-  fish.style.width = FW + 'px';
-  window.addEventListener('load', build); window.addEventListener('resize', build);
-  if (window.ResizeObserver) new ResizeObserver(build).observe(grid);
-  build(); requestAnimationFrame(tick);
+  function start(){ if (!running && visible){ running = true; last = performance.now(); requestAnimationFrame(tick); } }
+  document.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; }, { passive: true });
+  new IntersectionObserver(function(es){ visible = es[0].isIntersecting; start(); }, { rootMargin: '100px' }).observe(grid);
 })();
