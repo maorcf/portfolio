@@ -196,7 +196,7 @@
     }
     ctx.stroke();
     // little wavelets under the surface (two or three bumps each), drifting slower than the surface
-    ctx.strokeStyle = GRAY; ctx.lineWidth = 1.6;
+    ctx.strokeStyle = INK; ctx.lineWidth = 2;
     for (var r = 0; r < 10; r++){
       var span = W + 120, rx = ((r * 263 - s.wave * (.45 + (r % 3) * .1)) % span + span) % span - 60;
       var ry = wy + 40 + (r % 3) * 30 + (r % 2) * 8, n = 2 + (r % 2), bw = 14;
