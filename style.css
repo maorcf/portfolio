@@ -2544,3 +2544,10 @@ html, body{ overflow-x:clip; }
 .bx-compare-dash .bx-tag{ font-size:14px; padding:9px 14px; }
 .bx-compare-dash + .bx-hint{ font-size:15px; color:var(--ink); font-weight:500; }
 @media (max-width:809px){ .bx-compare.bx-compare-dash{ width:calc(100vw - 24px); margin-left:calc(50% - 50vw + 12px); } .bx-compare-dash .bx-handle::after{ width:52px; height:52px; } .bx-compare-dash .bx-tag{ font-size:12px; padding:7px 11px; } }
+/* Work section: the hero fish swims down the side margins and through the row gaps while you scroll (fish-cards.js, Dec 12 2026) */
+/* Work fish swims BEHIND the cards: cards stack above it, card text gets a white backing */
+.project-grid{ position:relative; }
+.project-grid > .project{ position:relative; z-index:1; }
+.project-grid .project-body{ background:#fff; }
+.fs-fish{ position:absolute; left:0; top:0; pointer-events:none; z-index:0; transform-origin:50% 50%; }
+@media (max-width:719px){ .fs-fish{ display:none; } }
