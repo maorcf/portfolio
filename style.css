@@ -2526,14 +2526,13 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 
 /* Card arrows removed (Maor: looked AI-made). Whole card stays clickable. */
 .card-arrow, .more-work-arrow{ display:none !important; }
-/* Work card CTA: plain underlined text link, no arrow/box (replaces the arrow box). */
+/* Work card CTA: outline button like the nav 'Let's talk' (no arrow, no violet). */
 .project-grid .project .read-link{
-  display:inline-block; grid-column:1; grid-row:3; justify-self:start; margin:12px 0 0;
-  padding:0; border:none; border-radius:0; background:none; box-shadow:none; transform:none;
-  color:var(--ink); font-size:15px; font-weight:600; letter-spacing:0; text-transform:none;
-  text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:4px;
-  transition:text-decoration-thickness .2s ease, text-underline-offset .2s ease;
+  display:inline-flex; align-items:center; grid-column:1; grid-row:3; justify-self:start; margin:14px 0 0;
+  background:transparent; color:var(--ink); border:1.5px solid var(--ink); border-radius:4px; box-shadow:none; transform:none;
+  padding:9px 16px; font-size:14px; font-weight:600; line-height:1; letter-spacing:0; text-transform:none; text-decoration:none;
+  transition:background-color .25s ease, color .25s ease;
 }
 .project-grid a.project:hover .read-link, .project-grid a.project.is-focus .read-link{
-  background:none; color:var(--ink); transform:none; text-decoration-thickness:2.5px; text-underline-offset:6px;
+  background:var(--ink); color:#fff; transform:none;
 }
