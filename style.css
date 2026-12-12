@@ -993,7 +993,7 @@ section{ padding:80px 0; }
 .eyebrow-label{ color:var(--muted); letter-spacing:.02em; }
 
 /* ---------- PROJECT CARDS (home) ---------- */
-.project-grid{ gap:48px 16px; }
+.project-grid{ gap:64px 40px; }
 .project-grid .project.card, .project-grid a.project.card:hover{
   background:none; border:none; border-radius:0; box-shadow:none; transform:none; overflow:visible;
 }
