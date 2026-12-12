@@ -2530,3 +2530,17 @@ html, body{ overflow-x:clip; }
   body:has(.hero-tv) .hero-frame-outer{ min-height:var(--hero-lock, 100svh); }
   body:has(.hero-tv) .hero.hero-ethan{ min-height:var(--hero-lock, 100svh); }
 }
+
+/* Dashboard case study: AI first draft vs my version slider (Dec 12 2026) */
+.bx-compare.bx-compare-dash{ aspect-ratio:16/10; margin:28px 0 0; }
+@media (max-width:809px){ .bx-compare.bx-compare-dash{ aspect-ratio:16/10; border-radius:16px; } }
+/* wider, more inviting AI slider (Dec 12 2026) */
+.bx-compare.bx-compare-dash{ width:min(980px, calc(100vw - 48px)); margin:32px 0 0 calc(50% - min(490px, 50vw - 24px)); cursor:ew-resize; }
+.bx-compare-dash .bx-handle{ width:3px; }
+.bx-compare-dash .bx-handle::after{ width:60px; height:60px; background-color:#141414; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E"); background-size:24px; box-shadow:0 0 0 6px rgba(255,255,255,.7), 0 8px 24px rgba(20,20,20,.3); }
+.bx-compare-dash:hover .bx-handle::after{ transform:translate(-50%,-50%) scale(1.1); }
+.bx-grab{ position:absolute; top:calc(50% + 44px); left:50%; transform:translateX(-50%); background:#141414; color:#fff; font-size:13px; font-weight:600; padding:6px 12px; border-radius:99px; white-space:nowrap; transition:opacity .3s; }
+.bx-compare-dash.bx-used .bx-grab{ opacity:0; }
+.bx-compare-dash .bx-tag{ font-size:14px; padding:9px 14px; }
+.bx-compare-dash + .bx-hint{ font-size:15px; color:var(--ink); font-weight:500; }
+@media (max-width:809px){ .bx-compare.bx-compare-dash{ width:calc(100vw - 24px); margin-left:calc(50% - 50vw + 12px); } .bx-compare-dash .bx-handle::after{ width:52px; height:52px; } .bx-compare-dash .bx-tag{ font-size:12px; padding:7px 11px; } }
