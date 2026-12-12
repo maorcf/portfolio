@@ -23,7 +23,41 @@
     var top = Math.max(0, -g.top) + 40, bot = Math.min(g.height, window.innerHeight - g.top) - 40;
     return { x0: -g.left + FW * .6, x1: vw - g.left - FW * .6, y0: top, y1: Math.max(top + 1, bot), w: g.width, h: g.height };
   }
+  /* "Visits": now and then the fish swims INTO a card's image, as if the image
+     were a window into the same water. While visiting, a second canvas inside
+     that .thumb (clipped by its rounded overflow) draws the fish on top of the
+     picture, so the part inside the frame shows and the rest stays behind. */
+  var visit = null, lastVisit = 0;
+  function thumbRect(el){
+    var g = grid.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height };
+  }
+  function visibleThumbs(){
+    return [].slice.call(grid.querySelectorAll('.project-cover .thumb')).filter(function(t){
+      var r = t.getBoundingClientRect(); return r.top > 40 && r.bottom < window.innerHeight - 20;
+    });
+  }
+  function targetInVisit(){
+    var r = thumbRect(visit.el), m = FW * .45;
+    tx = r.x + m + Math.random() * Math.max(1, r.w - 2 * m);
+    ty = r.y + r.h * .2 + Math.random() * r.h * .6;
+  }
   function pickTarget(){
+    var now = performance.now();
+    if (visit && !visit.leaving){
+      if (now < visit.until){ targetInVisit(); return; }
+      visit.leaving = true; lastVisit = now;
+    }
+    if (!visit && now - lastVisit > 5000 && Math.random() < .45){
+      var ts = visibleThumbs();
+      if (ts.length){
+        var el = ts[Math.floor(Math.random() * ts.length)];
+        var oc = el.querySelector('.fs-fish-in');
+        if (!oc){ oc = document.createElement('canvas'); oc.className = 'fs-fish-in'; oc.setAttribute('aria-hidden', 'true'); el.appendChild(oc); }
+        visit = { el: el, oc: oc, until: now + 4500 + Math.random() * 3000 };
+        targetInVisit(); return;
+      }
+    }
     var b = bounds();
     // prefer long horizontal runs so it crosses behind a card or two
     var W = b.x1 - b.x0, mid = b.x0 + W / 2;
@@ -31,6 +65,7 @@
     ty = b.y0 + Math.random() * (b.y1 - b.y0);
   }
   function enter(){
+    if (visit){ var c = visit.oc; c.getContext('2d').clearRect(0, 0, c.width, c.height); visit = null; }
     var b = bounds(), left = Math.random() < .5;
     x = left ? b.x0 - FW : b.x1 + FW; y = b.y0 + Math.random() * (b.y1 - b.y0);
     hd = left ? 0 : Math.PI; placed = true; pickTarget();
@@ -81,6 +116,18 @@
     draw();
     var flip = Math.cos(hd) < 0 ? -1 : 1;
     cv.style.transform = 'translate(' + (x - CW / 2) + 'px,' + (y - CH / 2) + 'px) rotate(' + (hd * 180 / Math.PI) + 'deg) scaleY(' + flip + ')';
+    if (visit){
+      var tr = thumbRect(visit.el), oc = visit.oc, ow = Math.round(tr.w * DPR), oh = Math.round(tr.h * DPR);
+      if (oc.width !== ow || oc.height !== oh){ oc.width = ow; oc.height = oh; }
+      var o = oc.getContext('2d');
+      o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, ow, oh);
+      o.setTransform(DPR, 0, 0, DPR, 0, 0); o.translate(x - tr.x, y - tr.y); o.rotate(hd); o.scale(1, flip);
+      o.drawImage(cv, -CW / 2, -CH / 2, CW, CH);
+      // done once it has left the frame
+      if (visit.leaving && (x < tr.x - CW || x > tr.x + tr.w + CW || y < tr.y - CH || y > tr.y + tr.h + CH)){
+        o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, ow, oh); visit = null;
+      }
+    }
     requestAnimationFrame(tick);
   }
   function start(){ if (!running && visible){ running = true; last = performance.now(); requestAnimationFrame(tick); } }
