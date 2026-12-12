@@ -521,8 +521,7 @@ if(floatingNav || backToTop){
       for(var zi = 0; zi < zones.length; zi++){ if(!zones[zi]) continue; var c = zones[zi].getBoundingClientRect(), P = zi ? 12 : 140; // dive in: only right on the button
         if(c.width && e.clientX > c.left - P && e.clientX < c.right + P && e.clientY > c.top - P && e.clientY < c.bottom + P){
           lx = ly = null;
-          // music link: clear at once; dive in: just stop adding, the existing ones fade out as usual
-          if(!zi) heroTrail.querySelectorAll('img.hero-trail').forEach(function(im){ im.getAnimations().forEach(function(a){ a.cancel(); }); im.remove(); });
+          // just stop adding; images already out fade away as usual (clearing them at once looked broken)
           return;
         } }
       var r = heroTrail.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
