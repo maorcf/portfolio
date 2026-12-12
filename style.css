@@ -2439,8 +2439,6 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
   .project-grid .project-cover-img, .more-work-thumb img{ transition:transform 1.4s var(--ease-out); }
   .project-grid a.project.is-focus .project-cover-img, a.more-work-card.is-focus .more-work-thumb img{ transform:scale(1.06); }
   .project-grid a.project.is-focus .card-arrow, a.more-work-card.is-focus .more-work-arrow{ background:var(--ink); }
-  .project-grid a.project.is-focus .card-arrow svg:first-child{ transform:translate(24px, -24px); }
-  .project-grid a.project.is-focus .card-arrow svg + svg{ transform:none; }
   .project-grid a.project:active, a.more-work-card:active{ transform:scale(.97); transition-duration:.15s; }
 }
 @media (hover: none) and (prefers-reduced-motion: reduce){
