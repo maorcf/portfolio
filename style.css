@@ -2523,3 +2523,6 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .fj-note svg{ margin-top:6px; }
 .fj-note:hover{ color:var(--violet); }
 @keyframes fj-bob{ 0%,100%{ transform:rotate(-5deg) translateY(0); } 50%{ transform:rotate(-5deg) translateY(4px); } }
+
+/* Card arrows removed (Maor: looked AI-made). Whole card stays clickable. */
+.card-arrow, .more-work-arrow{ display:none !important; }
