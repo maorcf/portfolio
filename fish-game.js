@@ -94,7 +94,7 @@
   }
   function drawFish(){
     if (!fishSrc) return;
-    var s = state, fx = W * .2, fy = waterY() + s.fy;
+    var s = state, fx = W * .2, fy = waterY() + s.fy + (s.bob || 0);
     ctx.save(); ctx.translate(fx, fy); ctx.rotate(s.ang);
     var amp = s.inAir ? 1.2 : 4, step = 2;
     for (var sx = 0; sx < FW; sx += step){
@@ -144,9 +144,8 @@
       var g = (s.holding && s.vy < 0) ? 1500 : 2900;
       s.vy += g * dt; s.fy += s.vy * dt;
       if (s.fy >= 0){ s.fy = 0; s.vy = 0; if (s.inAir){ s.inAir = false; splash(12, false); s.flash = .25; } }
-    } else {
-      s.fy = Math.sin(s.t * 3) * 3; // idle bob at the surface
     }
+    s.bob = s.inAir ? 0 : Math.sin(s.t * 2.2) * 2.5; // gentle bob at the surface, drawn only
     var targetAng = s.inAir ? Math.max(-.7, Math.min(.8, s.vy / 900)) : Math.sin(s.t * 3) * .05;
     s.ang += (targetAng - s.ang) * Math.min(1, dt * 12);
     s.phase += dt * (s.mode === 'over' ? 0 : 6 + spd / 60);
@@ -196,11 +195,14 @@
       x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
     ctx.stroke();
-    // a few short ripple dashes under the surface
+    // little wavelets under the surface (two or three bumps each), drifting slower than the surface
     ctx.strokeStyle = GRAY; ctx.lineWidth = 1.6;
-    for (var r = 0; r < 9; r++){
-      var rx = ((r * 211 - s.wave * .6) % (W + 80) + W + 80) % (W + 80) - 40, ry = wy + 34 + (r % 3) * 26;
-      line([rx, ry, rx + 18 + (r % 4) * 8, ry]);
+    for (var r = 0; r < 10; r++){
+      var span = W + 120, rx = ((r * 263 - s.wave * (.45 + (r % 3) * .1)) % span + span) % span - 60;
+      var ry = wy + 40 + (r % 3) * 30 + (r % 2) * 8, n = 2 + (r % 2), bw = 14;
+      ctx.beginPath(); ctx.moveTo(rx, ry);
+      for (var k = 0; k < n; k++){ ctx.quadraticCurveTo(rx + bw * (k * 2 + 1) / 1, ry - 8, rx + bw * (k * 2 + 2), ry); }
+      ctx.stroke();
     }
 
     // bubbles

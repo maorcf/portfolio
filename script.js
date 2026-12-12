@@ -18,7 +18,7 @@
     saver.classList.add('active'); saver.setAttribute('aria-hidden', 'false');
     if (window.FishGame){ window.FishGame.start(saver); return; }
     if (gameLoaded) return; gameLoaded = true;
-    var sc = document.createElement('script'); sc.src = 'fish-game.js?v=2';
+    var sc = document.createElement('script'); sc.src = 'fish-game.js?v=3';
     sc.onload = function(){ if (active()) window.FishGame.start(saver); };
     document.body.appendChild(sc);
   }
