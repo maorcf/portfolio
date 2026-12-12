@@ -23,8 +23,8 @@
     var top = Math.max(0, -g.top) + 40, bot = Math.min(g.height, window.innerHeight - g.top) - 40;
     return { x0: -g.left + FW * .6, x1: vw - g.left - FW * .6, y0: top, y1: Math.max(top + 1, bot), w: g.width, h: g.height };
   }
-  /* "Visits": now and then the fish swims INTO a card's image, as if the image
-     were a window into the same water. While visiting, a second canvas inside
+  /* "Visits": now and then the fish swims INTO a card's image, between its
+     background and the screens (a cut-out of the screens, data-fg, is layered on top). While visiting, a second canvas inside
      that .thumb (clipped by its rounded overflow) draws the fish on top of the
      picture, so the part inside the frame shows and the rest stays behind. */
   var visit = null, lastVisit = 0; var reTarget = 0;
@@ -53,7 +53,13 @@
       if (ts.length){
         var el = ts[Math.floor(Math.random() * ts.length)];
         var oc = el.querySelector('.fs-fish-in');
-        if (!oc){ oc = document.createElement('canvas'); oc.className = 'fs-fish-in'; oc.setAttribute('aria-hidden', 'true'); el.appendChild(oc); }
+        if (!oc){
+          oc = document.createElement('canvas'); oc.className = 'fs-fish-in'; oc.setAttribute('aria-hidden', 'true'); el.appendChild(oc);
+          // the screens cut out of the cover sit above the fish, so it swims between the background and the screens
+          var cover = el.querySelector('img[data-fg]');
+          if (cover){ var fgi = document.createElement('img'); fgi.src = cover.getAttribute('data-fg'); fgi.alt = ''; fgi.setAttribute('aria-hidden', 'true');
+            fgi.className = 'project-cover-img fs-fg'; el.appendChild(fgi); }
+        }
         visit = { el: el, oc: oc, until: now + 6000 + Math.random() * 3000 };
         targetInVisit(); return;
       }
