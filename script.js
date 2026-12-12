@@ -516,12 +516,10 @@ if(floatingNav || backToTop){
       if(e.target.closest && e.target.closest('.record-crate')){ lx = ly = null; return; } // no cover trail over the record crate
       var cta = document.querySelector('.music-cta'); // no covers near the music link or over its panel, so the text stays easy to read
       if(e.target.closest && e.target.closest('.music-drawer')){ lx = ly = null; return; }
-      // same quiet zone around the "dive in" link, so it reads as a clear button
-      var zones = [cta, document.querySelector('.fj-note')];
-      for(var zi = 0; zi < zones.length; zi++){ if(!zones[zi]) continue; var c = zones[zi].getBoundingClientRect(), P = zi ? 12 : 140; // dive in: only right on the button
-        if(c.width && e.clientX > c.left - P && e.clientX < c.right + P && e.clientY > c.top - P && e.clientY < c.bottom + P){
+      if(cta){ var c = cta.getBoundingClientRect(), P = 140;
+        if(e.clientX > c.left - P && e.clientX < c.right + P && e.clientY > c.top - P && e.clientY < c.bottom + P){
           lx = ly = null;
-          // just stop adding; images already out fade away as usual (clearing them at once looked broken)
+          heroTrail.querySelectorAll('img.hero-trail').forEach(function(im){ im.getAnimations().forEach(function(a){ a.cancel(); }); im.remove(); });
           return;
         } }
       var r = heroTrail.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;

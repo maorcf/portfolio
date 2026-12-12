@@ -2522,7 +2522,7 @@ main.wrap > .contact-list{ max-width:none; margin:56px 0 0; padding:0 !important
 .fj-note.fj-note-on{ opacity:1; transform:rotate(-5deg); animation:fj-bob 2.4s ease-in-out infinite; }
 .fj-note svg{ margin-top:6px; }
 .fj-note{ pointer-events:auto; cursor:pointer; }
-.fj-note:hover{ color:var(--ink); opacity:.7; }
+.fj-note:hover{ color:var(--violet); }
 @keyframes fj-bob{ 0%,100%{ transform:rotate(-5deg) translateY(0); } 50%{ transform:rotate(-5deg) translateY(4px); } }
 /* Mobile: nothing may widen the page sideways (iOS lets an off-screen fixed menu zoom/pan the page). */
 html, body{ overflow-x:clip; }
