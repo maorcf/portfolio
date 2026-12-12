@@ -8,7 +8,7 @@
   saver.className = 'screensaver fish-saver';
   saver.setAttribute('aria-hidden', 'true');
   saver.innerHTML =
-    '<button type="button" class="fs-close" aria-label="Close the game">\u00d7</button>' +
+    '<button type="button" class="fs-close" aria-label="Close the game"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
     '<a href="contact.html" class="fs-talk">Let\u2019s talk \u2192</a>';
   document.body.appendChild(saver);
 
