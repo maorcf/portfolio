@@ -2668,3 +2668,7 @@ html, body{ overflow-x:clip; }
   #work .wcard-tags span, #work .wcard.has-glow .wcard-tags span{ background:none; -webkit-backdrop-filter:none; backdrop-filter:none; border-radius:0; padding:0; font-size:min(12px, 2.6vw); font-weight:500; color:rgba(23,22,28,.72); white-space:nowrap; }
   #work .wcard-tags span + span::before{ content:"·"; margin:0 .42em; color:rgba(23,22,28,.45); }
 }
+/* mobile: landscape card videos (Austrip, Dashboard) fill the card width */
+@media (max-width:720px){
+  #work .wcard.has-glow .wcard-media .thumb > video:not(.is-tall){ width:93%; }
+}
