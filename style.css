@@ -2606,3 +2606,12 @@ html, body{ overflow-x:clip; }
 #work .wcard.has-glow .wcard-tags span{ background:rgba(255,255,255,.5); }
 #work .wcard.has-glow .wcard-btn{ background:var(--ink); color:#fff; }
 #work .wcard.has-glow .wcard-media .thumb{ box-shadow:0 30px 60px -34px rgba(40,30,60,.35); }
+/* Work cards: just the screen video on the card background, no panel behind it */
+#work .wcard.has-glow .wcard-media .thumb{ background:none; box-shadow:none; overflow:visible; display:flex; align-items:center; justify-content:center; }
+#work .wcard.has-glow .wcard-media .thumb > video{ position:static; inset:auto; width:100%; height:auto; max-height:100%; object-fit:contain; border-radius:12px; box-shadow:0 30px 60px -28px rgba(40,30,60,.45); }
+#work .wcard.has-glow .wcard-media .thumb > video.is-tall{ width:auto; height:524px; max-height:none; }
+#work .wcard.has-glow .wcard-media .thumb > video.is-phone{ border-radius:26px; }
+@media (max-width:980px){
+  #work .wcard.has-glow .wcard-media .thumb{ aspect-ratio:auto; }
+  #work .wcard.has-glow .wcard-media .thumb > video.is-tall{ height:min(560px, 75vh); }
+}
