@@ -2678,3 +2678,8 @@ html, body{ overflow-x:clip; }
 #work .wcard.has-glow .wcard-media .thumb .iphone > video.is-tall{ position:absolute; left:5.33%; top:2.26%; width:89.34%; height:95.49%; object-fit:cover; border-radius:16.5% / 7.4%; clip-path:inset(0 round 16.5% / 7.4%); -webkit-clip-path:inset(0 round 16.5% / 7.4%); box-shadow:none; max-height:none; z-index:0; }
 @media (max-width:980px){ #work .wcard .iphone{ height:330px; } }
 @media (max-width:720px){ #work .wcard .iphone{ height:236px; } }
+/* phone/kiosk mockups: the hover/focus zoom must not grow the video past its device frame; the iPhone zooms as a whole */
+#work .wcard .iphone > video.project-cover-img, #work .wcard .kiosk > video.project-cover-img{ transform:none !important; }
+#work .wcard .iphone{ transition:transform .8s var(--ease-out); }
+.project-grid a.project:hover .iphone, .project-grid a.project.is-focus .iphone{ transform:scale(1.04); }
+@media (prefers-reduced-motion: reduce){ .project-grid a.project:hover .iphone, .project-grid a.project.is-focus .iphone{ transform:none; } }
