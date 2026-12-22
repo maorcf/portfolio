@@ -2658,3 +2658,7 @@ html, body{ overflow-x:clip; }
   #work .wcard .kiosk{ width:176px; }
   #work .project-grid{ gap:16px; }
 }
+@media (max-width:720px){
+  #work .wcard-tags{ flex-wrap:nowrap; gap:4px; }
+  #work .wcard-tags span{ white-space:nowrap; font-size:min(10.5px, 2.55vw); padding:4px 7px; }
+}
