@@ -27,18 +27,19 @@
     ' vec2 b2=vec2(a*(.85+.12*cos(T*.9)),.3+.2*sin(T*1.7));',
     ' vec2 b3=vec2(a*(.4+.2*sin(T*.7+2.)),.75+.15*cos(T*1.4));',
     ' vec2 mp=vec2(m.x*a,m.y);',
-    ' float f=.55*exp(-dot(p-b1,p-b1)*3.)+.45*exp(-dot(p-b2,p-b2)*5.)+.35*exp(-dot(p-b3,p-b3)*6.)+.25*exp(-dot(p-mp,p-mp)*9.);',
-    ' f+=.45*fbm(p*1.4+vec2(T*.8,-T*.5));',
-    /* contour lines */
-    ' float v=f*11.;float d=abs(fract(v)-.5);',
-    ' float line=smoothstep(.12,.0,.5-d);',
-    ' float lift=smoothstep(.35,1.05,f);',
-    ' vec3 col=mix(c0,pal(f*.9+T*.15)*.75+c0*.25,lift*.9);',
-    ' col+=pal(f*.9+T*.15+.12)*line*(.25+.9*lift);',
-    ' col+=pal(f+.3)*pow(lift,2.)*.45;',
+    ' float f=.6*exp(-dot(p-b1,p-b1)*2.2)+.45*exp(-dot(p-b2,p-b2)*3.5)+.4*exp(-dot(p-b3,p-b3)*4.)+.22*exp(-dot(p-mp,p-mp)*7.);',
+    ' f+=.3*fbm(p*.9+vec2(T*.8,-T*.5));',
+    /* thick, soft contour bands: each ring of the map gets its own color, edges melt into each other */
+    ' float v=f*5.2;float k=floor(v);float fr=fract(v);',
+    ' float e=smoothstep(.0,.3,fr)*(1.-smoothstep(.8,1.,fr));',
+    ' vec3 ca=pal(k*.37+T*.12);vec3 cb=pal((k+1.)*.37+T*.12);',
+    ' vec3 band=mix(ca,cb,smoothstep(.82,1.,fr));',
+    ' float lift=smoothstep(.2,1.,f);',
+    ' vec3 col=mix(c0,band,(.4+.6*lift)*(.55+.45*e));',
+    ' col+=pal(f+.3)*pow(lift,2.)*.25;',
     /* keep the text side calmer */
     ' float calm=side>.5?smoothstep(.05,.55,uv.x):smoothstep(.95,.45,uv.y);',
-    ' col=mix(c0+(col-c0)*.38,col,calm);',
+    ' col=mix(c0+(col-c0)*.5,col,calm);',
     /* film grain */
     ' col+=(h(gl_FragCoord.xy+fract(t*7.3)*91.)-.5)*.11;',
     ' gl_FragColor=vec4(col,1.);}'
