@@ -2639,7 +2639,7 @@ html, body{ overflow-x:clip; }
 @media (max-width:809px){
   .hero.hero-ethan > .hero-tv{ display:none; }
   body:has(.hero-tv) .hero-frame-outer, body:has(.hero-tv) .hero.hero-ethan{ min-height:0; }
-  body:has(.hero-tv) .hero.hero-ethan{ min-height:62svh; padding-bottom:56px; overflow:visible; z-index:1; }
+  body:has(.hero-tv) .hero.hero-ethan{ min-height:100svh; padding-bottom:56px; overflow:visible; z-index:1; }
   .hero.hero-ethan > .hero-funfact{ margin-top:auto; }
   /* no hard edge: the grainy texture runs past the hero and melts into the page */
   .hero.hero-ethan > .wcard-bg{ -webkit-mask-image:linear-gradient(#000 0, #000 55%, rgba(0,0,0,.55) 78%, transparent 100%); mask-image:linear-gradient(#000 0, #000 55%, rgba(0,0,0,.55) 78%, transparent 100%); }
