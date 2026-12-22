@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:opsz,wght@14..32,300..900&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="favicon-fish.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=509">
+<link rel="stylesheet" href="style.css?v=526">
 <script>try{if(sessionStorage.getItem('pt'))document.documentElement.classList.add('pt-enter')}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -82,7 +82,7 @@
       </nav>
     </header>
 
-    <section id="top" class="hero hero-ethan">
+    <section id="top" class="hero hero-ethan" data-wave data-pal="#F7F2F8,#F4CFE0,#CFE0FA,#F8E6BF">
       <h1 class="cs2-hidden">Maor Cohen Falah</h1>
       <p class="lead"><span class="lead-strong">I’m Maor Cohen Falah<span class="hero-eyes" aria-hidden="true"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span>,<span class="lead-a"> a</span> UX/UI and graphic designer.</span></p>
       <p class="hero-sub">Turning ideas into digital experiences</p>
@@ -132,59 +132,63 @@
     </div>
 
     <div class="project-grid">
-      <a href="work-austrip.html" class="project card">
-        <div class="project-cover">
-          <div class="thumb thumb-plain">
-            <img src="work-austrip-card-v2.jpg" data-fg="work-austrip-card-fg2.webp" alt="The rebuilt Austrip homepage shown in a browser frame with a tour card and the booking card" class="project-cover-img" loading="lazy">
-          </div>
+      <a href="work-austrip.html" class="project card wcard" style="--wc:#FBDDD6" data-pal="#FBDDD6,#FFB0A3,#FFD9A8,#F7C3DD">
+        <div class="wcard-text">
+          <h3>Austrip</h3>
+          <p class="wcard-hook">Book a trip to Austria in a few clicks.</p>
+          <div class="wcard-tags"><span>Product Design</span><span>Usability Testing</span><span>Conversion Optimization</span></div>
+          <p class="wcard-desc">Austrip runs Hebrew-speaking tours across Austria. I redesigned its cluttered booking site from the ground up and built it as a working bilingual site.</p>
+          <span class="wcard-btn">View case study <span aria-hidden="true">→</span></span>
         </div>
-        <div class="project-body">
-          <div class="tags"><span class="tag-pill">Product Design</span><span class="tag-pill">Usability Testing</span><span class="tag-pill">Conversion Optimization</span></div>
-          <h3>Book a trip to Austria in a few clicks.</h3>
-          <span class="read-link">Read case study →</span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="project-cover wcard-media">
+          <div class="thumb thumb-plain">
+            <video class="project-cover-img" data-loop src="work-austrip-screen5.mp4" poster="work-austrip-screen5-poster.jpg" muted loop playsinline preload="none" aria-label="A tour of the rebuilt Austrip site: the homepage, hotels, the Things to do menu and the nature category, then the Wachau tour booked in three steps"></video>
+          </div>
         </div>
       </a>
 
-      <a href="work-austrip-dashboard.html" class="project card">
-        <div class="project-cover">
-          <div class="thumb thumb-plain">
-            <img src="work-austrip-dash-card-v2.jpg" data-fg="work-austrip-dash-card-fg2.webp" alt="Austrip Dashboard overview in a browser frame with a stat card and an open request" class="project-cover-img" loading="lazy">
-          </div>
+      <a href="work-austrip-dashboard.html" class="project card wcard" style="--wc:#E0DCF7" data-pal="#E0DCF7,#C2B6FF,#B5E2F4,#F2C8EC">
+        <div class="wcard-text">
+          <h3>Austrip Dashboard</h3>
+          <p class="wcard-hook">The back office that keeps Austrip running.</p>
+          <div class="wcard-tags"><span>Dashboard Design</span><span>SaaS</span><span>UX/UI Design</span></div>
+          <p class="wcard-desc">Every form on the site lands in one inbox, a request becomes a booking in one click, and bookings and taxi rides share one calendar.</p>
+          <span class="wcard-btn">View case study <span aria-hidden="true">→</span></span>
         </div>
-        <div class="project-body">
-          <div class="tags"><span class="tag-pill">Dashboard Design</span><span class="tag-pill">SaaS</span><span class="tag-pill">UX/UI Design</span></div>
-          <h3>The back office that keeps Austrip running.</h3>
-          <span class="read-link">Read case study →</span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="project-cover wcard-media">
+          <div class="thumb thumb-plain">
+            <video class="project-cover-img" data-loop src="work-austrip-dash-screen.mp4" poster="work-austrip-dash-screen-poster.jpg" muted loop playsinline preload="none" aria-label="Austrip Dashboard in a browser frame, moving through its home, inbox, bookings, calendar, tours and customers pages"></video>
+          </div>
         </div>
       </a>
 
-      <a href="work-chido.html" class="project card">
-        <div class="project-cover">
-          <div class="thumb thumb-plain">
-            <img src="work-chido-cover.jpg?v=2" data-fg="work-chido-cover-fg2.webp" alt="Chido ordering flow shown on three self-order kiosks over the Chido pattern, with the corn mascot in the corner" class="project-cover-img" loading="lazy">
-          </div>
+      <a href="work-chido.html" class="project card wcard" style="--wc:#D8EFDD" data-pal="#D8EFDD,#A6E3C2,#FFF0A6,#B4E1DD">
+        <div class="wcard-text">
+          <h3>Chido</h3>
+          <p class="wcard-hook">A kiosk that makes ordering quick and fun.</p>
+          <div class="wcard-tags"><span>UX/UI Design</span><span>Kiosk Design</span><span>Wireframing</span></div>
+          <p class="wcard-desc">Chido is a Mexican street food restaurant. I designed its full self-order flow for a portrait touchscreen, from the welcome screen to the order number.</p>
+          <span class="wcard-btn">View case study <span aria-hidden="true">→</span></span>
         </div>
-        <div class="project-body">
-          <div class="tags"><span class="tag-pill">UX/UI Design</span><span class="tag-pill">Kiosk Design</span><span class="tag-pill">Wireframing</span></div>
-          <h3>A kiosk that makes ordering quick and fun.</h3>
-          <span class="read-link">Read case study →</span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="project-cover wcard-media">
+          <div class="thumb thumb-plain">
+            <div class="kiosk"><video class="project-cover-img is-tall" data-loop src="work-chido-screen4.mp4" poster="work-chido-screen4-poster.jpg" muted loop playsinline preload="none" aria-label="Three Chido self-order kiosks; the middle one plays a full order from the welcome screen to the order number"></video><img class="kiosk-body" src="work-chido-kiosk.webp" alt="" aria-hidden="true"></div>
+          </div>
         </div>
       </a>
 
-      <a href="work-pazi.html" class="project card">
-        <div class="project-cover">
-          <div class="thumb thumb-plain">
-            <img src="work-pazi-mockup2.jpg" data-fg="work-pazi-cover-fg2.webp" alt="Pazi shown across three onboarding screens: sign in, interest diagnostic, and AI chat" class="project-cover-img" loading="lazy">
-          </div>
+      <a href="work-pazi.html" class="project card wcard" style="--wc:#D7E0FB" data-pal="#D7E0FB,#ABC0FF,#F7C6E6,#D6CAFF">
+        <div class="wcard-text">
+          <h3>Pazi</h3>
+          <p class="wcard-hook">Not sure what's next? Ask Pazi.</p>
+          <div class="wcard-tags"><span>Product Design</span><span>Mobile App Design</span><span>UX Research</span></div>
+          <p class="wcard-desc">A mobile app that helps young adults just out of the army find what to study and what to work in, through playful questions and an AI chat.</p>
+          <span class="wcard-btn">View case study <span aria-hidden="true">→</span></span>
         </div>
-        <div class="project-body">
-          <div class="tags"><span class="tag-pill">Product Design</span><span class="tag-pill">Mobile App Design</span><span class="tag-pill">UX Research</span></div>
-          <h3>Not sure what's next? Ask Pazi.</h3>
-          <span class="read-link">Read case study →</span>
-          <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="project-cover wcard-media">
+          <div class="thumb thumb-plain">
+            <video class="project-cover-img is-tall is-phone" data-loop src="work-pazi-screen.mp4" poster="work-pazi-screen-poster.jpg" muted loop playsinline preload="none" aria-label="Pazi on three phones; the middle one moves through the interests, colors, AI chat and welcome screens"></video>
+          </div>
         </div>
       </a>
 
@@ -278,7 +282,19 @@
 })();
 </script>
 <script src="fish-jump.js?v=14"></script>
-<script src="fish-cards.js?v=12"></script>
+<script>
+/* Work card videos: play only while on screen; with reduced motion the poster frame stays */
+(function(){
+  var vids = document.querySelectorAll('video[data-loop]'); if (!vids.length) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ var v = e.target;
+      if (e.isIntersecting){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); });
+  }, { threshold: .25 });
+  vids.forEach(function(v){ io.observe(v); });
+})();
+</script>
+<script src="wcard-glow.js?v=9"></script>
 <script src="script.js?v=168"></script>
 
 </body>

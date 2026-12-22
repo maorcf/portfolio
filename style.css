@@ -261,7 +261,7 @@ a.project:hover{ transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--ink)
   background-size:16px 16px;
 }
 .thumb .ph-label{ color:var(--ink); opacity:0.6; font-size:12.5px; }
-.thumb > img{ width:100%; height:100%; object-fit:cover; display:block; }
+.thumb > img, .thumb > video{ width:100%; height:100%; object-fit:cover; display:block; }
 .thumb-tall{ aspect-ratio:16/9; margin-bottom:20px; }
 .thumb-plain{ background-image:none; background-color:var(--thumb); border:none; }
 
@@ -2560,4 +2560,77 @@ html, body{ overflow-x:clip; }
 /* the fish visiting inside a Work card image (drawn by fish-cards.js) */
 .project-grid .project-cover .thumb{ position:relative; }
 .fs-fish-in{ position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
-.project-grid .thumb > img.fs-fg{ position:absolute; inset:0; z-index:3; pointer-events:none; }
+.project-grid .thumb > img.fs-fg, .project-grid .thumb > canvas.fs-fg{ position:absolute; inset:0; z-index:3; pointer-events:none; }
+
+/* Work cards: big colored stage cards, text left + looping video right (Dec 2026) */
+#work .project-grid{ grid-template-columns:1fr; gap:32px; width:min(1294px, calc(100vw - 48px)); margin-left:calc(50% - min(647px, 50vw - 24px)); }
+#work .wcard{ display:grid; grid-template-columns:minmax(0,38fr) minmax(0,62fr); gap:40px; align-items:stretch;
+  background:var(--wc); color:#fff; border-radius:24px; padding:28px; min-height:580px; box-shadow:none; transform:none; }
+#work a.wcard:hover{ transform:translateY(-4px); box-shadow:0 26px 50px -28px rgba(20,20,20,.45); }
+#work .wcard-text{ display:flex; flex-direction:column; justify-content:center; padding:24px 0 24px 28px; }
+#work .wcard-num{ font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; opacity:.75; }
+#work .wcard h3{ margin:0; font-size:52px; line-height:1; font-weight:700; letter-spacing:-.03em; text-transform:none; color:#fff; }
+#work .wcard-hook{ margin:14px 0 0; font-size:20px; line-height:1.3; font-weight:500; }
+#work .wcard-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+#work .wcard-tags span{ font-size:12.5px; font-weight:500; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,.16); }
+#work .wcard-desc{ margin:22px 0 0; font-size:15px; line-height:1.55; opacity:.88; max-width:40ch; }
+#work .wcard-btn{ align-self:flex-start; margin-top:28px; display:inline-flex; align-items:center; gap:8px; padding:11px 20px;
+  border-radius:999px; background:#fff; color:var(--ink); font-size:14.5px; font-weight:600; transition:transform .3s var(--ease-out); }
+#work a.wcard:hover .wcard-btn{ transform:translateX(4px); }
+#work .wcard-media{ padding:0; }
+#work .wcard-media .thumb{ height:100%; aspect-ratio:auto; border-radius:14px; overflow:hidden; background:#F7EEEC; }
+#work .wcard .project-cover-img{ object-position:50% 50%; }
+@media (max-width:980px){
+  #work .wcard{ grid-template-columns:1fr; gap:22px; min-height:0; padding:20px; }
+  #work .wcard-text{ padding:12px 8px 0; }
+  #work .wcard-media .thumb{ height:auto; aspect-ratio:4/3; }
+}
+@media (max-width:720px){
+  #work .project-grid{ width:auto; margin-left:0; gap:20px; }
+  #work .wcard{ border-radius:18px; padding:14px; }
+  #work .wcard h3{ font-size:36px; }
+  #work .wcard-hook{ font-size:17px; }
+  #work .wcard-desc{ font-size:14.5px; }
+}
+#work .wcard-media .thumb{ position:relative; }
+#work .wcard-media .thumb > video{ position:absolute; inset:0; }
+@media (max-width:980px){ #work .wcard-media .thumb > video{ position:static; } }
+/* Work cards: glowing topographic contours + grain behind each card (wcard-glow.js) */
+#work .wcard{ position:relative; overflow:hidden; isolation:isolate; }
+#work .wcard > .wcard-bg{ position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+#work .wcard > .wcard-text, #work .wcard > .wcard-media{ position:relative; z-index:1; }
+#work .wcard.has-glow .wcard-tags span{ background:rgba(255,255,255,.12); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+#work .wcard.has-glow .wcard-media .thumb{ box-shadow:0 30px 60px -30px rgba(0,0,0,.6); }
+/* pastel glow cards: dark ink text */
+#work .wcard.has-glow, #work .wcard.has-glow h3{ color:var(--ink); }
+#work .wcard.has-glow .wcard-tags span{ background:rgba(255,255,255,.5); }
+#work .wcard.has-glow .wcard-btn{ background:var(--ink); color:#fff; }
+#work .wcard.has-glow .wcard-media .thumb{ box-shadow:0 30px 60px -34px rgba(40,30,60,.35); }
+/* Work cards: just the screen video on the card background, no panel behind it */
+#work .wcard.has-glow .wcard-media .thumb{ background:none; box-shadow:none; overflow:visible; display:flex; align-items:center; justify-content:center; }
+#work .wcard.has-glow .wcard-media .thumb > video{ position:static; inset:auto; width:100%; height:auto; max-height:100%; object-fit:contain; border-radius:12px; box-shadow:0 30px 60px -28px rgba(40,30,60,.45); }
+#work .wcard.has-glow .wcard-media .thumb > video.is-tall{ width:auto; height:524px; max-height:none; }
+#work .wcard.has-glow .wcard-media .thumb > video.is-phone{ border-radius:26px; }
+@media (max-width:980px){
+  #work .wcard.has-glow .wcard-media .thumb{ aspect-ratio:auto; }
+  #work .wcard.has-glow .wcard-media .thumb > video.is-tall{ height:min(560px, 75vh); }
+}
+/* Chido card: the order screen inside a self-order kiosk (photo mockup work-chido-kiosk.webp, screen cut out); the kiosk runs off the card's bottom edge */
+#work .wcard .kiosk{ position:absolute; top:10px; left:50%; transform:translateX(-50%); width:360px; aspect-ratio:750/1490; filter:drop-shadow(0 30px 40px rgba(30,60,40,.22)); }
+#work .wcard .kiosk .kiosk-body{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+#work .wcard.has-glow .wcard-media .thumb .kiosk > video.is-tall{ position:absolute; left:16.9%; top:2.75%; width:66.5%; height:59.9%; object-fit:fill; border-radius:0; box-shadow:none; max-height:none; z-index:0; }
+#work .wcard.has-glow .wcard-media .thumb:has(.kiosk){ align-items:flex-start; }
+@media (max-width:980px){ #work .wcard.has-glow .wcard-media .thumb:has(.kiosk){ height:min(460px,110vw); } #work .wcard .kiosk{ width:min(300px,68vw); top:0; } }
+/* mobile: every Work card gets the same media height so all four cards match */
+@media (max-width:980px){
+  #work .wcard.has-glow .wcard-media .thumb, #work .wcard.has-glow .wcard-media .thumb:has(.kiosk){ height:340px; aspect-ratio:auto; }
+  #work .wcard.has-glow .wcard-media .thumb > video{ max-height:100%; }
+  #work .wcard.has-glow .wcard-media .thumb > video.is-tall{ height:100%; width:auto; }
+  #work .wcard .kiosk{ width:250px; }
+}
+@media (max-width:980px){ #work .wcard.has-glow .wcard-media .thumb > video:not(.is-tall){ width:86%; } }
+/* Dec 22 2026: mobile hero without the sky photo (plain page background, like desktop) */
+@media (max-width:809px){ .hero.hero-ethan{ background:none; } }
+/* mobile hero: soft pastel contour background (wcard-glow.js), behind everything in the hero */
+@media (max-width:809px){ .hero.hero-ethan{ isolation:isolate; } .hero.hero-ethan > .wcard-bg{ position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; } }
+@media (min-width:810px){ .hero.hero-ethan > .wcard-bg{ display:none; } }

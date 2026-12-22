@@ -42,8 +42,13 @@
     var oc = el.querySelector('.fs-fish-in');
     if (!oc){
       oc = document.createElement('canvas'); oc.className = 'fs-fish-in'; oc.setAttribute('aria-hidden', 'true'); el.appendChild(oc);
-      var cover = el.querySelector('img[data-fg]');
-      if (cover){ var fgi = document.createElement('img'); fgi.src = cover.getAttribute('data-fg'); fgi.alt = ''; fgi.setAttribute('aria-hidden', 'true');
+      var cover = el.querySelector('[data-fg]');
+      if (cover && cover.tagName === 'VIDEO'){
+        // video cover: the cut-out is redrawn from the playing video each frame (screens move), masked by data-fg
+        var fgc = document.createElement('canvas'); fgc.className = 'project-cover-img fs-fg'; fgc.setAttribute('aria-hidden', 'true');
+        fgc._mask = new Image(); fgc._mask.src = cover.getAttribute('data-fg'); fgc._video = cover; fgc.style.visibility = 'hidden';
+        el.appendChild(fgc); el._fgc = fgc;
+      } else if (cover){ var fgi = document.createElement('img'); fgi.src = cover.getAttribute('data-fg'); fgi.alt = ''; fgi.setAttribute('aria-hidden', 'true');
         fgi.className = 'project-cover-img fs-fg'; el.appendChild(fgi); }
     }
     return oc;
@@ -96,6 +101,15 @@
       ctx.drawImage(src, sx * DPR, 0, (step + .5) * DPR, FH * DPR, PAD + sx, PAD + off, step + .4, FH);
     }
   }
+  function videoFg(c, on){
+    var v = c._video, m = c._mask;
+    if (!on || !v.videoWidth || !m.complete || !m.naturalWidth){ c.style.visibility = 'hidden'; return; }
+    if (c.width !== v.videoWidth || c.height !== v.videoHeight){ c.width = v.videoWidth; c.height = v.videoHeight; }
+    var g = c.getContext('2d');
+    g.globalCompositeOperation = 'copy'; g.drawImage(v, 0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(m, 0, 0, c.width, c.height);
+    c.style.visibility = '';
+  }
   function tick(now){
     if (!visible){ running = false; return; }
     var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
@@ -137,6 +151,7 @@
       if (oc.width !== ow || oc.height !== oh){ oc.width = ow; oc.height = oh; }
       var o = oc.getContext('2d');
       o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, ow, oh); drawn[i] = hit;
+      if (el._fgc) videoFg(el._fgc, hit);
       if (!hit) return;
       o.setTransform(DPR, 0, 0, DPR, 0, 0); o.translate(x - tr.x, y - tr.y); o.rotate(hd); o.scale(1, flip);
       o.drawImage(cv, -CW / 2, -CH / 2, CW, CH);
