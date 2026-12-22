@@ -36,12 +36,12 @@
     ' vec3 band=mix(ca,cb,smoothstep(.82,1.,fr));',
     ' float lift=smoothstep(.2,1.,f);',
     ' vec3 col=mix(c0,band,(.4+.6*lift)*(.55+.45*e));',
-    ' col+=pal(f+.3)*pow(lift,2.)*.25;',
+    ' col+=pal(f+.3)*pow(lift,2.)*.08;',
     /* keep the text side calmer */
     ' float calm=side>.5?smoothstep(.05,.55,uv.x):smoothstep(.95,.45,uv.y);',
     ' col=mix(c0+(col-c0)*.5,col,calm);',
     /* film grain */
-    ' col+=(h(gl_FragCoord.xy+fract(t*7.3)*91.)-.5)*.11;',
+    ' col+=(h(gl_FragCoord.xy+fract(t*7.3)*91.)-.5)*.08;',
     ' gl_FragColor=vec4(col,1.);}'
   ].join('\n');
 

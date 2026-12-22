@@ -2601,3 +2601,8 @@ html, body{ overflow-x:clip; }
 #work .wcard > .wcard-text, #work .wcard > .wcard-media{ position:relative; z-index:1; }
 #work .wcard.has-glow .wcard-tags span{ background:rgba(255,255,255,.12); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
 #work .wcard.has-glow .wcard-media .thumb{ box-shadow:0 30px 60px -30px rgba(0,0,0,.6); }
+/* pastel glow cards: dark ink text */
+#work .wcard.has-glow, #work .wcard.has-glow h3{ color:var(--ink); }
+#work .wcard.has-glow .wcard-tags span{ background:rgba(255,255,255,.5); }
+#work .wcard.has-glow .wcard-btn{ background:var(--ink); color:#fff; }
+#work .wcard.has-glow .wcard-media .thumb{ box-shadow:0 30px 60px -34px rgba(40,30,60,.35); }
