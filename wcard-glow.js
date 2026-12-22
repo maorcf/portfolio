@@ -22,12 +22,13 @@
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = [
     'precision mediump float;',
-    'uniform vec2 r;uniform float t;uniform vec2 m;uniform float side;uniform float wave;',
+    'uniform vec2 r;uniform float t;uniform vec2 m;uniform float side;uniform float wave;uniform vec3 arr;',
     'uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;',
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
     ' return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
     'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+    'float sg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.));}',
     'vec3 pal(float x){x=fract(x)*3.;',
     ' if(x<1.)return mix(c1,c2,smoothstep(0.,1.,x));',
     ' if(x<2.)return mix(c2,c3,smoothstep(1.,2.,x));',
@@ -49,6 +50,13 @@
     ' band=mix(band,vec3(1.),core*.38);',
     ' float lift=smoothstep(.25,.75,f);',
     ' vec3 col=mix(c0,band,.7+.3*lift);',
+    /* mobile hero: a down arrow drawn INTO the flow (same moving ribbons, phase-shifted and richer), gently bobbing */
+    ' if(arr.z>0.){vec2 ap=(uv-arr.xy)*vec2(a,1.)/arr.z;ap.y-=.03*sin(t*2.4);',
+    '  float d=min(sg(ap,vec2(0.,.42),vec2(0.,-.42)),min(sg(ap,vec2(0.,-.44),vec2(-.27,-.17)),sg(ap,vec2(0.,-.44),vec2(.27,-.17))));',
+    '  float am=1.-smoothstep(.075,.1,d);',
+    '  vec3 ab=pal(v*.21+.45);float ac=pow(1.-abs(fract(v+.5)*2.-1.),1.6);ab=mix(ab,vec3(1.),ac*.45);',
+    '  ab=mix(ab,ab*ab*1.25,.55);',
+    '  col=mix(col,ab,am*.95);}',
     /* keep the text side calmer */
     ' float calm=side>.5?smoothstep(.05,.55,uv.x):smoothstep(.95,.45,uv.y);',
     ' col=mix(c0+(col-c0)*.5,col,calm);',
@@ -86,6 +94,7 @@
       uR: gl.getUniformLocation(pr, 'r'), uT: gl.getUniformLocation(pr, 't'),
       uM: gl.getUniformLocation(pr, 'm'), uS: gl.getUniformLocation(pr, 'side'),
       uW: gl.getUniformLocation(pr, 'wave'), isWave: card.hasAttribute('data-wave'),
+      uA: gl.getUniformLocation(pr, 'arr'), arrow: card.querySelector(':scope > .hero-arrow'),
       mx: .75, my: .5, tx: .75, ty: .5, seed: Math.random() * 100
     };
     card.insertBefore(cv, card.firstChild);
@@ -107,6 +116,9 @@
     it.gl.uniform2f(it.uR, w, h);
     it.gl.uniform1f(it.uS, window.innerWidth > 980 ? 1 : 0);
     it.gl.uniform1f(it.uW, it.isWave ? 1 : 0);
+    var ab = it.arrow && it.arrow.getBoundingClientRect();
+    if (ab && ab.height) it.gl.uniform3f(it.uA, (ab.left + ab.width / 2 - b.left) / b.width, 1 - (ab.top + ab.height / 2 - b.top) / b.height, ab.height / b.height);
+    else it.gl.uniform3f(it.uA, 0, 0, 0);
   }
   function draw(it, t) {
     it.mx += (it.tx - it.mx) * .05; it.my += (it.ty - it.my) * .05;
