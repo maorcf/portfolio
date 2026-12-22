@@ -12,7 +12,10 @@
   }
   eqText(); window.addEventListener('resize', eqText); window.addEventListener('load', eqText);
   if (document.fonts) document.fonts.ready.then(eqText);
-  var cards = document.querySelectorAll('#work .wcard[data-pal]');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#work .wcard[data-pal]'));
+  /* mobile hero gets the same soft background */
+  var heroEl = document.querySelector('.hero.hero-ethan[data-pal]');
+  if (heroEl && window.matchMedia('(max-width:809px)').matches) cards.unshift(heroEl);
   if (!cards.length) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

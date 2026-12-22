@@ -2631,3 +2631,6 @@ html, body{ overflow-x:clip; }
 @media (max-width:980px){ #work .wcard.has-glow .wcard-media .thumb > video:not(.is-tall){ width:86%; } }
 /* Dec 22 2026: mobile hero without the sky photo (plain page background, like desktop) */
 @media (max-width:809px){ .hero.hero-ethan{ background:none; } }
+/* mobile hero: soft pastel contour background (wcard-glow.js), behind everything in the hero */
+@media (max-width:809px){ .hero.hero-ethan{ isolation:isolate; } .hero.hero-ethan > .wcard-bg{ position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; } }
+@media (min-width:810px){ .hero.hero-ethan > .wcard-bg{ display:none; } }
