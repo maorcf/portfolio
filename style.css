@@ -2670,5 +2670,5 @@ html, body{ overflow-x:clip; }
 }
 /* mobile: landscape card videos (Austrip, Dashboard) fill the card width */
 @media (max-width:720px){
-  #work .wcard.has-glow .wcard-media .thumb > video:not(.is-tall){ width:100%; }
+  #work .wcard.has-glow .wcard-media .thumb > video:not(.is-tall){ width:93%; }
 }
