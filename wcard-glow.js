@@ -16,8 +16,8 @@
   /* the home hero gets the same soft background (on desktop it is toned down in CSS so the cursor trail stays the star) */
   var heroEl = document.querySelector('.hero.hero-ethan[data-pal]');
   if (heroEl) cards.unshift(heroEl);
-  /* other pages (About): a page-top band with the same flow */
-  Array.prototype.forEach.call(document.querySelectorAll('.page-flow[data-pal]'), function (el) { cards.unshift(el); });
+  /* other pages: About's page-top band, and each case study's banner (in the project's own pastels) */
+  Array.prototype.forEach.call(document.querySelectorAll('.page-flow[data-pal], .cs3-banner[data-pal]'), function (el) { cards.unshift(el); });
   /* phones: the pinned header is see-through while it sits over that band */
   var pf = document.querySelector('.page-flow'), fnav = document.querySelector('.floating-nav');
   if (pf && fnav) {
