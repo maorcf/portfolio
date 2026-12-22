@@ -34,24 +34,21 @@
     ' return mix(c3,c1,smoothstep(2.,3.,x));}',
     'void main(){',
     ' vec2 uv=gl_FragCoord.xy/r;float a=r.x/r.y;vec2 p=vec2(uv.x*a,uv.y);',
-    ' float T=t*.06;',
-    /* three soft moving blobs that merge like hills on a map */
-    ' vec2 b1=vec2(a*(.62+.18*sin(T*1.3)),.5+.25*cos(T*1.1));',
-    ' vec2 b2=vec2(a*(.85+.12*cos(T*.9)),.3+.2*sin(T*1.7));',
-    ' vec2 b3=vec2(a*(.4+.2*sin(T*.7+2.)),.75+.15*cos(T*1.4));',
-    ' vec2 mp=vec2(m.x*a,m.y);',
-    ' float f=.6*exp(-dot(p-b1,p-b1)*2.2)+.45*exp(-dot(p-b2,p-b2)*3.5)+.4*exp(-dot(p-b3,p-b3)*4.)+.22*exp(-dot(p-mp,p-mp)*7.);',
-    ' f+=.3*fbm(p*.9+vec2(T*.8,-T*.5));',
-    /* wave mode (hero): soft diagonal flowing bands instead of rings */
-    ' if(wave>.5){f=.35+.55*(uv.y*.7+uv.x*.25)+.55*fbm(p*.7+vec2(T*.6,-T*.4))-.25;}',
-    /* thick, soft contour bands: each ring of the map gets its own color, edges melt into each other */
-    ' float v=f*5.2;float k=floor(v);float fr=fract(v);',
-    ' float e=smoothstep(.0,.3,fr)*(1.-smoothstep(.8,1.,fr));',
-    ' vec3 ca=pal(k*.37+T*.12);vec3 cb=pal((k+1.)*.37+T*.12);',
-    ' vec3 band=mix(ca,cb,smoothstep(.82,1.,fr));',
-    ' float lift=smoothstep(.2,1.,f);',
-    ' vec3 col=mix(c0,band,(.4+.6*lift)*(.55+.45*e));',
-    ' col+=pal(f+.3)*pow(lift,2.)*.08;',
+    ' float T=t*.22;',
+    /* like the Wrapped 2026 film: long liquid ribbons that keep sliding and warping
+       (domain-warped noise, stretched on a diagonal), not rings */
+    ' vec2 q=vec2(p.x*.5+p.y*.45,p.y*1.15-p.x*.25)*1.3;',
+    ' vec2 w=vec2(fbm(q+vec2(T,-T*.4)),fbm(q+vec2(5.2,1.3)+vec2(-T*.6,T*.7)));',
+    ' float f=fbm(q+1.7*w+vec2(T*.5,-T*.35));',
+    ' vec2 mp=vec2(m.x*a,m.y);f+=.18*exp(-dot(p-mp,p-mp)*6.);',
+    ' if(wave>.5){f=.55*f+.45*(uv.y*.7+uv.x*.3);}',
+    /* thick soft ribbons that flow through the palette, each with a light glowing core */
+    ' float v=f*7.-t*.15;',
+    ' vec3 band=pal(v*.21);',
+    ' float fr=fract(v);float core=pow(1.-abs(fr*2.-1.),1.6);',
+    ' band=mix(band,vec3(1.),core*.38);',
+    ' float lift=smoothstep(.25,.75,f);',
+    ' vec3 col=mix(c0,band,.7+.3*lift);',
     /* keep the text side calmer */
     ' float calm=side>.5?smoothstep(.05,.55,uv.x):smoothstep(.95,.45,uv.y);',
     ' col=mix(c0+(col-c0)*.5,col,calm);',
