@@ -2615,3 +2615,9 @@ html, body{ overflow-x:clip; }
   #work .wcard.has-glow .wcard-media .thumb{ aspect-ratio:auto; }
   #work .wcard.has-glow .wcard-media .thumb > video.is-tall{ height:min(560px, 75vh); }
 }
+/* Chido card: the order screen inside a self-order kiosk (photo mockup work-chido-kiosk.webp, screen cut out); the kiosk runs off the card's bottom edge */
+#work .wcard .kiosk{ position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:347px; aspect-ratio:750/1490; filter:drop-shadow(0 30px 40px rgba(30,60,40,.22)); }
+#work .wcard .kiosk .kiosk-body{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+#work .wcard.has-glow .wcard-media .thumb .kiosk > video.is-tall{ position:absolute; left:16.9%; top:2.75%; width:66.5%; height:59.9%; object-fit:cover; border-radius:0; box-shadow:none; max-height:none; z-index:0; }
+#work .wcard.has-glow .wcard-media .thumb:has(.kiosk){ align-items:flex-start; }
+@media (max-width:980px){ #work .wcard.has-glow .wcard-media .thumb:has(.kiosk){ height:min(460px,110vw); } #work .wcard .kiosk{ width:min(300px,64vw); top:0; } }
