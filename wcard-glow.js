@@ -34,7 +34,7 @@
     ' return mix(c3,c1,smoothstep(2.,3.,x));}',
     'void main(){',
     ' vec2 uv=gl_FragCoord.xy/r;float a=r.x/r.y;vec2 p=vec2(uv.x*a,uv.y);',
-    ' float T=t*.22;',
+    ' float T=t*.1;',
     /* like the Wrapped 2026 film: long liquid ribbons that keep sliding and warping
        (domain-warped noise, stretched on a diagonal), not rings */
     ' vec2 q=vec2(p.x*.5+p.y*.45,p.y*1.15-p.x*.25)*1.3;',
@@ -43,7 +43,7 @@
     ' vec2 mp=vec2(m.x*a,m.y);f+=.18*exp(-dot(p-mp,p-mp)*6.);',
     ' if(wave>.5){f=.55*f+.45*(uv.y*.7+uv.x*.3);}',
     /* thick soft ribbons that flow through the palette, each with a light glowing core */
-    ' float v=f*7.-t*.15;',
+    ' float v=f*7.-t*.06;',
     ' vec3 band=pal(v*.21);',
     ' float fr=fract(v);float core=pow(1.-abs(fr*2.-1.),1.6);',
     ' band=mix(band,vec3(1.),core*.38);',
