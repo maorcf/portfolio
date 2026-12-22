@@ -55,11 +55,11 @@ const floorMat=new THREE.MeshStandardMaterial({map:ltex('hallway-floor.jpg',W/FT
 const WT=2.0;
 const wallMat=new THREE.MeshStandardMaterial({map:ltex('hallway-wall.jpg',LEN2/WT,H/WT,true),normalMap:ltex('hallway-wall-normal.jpg',LEN2/WT,H/WT),
   normalScale:new THREE.Vector2(.35,.35),roughness:.93});
-const ceilMat=new THREE.MeshStandardMaterial({color:0xf2f1ee,roughness:.95,emissive:0xf4f2ee,emissiveIntensity:.6});
+const ceilMat=new THREE.MeshStandardMaterial({color:0xf2f1ee,roughness:.95,emissive:0xffffff,emissiveIntensity:.28});
 /* walls carry the same soft flowing pastel ribbons + static grain as the homepage Work cards (Wrapped 2026 look):
    domain-warped noise in wall space, painted into the plaster's colour so the scan's relief and the lights still read */
 const wallT={value:0};
-function ribbonWalls(m){m.onBeforeCompile=sh=>{sh.uniforms.uWT=wallT;
+function ribbonWalls(m,ceil){m.onBeforeCompile=sh=>{sh.uniforms.uWT=wallT;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
 varying vec3 vWP;uniform float uWT;
@@ -69,15 +69,15 @@ float rf(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*rn(p);p=p*2.03+vec2(1
 vec3 rpal(float x){vec3 c1=vec3(.76,.71,1.),c2=vec3(1.,.70,.80),c3=vec3(.66,.87,.97),c4=vec3(1.,.88,.62);x=fract(x)*4.;
  if(x<1.)return mix(c1,c2,smoothstep(0.,1.,x));if(x<2.)return mix(c2,c3,smoothstep(1.,2.,x));if(x<3.)return mix(c3,c4,smoothstep(2.,3.,x));return mix(c4,c1,smoothstep(3.,4.,x));}`)
   .replace('#include <map_fragment>',`#include <map_fragment>
-{ float T=uWT*.1; vec2 p=vec2(vWP.z+vWP.x*.7,vWP.y)*.55;
+{ float T=uWT*.1; vec2 p=vec2(vWP.z+vWP.x*.7,vWP.y)*.55;${ceil?'p=vec2(vWP.z,vWP.x+7.)*.55;':''}
   vec2 q=vec2(p.x*.5+p.y*.45,p.y*1.15-p.x*.25)*1.3;
   vec2 w=vec2(rf(q+vec2(T,-T*.4)),rf(q+vec2(5.2,1.3)+vec2(-T*.6,T*.7)));
   float f=rf(q+1.7*w+vec2(T*.5,-T*.35));
   float v=f*7.-uWT*.06; vec3 band=rpal(v*.21);
   float fr=fract(v); band=mix(band,vec3(1.),pow(1.-abs(fr*2.-1.),1.6)*.38);
   float tone=dot(diffuseColor.rgb,vec3(.333));
-  diffuseColor.rgb=band*(.9+.25*tone)+(rh(floor(vWP.yz*420.))-.5)*.06; }`);};}
-ribbonWalls(wallMat);
+  diffuseColor.rgb=band*(.9+.25*tone)+(rh(floor((vWP.yz+vWP.xx)*420.))-.5)*.06;${ceil?'totalEmissiveRadiance*=diffuseColor.rgb;':''} }`);};}
+ribbonWalls(wallMat);ribbonWalls(ceilMat,true);
 
 function plane(w,h,mat){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h,1,1),mat);m.receiveShadow=true;scene.add(m);return m;}
 const fl=plane(W,LEN2,floorMat);fl.rotation.x=-Math.PI/2;fl.position.set(0,0,ZC);
