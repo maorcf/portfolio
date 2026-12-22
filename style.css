@@ -2715,3 +2715,8 @@ html, body{ overflow-x:clip; }
 @keyframes pageFlowIn{ from{ opacity:0; } to{ opacity:.4; } }
 body:has(> .page-flow) .hero-frame-outer.page-frame, body:has(> .page-flow) .hero-frame-outer.page-frame > .hero-card{ background:transparent; }
 body:has(> .page-flow) .hero-frame-outer, body:has(> .page-flow) .page-title, body:has(> .page-flow) main{ position:relative; z-index:1; }
+/* Case studies: the banner sits on the same soft flow as the homepage / About (banner images have a transparent background now) */
+body:has(> .page-flow) .cs3-banner{ background:transparent; }
+body:has(> .page-flow) main.cs3{ background:transparent; }
+body:has(> .page-flow) .cs3-banner img{ -webkit-mask-image:linear-gradient(#000 72%, transparent 100%); mask-image:linear-gradient(#000 72%, transparent 100%); }
+body:has(> .page-flow) .cs-toc{ background:transparent; }
