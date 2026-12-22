@@ -712,6 +712,25 @@ document.querySelectorAll('.footer-eyes, .hero-eyes').forEach(function(wrap){
     var rt = false;
     window.addEventListener('scroll', function(){ if (!rt){ rt = true; requestAnimationFrame(function(){ rt = false; rest(); }); } }, { passive: true });
   }
+  // touch screens: the eyes follow the finger, glance down/up with the scroll, then look straight at the viewer
+  if (!window.matchMedia('(hover: hover)').matches && !(tvScreen && tvScreen.offsetParent)){
+    var idle = 0, lastY = window.scrollY, sr = false;
+    var center = function(){ var r = wrap.getBoundingClientRect(); look(r.left + r.width/2, r.top + r.height/2); };
+    var later = function(ms){ clearTimeout(idle); idle = setTimeout(center, ms); };
+    var finger = function(ev){ var t = ev.touches && ev.touches[0]; if (!t || !visible) return; look(t.clientX, t.clientY); later(1200); };
+    window.addEventListener('touchstart', finger, { passive: true });
+    window.addEventListener('touchmove', finger, { passive: true });
+    window.addEventListener('scroll', function(){
+      if (!visible || sr) return; sr = true;
+      requestAnimationFrame(function(){
+        sr = false; var y = window.scrollY, dy = y - lastY; lastY = y;
+        if (Math.abs(dy) < 1) return;
+        var r = wrap.getBoundingClientRect(); look(r.left + r.width/2, r.top + r.height/2 + (dy > 0 ? 500 : -500));
+        later(600);
+      });
+    }, { passive: true });
+    rest = center;
+  }
   new IntersectionObserver(function(en){
     var was = visible; visible = en[0].isIntersecting;
     if (visible && !was && !window.matchMedia('(hover: hover)').matches) glance();
