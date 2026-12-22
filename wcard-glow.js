@@ -97,6 +97,7 @@
     card.insertBefore(cv, card.firstChild);
     card.classList.add('has-glow');
     card.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return; /* a finger scrolling the page must not drag the flow */
       var b = card.getBoundingClientRect();
       it.tx = (e.clientX - b.left) / b.width; it.ty = 1 - (e.clientY - b.top) / b.height;
     });
@@ -124,7 +125,13 @@
     it.gl.drawArrays(it.gl.TRIANGLES, 0, 3);
   }
   items.forEach(function (it) { size(it); draw(it, 0); });
-  window.addEventListener('resize', function () { items.forEach(function (it) { size(it); draw(it, performance.now() / 1000); }); });
+  /* phones: the browser bars grow/shrink while scrolling and fire resize; only a width change re-measures, so the arrow never jumps */
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW && window.innerWidth <= 980) return;
+    lastW = window.innerWidth;
+    items.forEach(function (it) { size(it); draw(it, performance.now() / 1000); });
+  });
   if (reduce) return;
 
   var io = new IntersectionObserver(function (es) {
