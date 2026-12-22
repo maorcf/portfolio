@@ -2704,6 +2704,6 @@ html, body{ overflow-x:clip; }
 @keyframes heroFlowIn{ from{ opacity:0; } to{ opacity:.7; } }
 /* desktop home: the header floats over the flowing hero as frosted glass, so the ribbons run all the way to the top */
 @media (min-width:810px){
-  .hero-card:has(> .hero.hero-ethan) > header{ position:absolute; top:0; left:0; right:0; z-index:30; background:rgba(255,255,255,.12); -webkit-backdrop-filter:blur(16px) saturate(1.15); backdrop-filter:blur(16px) saturate(1.15); border-bottom:1px solid rgba(255,255,255,.45); }
+  .hero-card:has(> .hero.hero-ethan) > header{ position:absolute; top:0; left:0; right:0; z-index:30; background:rgba(255,255,255,0.92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
   .hero-card:has(> .hero.hero-ethan) > .hero.hero-ethan{ padding-top:162px; min-height:calc(100svh - 6px); }
 }
