@@ -44,9 +44,9 @@
     ' vec2 mp=vec2(m.x*a,m.y);f+=.18*exp(-dot(p-mp,p-mp)*6.);',
     ' if(wave>.5){f=.55*f+.45*(uv.y*.7+uv.x*.3);}',
     /* mobile hero: a down arrow pressed into the flow field itself, so the ribbons bend along its shape and keep moving through it */
-    ' if(arr.z>0.){vec2 ap=(uv-arr.xy)*vec2(a,1.)/arr.z;ap.y-=.03*sin(t*1.6);ap+=.04*(w-.5);',
+    ' if(arr.z>0.){vec2 ap=(uv-arr.xy)*vec2(a,1.)/arr.z;ap.y-=.03*sin(t*1.6);ap+=.07*(w-.5);',
     '  float d=min(sg(ap,vec2(0.,.42),vec2(0.,-.42)),min(sg(ap,vec2(0.,-.44),vec2(-.27,-.17)),sg(ap,vec2(0.,-.44),vec2(.27,-.17))));',
-    '  f+=.11*(1.-smoothstep(.02,.17,d));}',
+    '  f+=.08*(1.-smoothstep(.0,.19,d));}',
     /* thick soft ribbons that flow through the palette, each with a light glowing core */
     ' float v=f*7.-t*.06;',
     ' vec3 band=pal(v*.21);',
