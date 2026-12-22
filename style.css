@@ -2672,3 +2672,9 @@ html, body{ overflow-x:clip; }
 @media (max-width:720px){
   #work .wcard.has-glow .wcard-media .thumb > video:not(.is-tall){ width:93%; }
 }
+/* Pazi card: the app video inside a real iPhone photo mockup (work-pazi-iphone.webp, screen cut out) */
+#work .wcard .iphone{ position:relative; height:540px; aspect-ratio:620/1295; filter:drop-shadow(0 26px 34px rgba(40,40,90,.25)); }
+#work .wcard .iphone .iphone-body{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+#work .wcard.has-glow .wcard-media .thumb .iphone > video.is-tall{ position:absolute; left:5.33%; top:2.26%; width:89.34%; height:95.49%; object-fit:cover; border-radius:9% / 4.3%; box-shadow:none; max-height:none; z-index:0; }
+@media (max-width:980px){ #work .wcard .iphone{ height:330px; } }
+@media (max-width:720px){ #work .wcard .iphone{ height:236px; } }
