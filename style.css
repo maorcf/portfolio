@@ -2628,3 +2628,4 @@ html, body{ overflow-x:clip; }
   #work .wcard.has-glow .wcard-media .thumb > video.is-tall{ height:100%; width:auto; }
   #work .wcard .kiosk{ width:250px; }
 }
+@media (max-width:980px){ #work .wcard.has-glow .wcard-media .thumb > video:not(.is-tall){ width:86%; } }
