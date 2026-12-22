@@ -2,6 +2,16 @@
    in the card's own palette (inspired by the 2026 year-in-music look).
    One small WebGL canvas per card, drawn at reduced resolution, only while visible. */
 (function () {
+  /* mobile: give every card's text block the same height so all cards match */
+  function eqText() {
+    var ts = document.querySelectorAll('#work .wcard-text');
+    ts.forEach(function (t) { t.style.minHeight = ''; });
+    if (window.innerWidth > 980) return;
+    var m = 0; ts.forEach(function (t) { m = Math.max(m, t.offsetHeight); });
+    ts.forEach(function (t) { t.style.minHeight = m + 'px'; });
+  }
+  eqText(); window.addEventListener('resize', eqText); window.addEventListener('load', eqText);
+  if (document.fonts) document.fonts.ready.then(eqText);
   var cards = document.querySelectorAll('#work .wcard[data-pal]');
   if (!cards.length) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
