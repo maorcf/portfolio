@@ -13,9 +13,17 @@
   eqText(); window.addEventListener('resize', eqText); window.addEventListener('load', eqText);
   if (document.fonts) document.fonts.ready.then(eqText);
   var cards = Array.prototype.slice.call(document.querySelectorAll('#work .wcard[data-pal]'));
-  /* mobile hero gets the same soft background */
+  /* the home hero gets the same soft background (on desktop it is toned down in CSS so the cursor trail stays the star) */
   var heroEl = document.querySelector('.hero.hero-ethan[data-pal]');
-  if (heroEl && window.matchMedia('(max-width:809px)').matches) cards.unshift(heroEl);
+  if (heroEl) cards.unshift(heroEl);
+  /* other pages (About): a page-top band with the same flow */
+  Array.prototype.forEach.call(document.querySelectorAll('.page-flow[data-pal]'), function (el) { cards.unshift(el); });
+  /* phones: the pinned header is see-through while it sits over that band */
+  var pf = document.querySelector('.page-flow'), fnav = document.querySelector('.floating-nav');
+  if (pf && fnav) {
+    var pt = false, pupd = function () { pt = false; fnav.classList.toggle('nav-over-hero', window.scrollY < pf.offsetHeight * .35); };
+    window.addEventListener('scroll', function () { if (!pt) { pt = true; requestAnimationFrame(pupd); } }, { passive: true }); pupd();
+  }
   if (!cards.length) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -112,7 +120,7 @@
     var w = Math.max(2, Math.round(b.width * s)), h = Math.max(2, Math.round(b.height * s));
     if (it.cv.width !== w || it.cv.height !== h) { it.cv.width = w; it.cv.height = h; it.gl.viewport(0, 0, w, h); }
     it.gl.uniform2f(it.uR, w, h);
-    it.gl.uniform1f(it.uS, window.innerWidth > 980 ? 1 : 0);
+    it.gl.uniform1f(it.uS, !it.isWave && window.innerWidth > 980 ? 1 : 0);
     it.gl.uniform1f(it.uW, it.isWave ? 1 : 0);
     var ab = it.arrow && it.arrow.getBoundingClientRect();
     if (ab && ab.height) it.gl.uniform3f(it.uA, (ab.left + ab.width / 2 - b.left) / b.width, 1 - (ab.top + ab.height / 2 - b.top) / b.height, ab.height / b.height);

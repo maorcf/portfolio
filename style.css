@@ -2633,7 +2633,7 @@ html, body{ overflow-x:clip; }
 @media (max-width:809px){ .hero.hero-ethan{ background:none; } }
 /* mobile hero: soft pastel contour background (wcard-glow.js), behind everything in the hero */
 @media (max-width:809px){ .hero.hero-ethan{ isolation:isolate; } .hero.hero-ethan > .wcard-bg{ position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; } }
-@media (min-width:810px){ .hero.hero-ethan > .wcard-bg{ display:none; } }
+
 
 /* mobile home: no TV, a short hero so the first Work card already shows on the first screen (invites the scroll) */
 @media (max-width:809px){
@@ -2694,3 +2694,24 @@ html, body{ overflow-x:clip; }
   footer{ padding-top:24px; }
   section:has(> .playground-strip), section:has(.playground-strip){ padding-bottom:24px; }
 }
+
+/* desktop hero: the same flowing pastel ribbons as the mobile hero, softer (no arrow), behind the text and the cursor trail; melts into the page at the bottom */
+@media (min-width:810px){
+  .hero.hero-ethan{ isolation:isolate; }
+  .hero.hero-ethan > .wcard-bg{ position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; opacity:.7; transform:none; animation:heroFlowIn 1.4s ease both;
+    -webkit-mask-image:linear-gradient(#000 0, #000 60%, transparent 100%); mask-image:linear-gradient(#000 0, #000 60%, transparent 100%); }
+}
+@keyframes heroFlowIn{ from{ opacity:0; } to{ opacity:.7; } }
+/* desktop home: the header is see-through and floats over the flowing hero, so the ribbons run all the way to the top */
+@media (min-width:810px){
+  .hero-card:has(> .hero.hero-ethan) > header{ position:absolute; top:0; left:0; right:0; z-index:30; background:transparent; border:none; }
+  .hero-card:has(> .hero.hero-ethan) > .hero.hero-ethan{ padding-top:162px; min-height:calc(100svh - 6px); }
+}
+
+/* About: the homepage hero's flowing pastel ribbons at the top of the page, under a see-through header; they melt into the page below the title */
+.page-flow{ position:absolute; top:0; left:0; right:0; height:min(100vh, 900px); z-index:0; pointer-events:none; overflow:hidden; }
+.page-flow > .wcard-bg{ position:absolute; inset:0; width:100%; height:100%; opacity:.4; animation:pageFlowIn 1.4s ease both;
+  -webkit-mask-image:linear-gradient(#000 0, #000 30%, transparent 85%); mask-image:linear-gradient(#000 0, #000 30%, transparent 85%); }
+@keyframes pageFlowIn{ from{ opacity:0; } to{ opacity:.4; } }
+body:has(> .page-flow) .hero-frame-outer.page-frame, body:has(> .page-flow) .hero-frame-outer.page-frame > .hero-card{ background:transparent; }
+body:has(> .page-flow) .hero-frame-outer, body:has(> .page-flow) .page-title, body:has(> .page-flow) main{ position:relative; z-index:1; }
