@@ -22,7 +22,7 @@
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = [
     'precision mediump float;',
-    'uniform vec2 r;uniform float t;uniform vec2 m;uniform float side;',
+    'uniform vec2 r;uniform float t;uniform vec2 m;uniform float side;uniform float wave;',
     'uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;',
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
@@ -42,6 +42,8 @@
     ' vec2 mp=vec2(m.x*a,m.y);',
     ' float f=.6*exp(-dot(p-b1,p-b1)*2.2)+.45*exp(-dot(p-b2,p-b2)*3.5)+.4*exp(-dot(p-b3,p-b3)*4.)+.22*exp(-dot(p-mp,p-mp)*7.);',
     ' f+=.3*fbm(p*.9+vec2(T*.8,-T*.5));',
+    /* wave mode (hero): soft diagonal flowing bands instead of rings */
+    ' if(wave>.5){f=.35+.55*(uv.y*.7+uv.x*.25)+.55*fbm(p*.7+vec2(T*.6,-T*.4))-.25;}',
     /* thick, soft contour bands: each ring of the map gets its own color, edges melt into each other */
     ' float v=f*5.2;float k=floor(v);float fr=fract(v);',
     ' float e=smoothstep(.0,.3,fr)*(1.-smoothstep(.8,1.,fr));',
@@ -86,6 +88,7 @@
       card: card, cv: cv, gl: gl, on: false,
       uR: gl.getUniformLocation(pr, 'r'), uT: gl.getUniformLocation(pr, 't'),
       uM: gl.getUniformLocation(pr, 'm'), uS: gl.getUniformLocation(pr, 'side'),
+      uW: gl.getUniformLocation(pr, 'wave'), isWave: card.hasAttribute('data-wave'),
       mx: .75, my: .5, tx: .75, ty: .5, seed: Math.random() * 100
     };
     card.insertBefore(cv, card.firstChild);
@@ -106,6 +109,7 @@
     if (it.cv.width !== w || it.cv.height !== h) { it.cv.width = w; it.cv.height = h; it.gl.viewport(0, 0, w, h); }
     it.gl.uniform2f(it.uR, w, h);
     it.gl.uniform1f(it.uS, window.innerWidth > 980 ? 1 : 0);
+    it.gl.uniform1f(it.uW, it.isWave ? 1 : 0);
   }
   function draw(it, t) {
     it.mx += (it.tx - it.mx) * .05; it.my += (it.ty - it.my) * .05;
