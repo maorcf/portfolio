@@ -2595,3 +2595,9 @@ html, body{ overflow-x:clip; }
 #work .wcard-media .thumb{ position:relative; }
 #work .wcard-media .thumb > video{ position:absolute; inset:0; }
 @media (max-width:980px){ #work .wcard-media .thumb > video{ position:static; } }
+/* Work cards: glowing topographic contours + grain behind each card (wcard-glow.js) */
+#work .wcard{ position:relative; overflow:hidden; isolation:isolate; }
+#work .wcard > .wcard-bg{ position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+#work .wcard > .wcard-text, #work .wcard > .wcard-media{ position:relative; z-index:1; }
+#work .wcard.has-glow .wcard-tags span{ background:rgba(255,255,255,.12); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+#work .wcard.has-glow .wcard-media .thumb{ box-shadow:0 30px 60px -30px rgba(0,0,0,.6); }
