@@ -55,7 +55,7 @@ const floorMat=new THREE.MeshStandardMaterial({map:ltex('hallway-floor.jpg',W/FT
 const WT=2.0;
 const wallMat=new THREE.MeshStandardMaterial({map:ltex('hallway-wall.jpg',LEN2/WT,H/WT,true),normalMap:ltex('hallway-wall-normal.jpg',LEN2/WT,H/WT),
   normalScale:new THREE.Vector2(.35,.35),roughness:.93});
-const ceilMat=new THREE.MeshStandardMaterial({color:0xf2f1ee,roughness:.95});
+const ceilMat=new THREE.MeshStandardMaterial({color:0xf2f1ee,roughness:.95,emissive:0xf4f2ee,emissiveIntensity:.6});
 /* walls carry the same soft flowing pastel ribbons + static grain as the homepage Work cards (Wrapped 2026 look):
    domain-warped noise in wall space, painted into the plaster's colour so the scan's relief and the lights still read */
 const wallT={value:0};
