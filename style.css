@@ -2683,3 +2683,15 @@ html, body{ overflow-x:clip; }
 #work .wcard .iphone{ transition:transform .8s var(--ease-out); }
 .project-grid a.project:hover .iphone, .project-grid a.project.is-focus .iphone{ transform:scale(1.04); }
 @media (prefers-reduced-motion: reduce){ .project-grid a.project:hover .iphone, .project-grid a.project.is-focus .iphone{ transform:none; } }
+/* mobile hero: a big running ticker in the empty middle, blended into the gradient behind it */
+.hero-marquee{ display:none; }
+@media (max-width:809px){
+  .hero.hero-ethan > .hero-marquee{ display:block; position:absolute; left:0; right:0; top:41%; overflow:hidden; pointer-events:none; user-select:none; mix-blend-mode:soft-light; }
+  .hero-marquee .hm-row{ display:flex; width:max-content; white-space:nowrap; font-weight:700; font-size:21vw; line-height:.98; letter-spacing:-.045em; animation:hm-run 26s linear infinite; }
+  .hero-marquee .hm-row span{ padding-right:.25em; }
+  .hero-marquee .hm-row i{ font-style:normal; font-size:.5em; vertical-align:.32em; }
+  .hero-marquee .hm-row:first-child{ color:#fff; }
+  .hero-marquee .hm-rev{ animation-direction:reverse; animation-duration:32s; color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,.85); }
+  @keyframes hm-run{ to{ transform:translateX(-50%); } }
+}
+@media (max-width:809px) and (prefers-reduced-motion: reduce){ .hero-marquee .hm-row{ animation:none; } }
