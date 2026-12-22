@@ -2688,3 +2688,9 @@ html, body{ overflow-x:clip; }
 @media (max-width:809px){
   .hero.hero-ethan > .hero-arrow{ display:block; position:absolute; left:50%; top:60%; width:26vw; max-width:130px; aspect-ratio:120/200; transform:translate(-50%,-50%); z-index:2; -webkit-tap-highlight-color:transparent; }
 }
+
+/* Mobile: the footer "Let's talk" sits closer to the Artwork carousel (was ~200px below it) */
+@media (max-width:720px){
+  footer{ padding-top:24px; }
+  section:has(> .playground-strip), section:has(.playground-strip){ padding-bottom:24px; }
+}
