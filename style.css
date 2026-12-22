@@ -2561,3 +2561,13 @@ html, body{ overflow-x:clip; }
 .project-grid .project-cover .thumb{ position:relative; }
 .fs-fish-in{ position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
 .project-grid .thumb > img.fs-fg, .project-grid .thumb > canvas.fs-fg{ position:absolute; inset:0; z-index:3; pointer-events:none; }
+
+/* Work cards: one big card per row, wide like a stage (Dec 2026) */
+#work .project-grid{ grid-template-columns:1fr; gap:80px; width:min(1294px, calc(100vw - 48px)); margin-left:calc(50% - min(647px, 50vw - 24px)); }
+#work .project-grid .project-cover .thumb{ aspect-ratio:2.2; border-radius:12px; }
+#work .project-grid .project h3{ font-size:24px; }
+@media (max-width:720px){
+  #work .project-grid{ gap:44px; width:auto; margin-left:0; }
+  #work .project-grid .project-cover .thumb{ aspect-ratio:4/3; }
+  #work .project-grid .project h3{ font-size:18px; }
+}
