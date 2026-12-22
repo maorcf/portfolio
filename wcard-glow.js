@@ -41,7 +41,7 @@
     ' float calm=side>.5?smoothstep(.05,.55,uv.x):smoothstep(.95,.45,uv.y);',
     ' col=mix(c0+(col-c0)*.5,col,calm);',
     /* film grain */
-    ' col+=(h(gl_FragCoord.xy+fract(t*7.3)*91.)-.5)*.08;',
+    ' col+=(h(gl_FragCoord.xy)-.5)*.08;',
     ' gl_FragColor=vec4(col,1.);}'
   ].join('\n');
 
