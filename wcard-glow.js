@@ -43,6 +43,10 @@
     ' float f=fbm(q+1.7*w+vec2(T*.5,-T*.35));',
     ' vec2 mp=vec2(m.x*a,m.y);f+=.18*exp(-dot(p-mp,p-mp)*6.);',
     ' if(wave>.5){f=.55*f+.45*(uv.y*.7+uv.x*.3);}',
+    /* mobile hero: a down arrow pressed into the flow field itself, so the ribbons bend along its shape and keep moving through it */
+    ' if(arr.z>0.){vec2 ap=(uv-arr.xy)*vec2(a,1.)/arr.z;ap.y-=.03*sin(t*1.6);ap+=.04*(w-.5);',
+    '  float d=min(sg(ap,vec2(0.,.42),vec2(0.,-.42)),min(sg(ap,vec2(0.,-.44),vec2(-.27,-.17)),sg(ap,vec2(0.,-.44),vec2(.27,-.17))));',
+    '  f+=.11*(1.-smoothstep(.02,.17,d));}',
     /* thick soft ribbons that flow through the palette, each with a light glowing core */
     ' float v=f*7.-t*.06;',
     ' vec3 band=pal(v*.21);',
@@ -50,13 +54,6 @@
     ' band=mix(band,vec3(1.),core*.38);',
     ' float lift=smoothstep(.25,.75,f);',
     ' vec3 col=mix(c0,band,.7+.3*lift);',
-    /* mobile hero: a down arrow drawn INTO the flow (same moving ribbons, phase-shifted and richer), gently bobbing */
-    ' if(arr.z>0.){vec2 ap=(uv-arr.xy)*vec2(a,1.)/arr.z;ap.y-=.03*sin(t*2.4);',
-    '  float d=min(sg(ap,vec2(0.,.42),vec2(0.,-.42)),min(sg(ap,vec2(0.,-.44),vec2(-.27,-.17)),sg(ap,vec2(0.,-.44),vec2(.27,-.17))));',
-    '  float am=1.-smoothstep(.075,.1,d);',
-    '  vec3 ab=pal(v*.21+.45);float ac=pow(1.-abs(fract(v+.5)*2.-1.),1.6);ab=mix(ab,vec3(1.),ac*.45);',
-    '  ab=mix(ab,ab*ab*1.25,.55);',
-    '  col=mix(col,ab,am*.95);}',
     /* keep the text side calmer */
     ' float calm=side>.5?smoothstep(.05,.55,uv.x):smoothstep(.95,.45,uv.y);',
     ' col=mix(c0+(col-c0)*.5,col,calm);',
