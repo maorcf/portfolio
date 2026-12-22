@@ -2683,3 +2683,8 @@ html, body{ overflow-x:clip; }
 #work .wcard .iphone{ transition:transform .8s var(--ease-out); }
 .project-grid a.project:hover .iphone, .project-grid a.project.is-focus .iphone{ transform:scale(1.04); }
 @media (prefers-reduced-motion: reduce){ .project-grid a.project:hover .iphone, .project-grid a.project.is-focus .iphone{ transform:none; } }
+/* mobile hero: an invisible tap target over the arrow that wcard-glow.js draws into the moving background */
+.hero-arrow{ display:none; }
+@media (max-width:809px){
+  .hero.hero-ethan > .hero-arrow{ display:block; position:absolute; left:50%; top:42%; width:26vw; max-width:130px; aspect-ratio:120/200; transform:translateX(-50%); z-index:2; -webkit-tap-highlight-color:transparent; }
+}

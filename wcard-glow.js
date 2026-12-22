@@ -22,12 +22,13 @@
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS = [
     'precision mediump float;',
-    'uniform vec2 r;uniform float t;uniform vec2 m;uniform float side;uniform float wave;',
+    'uniform vec2 r;uniform float t;uniform vec2 m;uniform float side;uniform float wave;uniform vec3 arr;',
     'uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;',
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
     ' return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
     'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
+    'float sg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.));}',
     'vec3 pal(float x){x=fract(x)*3.;',
     ' if(x<1.)return mix(c1,c2,smoothstep(0.,1.,x));',
     ' if(x<2.)return mix(c2,c3,smoothstep(1.,2.,x));',
@@ -42,6 +43,10 @@
     ' float f=fbm(q+1.7*w+vec2(T*.5,-T*.35));',
     ' vec2 mp=vec2(m.x*a,m.y);f+=.18*exp(-dot(p-mp,p-mp)*6.);',
     ' if(wave>.5){f=.55*f+.45*(uv.y*.7+uv.x*.3);}',
+    /* mobile hero: a down arrow pressed into the flow field itself, so the ribbons bend along its shape and keep moving through it */
+    ' if(arr.z>0.){vec2 ap=(uv-arr.xy)*vec2(a,1.)/arr.z;ap.y-=.03*sin(t*1.6);ap+=.04*(w-.5);',
+    '  float d=min(sg(ap,vec2(0.,.42),vec2(0.,-.42)),min(sg(ap,vec2(0.,-.44),vec2(-.27,-.17)),sg(ap,vec2(0.,-.44),vec2(.27,-.17))));',
+    '  f+=.11*(1.-smoothstep(.02,.17,d));}',
     /* thick soft ribbons that flow through the palette, each with a light glowing core */
     ' float v=f*7.-t*.06;',
     ' vec3 band=pal(v*.21);',
@@ -86,6 +91,7 @@
       uR: gl.getUniformLocation(pr, 'r'), uT: gl.getUniformLocation(pr, 't'),
       uM: gl.getUniformLocation(pr, 'm'), uS: gl.getUniformLocation(pr, 'side'),
       uW: gl.getUniformLocation(pr, 'wave'), isWave: card.hasAttribute('data-wave'),
+      uA: gl.getUniformLocation(pr, 'arr'), arrow: card.querySelector(':scope > .hero-arrow'),
       mx: .75, my: .5, tx: .75, ty: .5, seed: Math.random() * 100
     };
     card.insertBefore(cv, card.firstChild);
@@ -107,6 +113,9 @@
     it.gl.uniform2f(it.uR, w, h);
     it.gl.uniform1f(it.uS, window.innerWidth > 980 ? 1 : 0);
     it.gl.uniform1f(it.uW, it.isWave ? 1 : 0);
+    var ab = it.arrow && it.arrow.getBoundingClientRect();
+    if (ab && ab.height) it.gl.uniform3f(it.uA, (ab.left + ab.width / 2 - b.left) / b.width, 1 - (ab.top + ab.height / 2 - b.top) / b.height, ab.height / b.height);
+    else it.gl.uniform3f(it.uA, 0, 0, 0);
   }
   function draw(it, t) {
     it.mx += (it.tx - it.mx) * .05; it.my += (it.ty - it.my) * .05;
