@@ -23,7 +23,7 @@ const SMALL = matchMedia('(max-width:809px),(pointer:coarse)').matches;
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio, SMALL?1.25:1.5));
 renderer.setSize(innerWidth,innerHeight);
-renderer.toneMapping=THREE.NeutralToneMapping; renderer.toneMappingExposure=1.0;
+renderer.toneMapping=THREE.NeutralToneMapping; renderer.toneMappingExposure=1.12;
 renderer.shadowMap.enabled=false; renderer.shadowMap.type=THREE.VSMShadowMap;
 renderer.domElement.className='h3d-canvas';document.body.appendChild(renderer.domElement);
 /* live pages (iframes) are placed in the same 3D space by a CSS3D layer drawn over the WebGL canvas */
@@ -31,10 +31,10 @@ const cssR=new CSS3DRenderer();cssR.setSize(innerWidth,innerHeight);
 cssR.domElement.className='h3d-css';
 document.body.appendChild(cssR.domElement);
 const lives=[];let videoArt=null;
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0xdcd9d2);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xeae7e0);
 const pm=new THREE.PMREMGenerator(renderer);
-scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=.22;
-scene.fog=new THREE.Fog(0xcfcbc3, 22, 60);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=.34;
+scene.fog=new THREE.Fog(0xe6e2da, 22, 60);
 
 const camera=new THREE.PerspectiveCamera(SMALL?62:50,innerWidth/innerHeight,.05,80);
 
@@ -51,7 +51,7 @@ function ltex(src,rx,ry,srgb){const t=new THREE.TextureLoader().load(src);t.wrap
 /* scanned textures from Poly Haven (CC0): smooth_concrete_floor, white_plaster_02 */
 const FT=3.6;
 const floorMat=new THREE.MeshStandardMaterial({map:ltex('hallway-floor.jpg',W/FT,LEN2/FT,true),roughnessMap:ltex('hallway-floor-rough.jpg',W/FT,LEN2/FT),
-  normalMap:ltex('hallway-floor-normal.jpg',W/FT,LEN2/FT),normalScale:new THREE.Vector2(.45,.45),roughness:.9,color:0xf2efe9,metalness:0,envMapIntensity:.9});
+  normalMap:ltex('hallway-floor-normal.jpg',W/FT,LEN2/FT),normalScale:new THREE.Vector2(.45,.45),roughness:.9,color:0xf6f3ee,metalness:0,envMapIntensity:.9,emissive:0x2c2a27});
 const WT=2.0;
 const wallMat=new THREE.MeshStandardMaterial({map:ltex('hallway-wall.jpg',LEN2/WT,H/WT,true),normalMap:ltex('hallway-wall-normal.jpg',LEN2/WT,H/WT),
   normalScale:new THREE.Vector2(.35,.35),roughness:.93});
@@ -76,7 +76,7 @@ vec3 rpal(float x){vec3 c1=vec3(.76,.71,1.),c2=vec3(1.,.70,.80),c3=vec3(.66,.87,
   float v=f*7.-uWT*.06; vec3 band=rpal(v*.21);
   float fr=fract(v); band=mix(band,vec3(1.),pow(1.-abs(fr*2.-1.),1.6)*.38);
   float tone=dot(diffuseColor.rgb,vec3(.333));
-  diffuseColor.rgb=band*(.9+.25*tone)+(rh(floor((vWP.yz+vWP.xx)*420.))-.5)*.06;${ceil?'totalEmissiveRadiance*=diffuseColor.rgb;':''} }`);};}
+  diffuseColor.rgb=band*(.9+.25*tone)+(rh(floor((vWP.yz+vWP.xx)*420.))-.5)*.06;${ceil?'totalEmissiveRadiance*=diffuseColor.rgb;':'totalEmissiveRadiance+=diffuseColor.rgb*.42;'} }`);};}
 ribbonWalls(wallMat);ribbonWalls(ceilMat,true);
 
 function plane(w,h,mat){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h,1,1),mat);m.receiveShadow=true;scene.add(m);return m;}
@@ -98,7 +98,7 @@ const trackMat=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.45,meta
 [-1,1].forEach(s=>{const t=new THREE.Mesh(new THREE.BoxGeometry(.035,.03,LEN2-1),trackMat);t.position.set(s*TRK,H-.015,ZC);scene.add(t);});
 
 // fill light from the strip (cheap): a few rect-ish point lights spaced along, plus hemi
-scene.add(new THREE.HemisphereLight(0xffffff,0xb8afa2,.42));
+scene.add(new THREE.HemisphereLight(0xffffff,0xd8d2c8,.7));
 
 /* ---------- artworks ---------- */
 const loader=new THREE.TextureLoader();
