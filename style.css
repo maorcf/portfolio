@@ -2723,9 +2723,9 @@ body:has(> .page-flow) .hero-frame-outer, body:has(> .page-flow) .page-title, bo
   #work .wcard h3{ font-size:26px; }
 }
 /* Case studies: hero like a poster (Dec 28 2026): centered tags + headline + intro on the project's flowing pastel band, the big looping video overlaps the band's lower edge */
-.csh{ position:relative; padding:72px 24px 0; text-align:center; }
+.csh{ position:relative; padding:72px 24px 80px; text-align:center; }
 body.csh-top .cs-toc.fits.show{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s, visibility 0s linear .35s; }
-.csh-bg{ position:absolute; left:0; right:0; top:0; bottom:180px; overflow:hidden; z-index:0; pointer-events:none; }
+.csh-bg{ position:absolute; left:0; right:0; top:0; bottom:0; overflow:hidden; z-index:0; pointer-events:none; }
 .csh-bg > .wcard-bg{ position:absolute; inset:0; width:100%; height:100%; }
 .csh-text, .csh-media{ position:relative; z-index:1; }
 .csh-text{ max-width:880px; margin:0 auto; }
@@ -2739,19 +2739,14 @@ main.cs3-airy .csh-text p{ font-size:clamp(17px,1.5vw,19px); line-height:1.6; co
 .csh-kiosk{ position:relative; width:360px; aspect-ratio:750/1490; filter:drop-shadow(0 30px 40px rgba(30,60,40,.22)); }
 .csh-kiosk img{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
 .csh-kiosk video{ position:absolute; left:16.9%; top:2.75%; width:66.5%; height:59.9%; object-fit:fill; z-index:0; }
-.csh:has(.csh-kiosk) .csh-bg{ bottom:300px; }
 .csh-phone{ position:relative; height:560px; aspect-ratio:620/1295; filter:drop-shadow(0 26px 34px rgba(40,40,90,.25)); }
 .csh-phone img{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
 .csh-phone video{ position:absolute; left:5.33%; top:2.26%; width:89.34%; height:95.49%; object-fit:cover; border-radius:16.5% / 7.4%; clip-path:inset(0 round 16.5% / 7.4%); -webkit-clip-path:inset(0 round 16.5% / 7.4%); z-index:0; }
-.csh:has(.csh-phone) .csh-bg{ bottom:220px; }
 .csh + .cs3-body .cs3-rows{ margin-top:24px; }
 @media (max-width:720px){
-  .csh{ padding:40px 16px 0; }
-  .csh-bg{ bottom:90px; }
+  .csh{ padding:40px 16px 40px; }
   .csh-media{ margin-top:32px; }
   .csh-screen{ border-radius:12px; }
   .csh-kiosk{ width:240px; }
-  .csh:has(.csh-kiosk) .csh-bg{ bottom:200px; }
-  .csh-phone{ height:420px; }
-  .csh:has(.csh-phone) .csh-bg{ bottom:160px; }
-}
+    .csh-phone{ height:420px; }
+  }
