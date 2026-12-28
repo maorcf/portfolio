@@ -2715,3 +2715,10 @@ html, body{ overflow-x:clip; }
 @keyframes pageFlowIn{ from{ opacity:0; } to{ opacity:.4; } }
 body:has(> .page-flow) .hero-frame-outer.page-frame, body:has(> .page-flow) .hero-frame-outer.page-frame > .hero-card{ background:transparent; }
 body:has(> .page-flow) .hero-frame-outer, body:has(> .page-flow) .page-title, body:has(> .page-flow) main{ position:relative; z-index:1; }
+/* Work cards: project name small on top, a "How I..." headline under it (Dec 28 2026) */
+#work .wcard-name{ margin:0 0 12px; font-size:16px; font-weight:600; letter-spacing:-.01em; opacity:.8; }
+#work .wcard h3{ font-size:44px; line-height:1.06; max-width:15ch; text-wrap:balance; }
+@media (max-width:720px){
+  #work .wcard-name{ font-size:14px; margin-bottom:6px; }
+  #work .wcard h3{ font-size:26px; }
+}
