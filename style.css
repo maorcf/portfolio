@@ -2750,3 +2750,8 @@ main.cs3-airy .csh-text p{ font-size:clamp(17px,1.5vw,19px); line-height:1.6; co
   .csh-kiosk{ width:240px; }
     .csh-phone{ height:420px; }
   }
+/* Case studies (Dec 28 2026): the dated filled-circle icons are gone. Row labels keep a plain ink line icon, big section titles have none */
+main.cs3 .h2-icon{ display:none; }
+main.cs3 .row-icon > circle[r="10"]{ display:none; }
+main.cs3 .row-icon{ transform:scale(1.9); transform-origin:center; overflow:visible; margin-right:4px; }
+main.cs3 .row-icon *{ stroke-width:1.1; }
