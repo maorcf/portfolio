@@ -18,11 +18,19 @@
   if (heroEl) cards.unshift(heroEl);
   /* other pages (About): a page-top band with the same flow */
   Array.prototype.forEach.call(document.querySelectorAll('.page-flow[data-pal]'), function (el) { cards.unshift(el); });
+  /* case studies: the hero band behind the title and the big video */
+  Array.prototype.forEach.call(document.querySelectorAll('.csh-bg[data-pal]'), function (el) { cards.unshift(el); });
   /* phones: the pinned header is see-through while it sits over that band */
   var pf = document.querySelector('.page-flow'), fnav = document.querySelector('.floating-nav');
   if (pf && fnav) {
     var pt = false, pupd = function () { pt = false; fnav.classList.toggle('nav-over-hero', window.scrollY < pf.offsetHeight * .35); };
     window.addEventListener('scroll', function () { if (!pt) { pt = true; requestAnimationFrame(pupd); } }, { passive: true }); pupd();
+  }
+  /* case studies: the side "On this page" list waits until the hero has scrolled away */
+  var csh = document.querySelector('.csh');
+  if (csh) {
+    var ct = false, cupd = function () { ct = false; document.body.classList.toggle('csh-top', window.scrollY < csh.offsetHeight - 260); };
+    window.addEventListener('scroll', function () { if (!ct) { ct = true; requestAnimationFrame(cupd); } }, { passive: true }); cupd();
   }
   if (!cards.length) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -98,7 +106,7 @@
       card: card, cv: cv, gl: gl, on: false,
       uR: gl.getUniformLocation(pr, 'r'), uT: gl.getUniformLocation(pr, 't'),
       uM: gl.getUniformLocation(pr, 'm'), uS: gl.getUniformLocation(pr, 'side'),
-      uW: gl.getUniformLocation(pr, 'wave'), isWave: card.hasAttribute('data-wave'),
+      uW: gl.getUniformLocation(pr, 'wave'), isWave: card.hasAttribute('data-wave'), calmTop: card.hasAttribute('data-calm-top'),
       uA: gl.getUniformLocation(pr, 'arr'), arrow: card.querySelector(':scope > .hero-arrow'),
       mx: .75, my: .5, tx: .75, ty: .5, seed: Math.random() * 100
     };
@@ -120,7 +128,7 @@
     var w = Math.max(2, Math.round(b.width * s)), h = Math.max(2, Math.round(b.height * s));
     if (it.cv.width !== w || it.cv.height !== h) { it.cv.width = w; it.cv.height = h; it.gl.viewport(0, 0, w, h); }
     it.gl.uniform2f(it.uR, w, h);
-    it.gl.uniform1f(it.uS, !it.isWave && window.innerWidth > 980 ? 1 : 0);
+    it.gl.uniform1f(it.uS, !it.isWave && !it.calmTop && window.innerWidth > 980 ? 1 : 0);
     it.gl.uniform1f(it.uW, it.isWave ? 1 : 0);
     var ab = it.arrow && it.arrow.getBoundingClientRect();
     if (ab && ab.height) it.gl.uniform3f(it.uA, (ab.left + ab.width / 2 - b.left) / b.width, 1 - (ab.top + ab.height / 2 - b.top) / b.height, ab.height / b.height);

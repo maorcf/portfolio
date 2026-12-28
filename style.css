@@ -2722,3 +2722,38 @@ body:has(> .page-flow) .hero-frame-outer, body:has(> .page-flow) .page-title, bo
   #work .wcard-name{ font-size:14px; margin-bottom:6px; }
   #work .wcard h3{ font-size:26px; }
 }
+/* Case studies: hero like a poster (Dec 28 2026): centered tags + headline + intro on the project's flowing pastel band, the big looping video overlaps the band's lower edge */
+.csh{ position:relative; padding:96px 24px 140px; text-align:center; }
+body.csh-top .cs-toc.fits.show{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s, visibility 0s linear .35s; }
+.csh-bg{ position:absolute; left:0; right:0; top:0; bottom:0; overflow:hidden; z-index:0; pointer-events:none; }
+.csh-bg > .wcard-bg{ position:absolute; inset:0; width:100%; height:100%; -webkit-mask-image:linear-gradient(#000 0, #000 62%, transparent 100%); mask-image:linear-gradient(#000 0, #000 62%, transparent 100%); }
+.csh-text, .csh-media{ position:relative; z-index:1; }
+.csh-text{ max-width:1100px; margin:0 auto; }
+.csh-text .cs3-back{ display:inline-block; margin-bottom:22px; }
+.csh-text .cs3-tags{ justify-content:center; }
+main.cs3-airy .csh-text.case-section h2{ font-size:clamp(40px,5.2vw,68px); line-height:1.04; letter-spacing:-0.04em; font-weight:800; margin:0 auto 22px; max-width:22ch; text-wrap:balance; }
+main.cs3-airy .csh-text p{ font-size:clamp(17px,1.5vw,19px); line-height:1.6; color:#3E3B36; max-width:820px; margin:0 auto; text-wrap:balance; }
+.csh-media{ margin:72px auto 0; display:flex; justify-content:center; }
+.csh-screen{ width:min(1100px,100%); border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 40px 80px -40px rgba(20,20,40,.45), 0 0 0 1px rgba(20,20,20,.08); }
+.csh-screen video{ display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; }
+.csh-kiosk{ position:relative; width:360px; aspect-ratio:750/1490; filter:drop-shadow(0 30px 40px rgba(30,60,40,.22)); }
+.csh-kiosk img{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+.csh-kiosk video{ position:absolute; left:16.9%; top:2.75%; width:66.5%; height:59.9%; object-fit:fill; z-index:0; }
+.csh-phone{ position:relative; height:560px; aspect-ratio:620/1295; filter:drop-shadow(0 26px 34px rgba(40,40,90,.25)); }
+.csh-phone img{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+.csh-phone video{ position:absolute; left:5.33%; top:2.26%; width:89.34%; height:95.49%; object-fit:cover; border-radius:16.5% / 7.4%; clip-path:inset(0 round 16.5% / 7.4%); -webkit-clip-path:inset(0 round 16.5% / 7.4%); z-index:0; }
+.csh + .cs3-body .cs3-rows{ margin-top:24px; }
+@media (max-width:720px){
+  .csh{ padding:64px 16px 40px; }
+  .csh-media{ margin-top:32px; }
+  .csh-screen{ border-radius:12px; }
+  .csh-kiosk{ width:240px; }
+    .csh-phone{ height:420px; }
+  }
+/* Case studies (Dec 28 2026): each icon type has its own pastel colour (--ic inline on the svg), soft gradient, no ink ring */
+main.cs3 .row-icon > circle[r="10"], main.cs3 .h2-icon > circle[r="10"]{ display:none; }
+main.cs3 .row-icon, main.cs3 .h2-icon{ --ic:#C9C2FF; border-radius:50%; overflow:visible;
+  background:linear-gradient(150deg, color-mix(in srgb, var(--ic) 45%, #fff) 0%, var(--ic) 100%); }
+main.cs3 .row-icon *, main.cs3 .h2-icon *{ stroke-width:1.5; }
+main.cs3 .row-icon{ width:34px; height:34px; }
+main.cs3 .h2-icon{ width:.9em; height:.9em; }
