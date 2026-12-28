@@ -2750,8 +2750,17 @@ main.cs3-airy .csh-text p{ font-size:clamp(17px,1.5vw,19px); line-height:1.6; co
   .csh-kiosk{ width:240px; }
     .csh-phone{ height:420px; }
   }
-/* Case studies (Dec 28 2026): the dated filled-circle icons are gone. Row labels keep a plain ink line icon, big section titles have none */
-main.cs3 .h2-icon{ display:none; }
-main.cs3 .row-icon > circle[r="10"]{ display:none; }
-main.cs3 .row-icon{ transform:scale(1.9); transform-origin:center; overflow:visible; margin-right:4px; }
-main.cs3 .row-icon *{ stroke-width:1.1; }
+/* Case studies (Dec 28 2026): icons on a soft pastel gradient blob in the project's palette (--ic1..3 on main), no ink ring */
+main.cs3{ --ic1:#C2B6FF; --ic2:#B5E2F4; --ic3:#F2C8EC; }
+main.cs3 .row-icon > circle[r="10"], main.cs3 .h2-icon > circle[r="10"]{ display:none; }
+main.cs3 .row-icon, main.cs3 .h2-icon{ border-radius:50%; overflow:visible;
+  background:radial-gradient(circle at 28% 25%, rgba(255,255,255,.85) 0, rgba(255,255,255,0) 42%),
+             linear-gradient(135deg, var(--ic1) 0%, var(--ic2) 55%, var(--ic3) 100%);
+  box-shadow:inset 0 0 0 1px rgba(20,20,20,.06); }
+main.cs3 .h2-icon:nth-of-type(odd), main.cs3 .case-section:nth-of-type(even) .h2-icon{
+  background:radial-gradient(circle at 28% 25%, rgba(255,255,255,.85) 0, rgba(255,255,255,0) 42%),
+             linear-gradient(225deg, var(--ic2) 0%, var(--ic3) 50%, var(--ic1) 100%); }
+main.cs3 .row-icon *, main.cs3 .h2-icon *{ stroke-width:1.5; }
+main.cs3 .row-icon{ width:34px; height:34px; }
+main.cs3 .h2-icon{ width:.9em; height:.9em; }
+main.cs3 .row-icon, main.cs3 .h2-icon{ filter:saturate(1.35); }
