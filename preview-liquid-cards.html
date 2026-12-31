@@ -33,12 +33,13 @@
 }
 </script>
 <script src="/analytics.js?v=2" defer></script><style>
-/* PREVIEW only: liquid Work cards */
-.liquid-cards #work .wcard{ border-radius:0; }
-.liquid-cards #work a.wcard:hover{ transform:none; box-shadow:none; }
-.liquid-cards #work .wcard-text{ padding-left:48px; }
-.liquid-cards #work .wcard-media{ padding:34px 44px 34px 0; }
-@media (max-width:980px){ .liquid-cards #work .wcard{ padding:24px 22px; } .liquid-cards #work .wcard-text{ padding-left:8px; } .liquid-cards #work .wcard-media{ padding:0 0 10px; } }
+/* PREVIEW only: Work cards whose grainy colour spreads into the page */
+#work .wcard[data-spread]{ background:none; overflow:visible; border-radius:0; }
+#work .wcard[data-spread] > .wcard-bg{ inset:-90px; width:calc(100% + 180px); height:calc(100% + 180px); }
+#work a.wcard[data-spread]:hover{ transform:none; box-shadow:none; }
+#work .wcard[data-spread] .wcard-media{ overflow:hidden; border-radius:14px; }
+#work .project-grid{ gap:120px; }
+@media (max-width:720px){ #work .wcard[data-spread] > .wcard-bg{ inset:-40px; width:calc(100% + 80px); height:calc(100% + 80px); } #work .project-grid{ gap:70px; } }
 </style>
 </head>
 <body>
@@ -143,7 +144,7 @@
     </div>
 
     <div class="project-grid">
-      <a href="work-austrip.html" class="project card wcard" style="--wc:#FBDDD6" data-pal="#FBDDD6,#FFB0A3,#FFD9A8,#F7C3DD">
+      <a href="work-austrip.html" class="project card wcard" data-spread style="--wc:#FBDDD6" data-pal="#FBDDD6,#FFB0A3,#FFD9A8,#F7C3DD">
         <div class="wcard-text">
           <h3>How I boosted online sales for a tour company</h3>
           <div class="wcard-tags"><span>Product Design</span><span>Usability Testing</span><span>Conversion Optimization</span></div>
@@ -157,7 +158,7 @@
         </div>
       </a>
 
-      <a href="work-austrip-dashboard.html" class="project card wcard" style="--wc:#E0DCF7" data-pal="#E0DCF7,#C2B6FF,#B5E2F4,#F2C8EC">
+      <a href="work-austrip-dashboard.html" class="project card wcard" data-spread style="--wc:#E0DCF7" data-pal="#E0DCF7,#C2B6FF,#B5E2F4,#F2C8EC">
         <div class="wcard-text">
           <h3>How I made a tour company's admin work simple</h3>
           <div class="wcard-tags"><span>Dashboard Design</span><span>SaaS</span><span>UX/UI Design</span></div>
@@ -171,7 +172,7 @@
         </div>
       </a>
 
-      <a href="work-chido.html" class="project card wcard" style="--wc:#D8EFDD" data-pal="#D8EFDD,#A6E3C2,#FFF0A6,#B4E1DD">
+      <a href="work-chido.html" class="project card wcard" data-spread style="--wc:#D8EFDD" data-pal="#D8EFDD,#A6E3C2,#FFF0A6,#B4E1DD">
         <div class="wcard-text">
           <h3>How I made ordering at a kiosk quick and fun</h3>
           <div class="wcard-tags"><span>UX/UI Design</span><span>Kiosk Design</span><span>Wireframing</span></div>
@@ -185,7 +186,7 @@
         </div>
       </a>
 
-      <a href="work-pazi.html" class="project card wcard" style="--wc:#D7E0FB" data-pal="#D7E0FB,#ABC0FF,#F7C6E6,#D6CAFF">
+      <a href="work-pazi.html" class="project card wcard" data-spread style="--wc:#D7E0FB" data-pal="#D7E0FB,#ABC0FF,#F7C6E6,#D6CAFF">
         <div class="wcard-text">
           <h3>How I helped young adults find what to do next</h3>
           <div class="wcard-tags"><span>Product Design</span><span>Mobile App Design</span><span>UX Research</span></div>
@@ -301,8 +302,7 @@
   vids.forEach(function(v){ io.observe(v); });
 })();
 </script>
-<script src="wcard-glow.js?v=17"></script>
-<script src="liquid-cards.js?v=1"></script>
+<script src="wcard-glow-liquid.js?v=1"></script>
 <script src="script.js?v=169"></script>
 
 </body>
